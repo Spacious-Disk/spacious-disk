@@ -35,3 +35,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- P0 finding: the trial build needs the Xcode toolchain through DEVELOPER_DIR and leaves compile errors only at SettingsView.swift line 134 (2026-12-27T17:13:27Z)
+- Blocked: push fails, no origin remote (2026-12-27T17:13:27Z) (2026-12-27T17:13:28Z)
