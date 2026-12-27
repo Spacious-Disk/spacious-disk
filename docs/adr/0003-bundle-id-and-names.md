@@ -14,14 +14,14 @@ version: "0.1.0"
 
 ## Context
 
-ADR-0002 names the app Spacious Disk. The build script still uses the placeholder ID `com.example.spacious`. The system ties preferences and Full Disk Access to the bundle ID, so the first release should fix it.
+ADR-0002 names the app Spacious Disk. The build script used the placeholder ID `com.example.spacious`. The system ties preferences and Full Disk Access to the bundle ID, so the first release needs a permanent ID.
 
 ## Decision
 
 - The bundle ID is `io.github.spacious-disk.SpaciousDisk`.
-- The bundle is `Spacious Disk.app`, and the window title is Spacious Disk.
+- The bundle is `Spacious Disk.app`, and the `WindowGroup` title is Spacious Disk.
 - The Swift package, target, and executable stay `Spacious`.
-- The bundle version is 0.1.0.
+- The app version, `CFBundleShortVersionString`, is 0.1.0.
 
 ## Alternatives Considered
 
@@ -34,7 +34,7 @@ ADR-0002 names the app Spacious Disk. The build script still uses the placeholde
 
 | Component | Impact |
 |-----------|--------|
-| spacious | The build script and the window title change |
+| spacious | The build script and the `WindowGroup` title change |
 
 ## Consequences
 
