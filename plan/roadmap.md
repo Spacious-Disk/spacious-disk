@@ -1,0 +1,33 @@
+---
+title: "Roadmap"
+north-star: "plan/north-star.md"
+---
+# Roadmap
+
+> The agent writes this file from `plan/north-star.md` and keeps it current. The human may read it, reorder rows, or drop rows at any time. The agent reads it again before each feature pick.
+
+## Features
+
+Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the first `planned` row in order.
+
+| Order | Feature id | Title | Outcome towards the north star | Status | PR |
+|-------|-----------|-------|-------------------------------|--------|----|
+| 1 | 0000001-build-and-run | Build and run the app | The app compiles, launches, and scans a folder | active | - |
+| 2 | 0000002-component-docs | Add the component manifest and docs | `src/spacious` has a `component.yml` and docs that match the code | planned | - |
+| 3 | 0000003-scanner-unit-tests | Test the scanner and removal | `swift test` covers `DiskScanner` and `FileNode.applyRemoval` on temporary folders | planned | - |
+| 4 | 0000004-verification-checklist | Pass the verification checklist | Each section 8 check passes with evidence, or the report lists it as open for the human | planned | - |
+| 5 | 0000005-app-project-and-icon | Add the app project and icon | The bundle has an icon, entitlements, and a proper bundle ID | planned | - |
+| 6 | 0000006-skipped-folder-count | Count skipped folders | The results show how many folders the scan could not read, and how to grant access | planned | - |
+| 7 | 0000007-chart-hover-selection | Select chart segments on hover | Hovering over a segment highlights its row | planned | - |
+| 8 | 0000008-quick-look | Preview files with Quick Look | The spacebar previews the selected file | planned | - |
+| 9 | 0000009-hard-link-dedup | Count hard links once | Totals count each hard-linked file once | planned | - |
+| 10 | 0000010-smart-suggestions | Suggest space to free | A panel lists caches, old downloads, and other common large items | planned | - |
+| 11 | 0000011-menu-commands | Add menu commands | The File and View menus drive scanning and view switching | planned | - |
+| 12 | 0000012-reduce-motion | Support Reduce Motion | The app drops staggered and push animations when the system asks | planned | - |
+
+## Change log
+
+One line per change to the table after the first commit: `{ISO-8601 time}: {change} ({reason})`.
+
+- 2026-12-27T17:12:04Z: roadmap written from the north star.
+- 2026-12-27T17:13:17Z: 0000001-build-and-run set to active (first planned row).
