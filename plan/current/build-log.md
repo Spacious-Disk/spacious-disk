@@ -51,3 +51,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (version bump): Q: which version? / A: 0.1.0, because nobody has released the app (2026-12-27T17:40:46Z)
 - Backlog pickup: no entries (2026-12-27T17:40:46Z)
 - Run speed: standard (2026-12-27T17:40:47Z)
+- Design confirmed: agent (2026-12-27T17:41:09Z)
+- Product id: spacious-disk, taken from the repository name (2026-12-27T17:41:09Z)
