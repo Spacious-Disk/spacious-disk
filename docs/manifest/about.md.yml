@@ -1,0 +1,12 @@
+doc: docs/about.md
+type: reference
+scope: The page states the current product version and the feature that set it.
+out_of_scope:
+  - "Release history belongs in plan/changelog/."
+sections: []
+limits:
+  words: 100
+  list_items: 5
+owner: ravintio-ship
+update_when:
+  - "product.yml"

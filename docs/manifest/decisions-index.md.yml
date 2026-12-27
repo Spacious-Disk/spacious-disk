@@ -1,0 +1,14 @@
+doc: docs/decisions-index.md
+type: reference
+scope: The page lists each decision record in docs/adr/.
+out_of_scope:
+  - "The reasons for a decision belong in its record."
+sections:
+  - "All decision records"
+  - "Status key"
+limits:
+  words: 1000
+  list_items: 10
+owner: ravintio-ship
+update_when:
+  - "docs/adr/*.md"

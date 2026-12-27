@@ -1,7 +1,7 @@
 ---
 title: "ADR 0003: Set the bundle ID and keep the target name"
 summary: "The bundle ID is io.github.spacious-disk.SpaciousDisk, and the Swift target stays Spacious."
-status: "proposed"
+status: "accepted"
 component: "spacious"
 version: "0.1.0"
 ---

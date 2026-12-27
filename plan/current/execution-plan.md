@@ -57,7 +57,7 @@ None. The app keeps scan results in memory.
 | U1 | none | Package.swift, src/spacious/Settings/SettingsView.swift | 1 | Every later check needs a build | .build |
 | U2 | U1 | src/spacious/SpaciousApp.swift, scripts/make-app.sh | 2 | The bundle check uses the build folder | .build |
 | U3 | U2 | LICENSE, README.md, HANDOFF.md, plan/state/prose-baseline.json | 3 | The docs describe the finished bundle | none |
-| U4 living docs | U3 | docs/about.md, docs/decisions-index.md, docs/changelog.md | 4 | The docs record the finished change | none |
+| U4 living docs | U3 | docs/about.md, docs/decisions-index.md, docs/manifest/ | 4 | The docs record the finished change | none |
 
 ## Assumptions
 
