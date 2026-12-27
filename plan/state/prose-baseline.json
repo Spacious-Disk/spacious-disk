@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "files": {
+    "HANDOFF.md": {
+      "passive": 11,
+      "semicolon": 11,
+      "sentence-length": 1
+    }
+  }
+}
