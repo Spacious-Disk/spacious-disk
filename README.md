@@ -1,48 +1,57 @@
-# Spacious
+# Spacious Disk
 
-A native macOS disk-usage analyser written in SwiftUI. It scans a folder or disk and ranks the largest folders and files, biggest first, so you can see where space could be freed.
+Spacious Disk is a native macOS disk-usage analyser written in SwiftUI. It scans a folder or disk and ranks the largest items first, so you can see where to free space.
 
 ## Requirements
 
-- macOS 26 Tahoe (runs on macOS 15 Sequoia with a material fallback instead of Liquid Glass)
-- Xcode 26 or later (needed for the macOS 26 SDK and the `glassEffect` APIs)
+- macOS 15 Sequoia or later. macOS 26 and later show Liquid Glass, and macOS 15 shows a material fallback.
+- Xcode 26 or later. The `glassEffect` APIs need the macOS 26 SDK.
 
-## Run it
+## Build and run
 
-- **Xcode:** open `Package.swift`, choose the *Spacious* scheme and *My Mac*, then press ⌘R
-- **Terminal:** `swift run -c release`
-- **Build a .app:** `./scripts/make-app.sh` creates `build/Spacious.app` (ad-hoc signed)
+Run these commands from the repository root:
 
-To scan protected folders (Mail, Safari, other users and so on) grant **Full Disk Access** to Spacious, or to Xcode/Terminal when running from there: System Settings › Privacy & Security › Full Disk Access.
+- To run the app from a terminal, run `swift run -c release`.
+- To build the app, run `./scripts/make-app.sh`. The script creates `build/Spacious Disk.app` with an ad-hoc signature.
+- To use Xcode, open `Package.swift`, choose the **Spacious** scheme and **My Mac**, then press ⌘R.
+
+If the build reports a missing `SwiftUIMacros` plugin, your Mac uses the Command Line Tools. Select the Xcode toolchain first:
+
+```bash
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+```
+
+## Grant access to protected folders
+
+macOS protects folders such as Mail and Safari. To scan them:
+
+1. Open **System Settings > Privacy & Security > Full Disk Access**.
+2. Turn on access for Spacious Disk. If you run the app from Xcode or a terminal, turn it on for that app instead.
 
 ## Features
 
-- Sidebar of common locations (Home, Downloads, Documents, Desktop, Applications), Macintosh HD and any folder chosen with ⌘O
-- Startup-disk capacity gauge
-- Parallel scan measuring allocated size (what the disk actually uses), with live progress and Stop (⌘.)
-- **Folders** view: donut chart of the top eight items plus a ranked list with proportional bars; double-click to drill in, breadcrumbs and ⌘↑ to go back
-- **Largest Files** view: flat table of the biggest files anywhere in the scan
-- Show in Finder, Move to Trash (⌘⌫, with optional confirmation); sizes update in place
-- Results kept per location, so switching sidebar items doesn't lose a scan
+- The sidebar lists common locations, Macintosh HD, and any folder you choose with ⌘O.
+- A gauge shows how full the startup disk is.
+- The scan measures allocated size, which is the space a file uses on disk. It shows live progress, and ⌘. stops it.
+- The **Folders** view shows a ring chart of the top eight items and a ranked list. Double-click a folder to open it, and press ⌘↑ to go back.
+- The **Largest Files** view lists the biggest files anywhere in the scan.
+- You can show an item in Finder or move it to the Trash with ⌘⌫. The sizes then update in place.
+- The app keeps the results for each location until you quit.
 
-## Settings (⌘,)
+## Settings
 
-- **Appearance:** Automatic (default; follows System Settings), Light or Dark; applies to all windows immediately
-- Confirm before Trash
-- Include hidden files (on by default, as `~/Library` is often the biggest consumer)
-- Treat apps and bundles as single items (like Finder)
-- Items kept per folder and number of largest files kept
+Press ⌘, to open the settings:
 
-## Design
-
-- Muted eight-colour palette (slate blue, sage, dusty rose, sand, lavender, teal, terracotta, olive) with lifted variants for Dark Mode; each item keeps its colour while navigating
-- Liquid Glass cards on macOS 26, regular material on macOS 15
-- System spring and smooth animations: donut reveal, staggered bar growth, numeric text transitions, push transitions when drilling in and out, breathing SF Symbol on the welcome screen, matched-geometry selection ring in Settings
+- **Appearance** follows the system by default. You can also choose Light or Dark.
+- You can turn off the question before a move to the Trash.
+- The scan includes hidden files by default, because `~/Library` is often the largest folder.
+- The scan treats apps and bundles as single items, as Finder does.
+- You can set how many items each folder lists and how many large files the scan keeps.
 
 ## Project layout
 
 ```
-Sources/Spacious/
+src/spacious/
 ├── SpaciousApp.swift        App entry, Settings scene, appearance handling
 ├── Model/
 │   ├── FileNode.swift       Observable tree node and LargeFile
@@ -55,8 +64,15 @@ Sources/Spacious/
 └── Views/                   Content, sidebar, welcome, scanning, results, chart, rows, table
 ```
 
+[HANDOFF.md](HANDOFF.md) describes the design and the architecture.
+
 ## Known limitations
 
-- Hard-linked files may be counted more than once (Time Machine local snapshots and purgeable space are not shown)
-- Not sandboxed, so it isn't ready for the Mac App Store as-is; that would need a security-scoped bookmark flow
-- No app icon is included
+- The scan may count a hard-linked file more than once.
+- The results leave out Time Machine local snapshots and purgeable space.
+- The app has no sandbox, so the Mac App Store would not accept it.
+- The app has no icon.
+
+## Licence
+
+Spacious Disk uses the [MIT licence](LICENSE).

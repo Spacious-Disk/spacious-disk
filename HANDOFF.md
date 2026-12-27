@@ -1,13 +1,13 @@
-# Spacious: Handoff Notes for Claude Code
+# Spacious Disk: Handoff Notes for Claude Code
 
 **Date:** 2026-11-13
-**Status:** Code finished, **never compiled**. It was written in a Linux workspace with no Swift toolchain, so the first job is to build it and fix any compile errors.
+**Status:** The app builds and launches with Xcode 27.3. Section 8 lists the checks to run.
 
 ---
 
 ## 1. Summary
 
-Spacious is a native macOS disk-usage analyser written in SwiftUI. It scans a folder or disk and ranks the largest folders and files, biggest first, so the user can see where space could be freed.
+Spacious Disk is a native macOS disk-usage analyser written in SwiftUI. It scans a folder or disk and ranks the largest folders and files, biggest first, so the user can see where space could be freed.
 
 ### Original brief
 
@@ -33,7 +33,7 @@ Spacious is a native macOS disk-usage analyser written in SwiftUI. It scans a fo
 
 ```mermaid
 flowchart TD
-    A[Unzip spacious-macos-app.zip] --> B[cd Spacious]
+    A[Clone Spacious-Disk/spacious-disk] --> B[cd spacious-disk]
     B --> C[swift build]
     C -->|errors| D[Fix compile errors<br/>see section 6]
     D --> C
@@ -41,7 +41,7 @@ flowchart TD
     E --> F[Grant Full Disk Access<br/>to Terminal / Xcode]
     F --> G[Work through the<br/>section 8 checklist]
     G --> H[./scripts/make-app.sh]
-    H --> I[build/Spacious.app]
+    H --> I[build/Spacious Disk.app]
 ```
 
 ### Requirements
@@ -52,7 +52,7 @@ flowchart TD
 ### Commands
 
 ```bash
-cd Spacious
+cd spacious-disk
 
 # Debug build and run
 swift build
@@ -62,7 +62,7 @@ swift run
 swift run -c release
 
 # Build a double-clickable, ad-hoc signed app bundle
-./scripts/make-app.sh          # creates build/Spacious.app
+./scripts/make-app.sh          # creates "build/Spacious Disk.app"
 ```
 
 Or in Xcode: open `Package.swift`, choose the **Spacious** scheme and **My Mac**, then press ⌘R.
@@ -72,7 +72,7 @@ Or in Xcode: open `Package.swift`, choose the **Spacious** scheme and **My Mac**
 To scan protected folders (Mail, Safari, other users' data and so on), grant **Full Disk Access** in System Settings › Privacy & Security › Full Disk Access to:
 
 - Terminal or Xcode while developing
-- `Spacious.app` once bundled
+- `Spacious Disk.app` once bundled
 
 ---
 
@@ -227,7 +227,7 @@ flowchart LR
 
 ## 6. Likely compile issues to check first
 
-The code hasn't been compiled. These are the places most likely to need fixing:
+The first build found one error. `Section` in `SettingsView.swift` took a title and a footer, and SwiftUI has no such initialiser. The other rows compile with Xcode 27.3:
 
 | Area | File | What to check |
 |---|---|---|
@@ -293,8 +293,8 @@ The code hasn't been compiled. These are the places most likely to need fixing:
 ## 9. Suggested opening prompt for Claude Code
 
 ```text
-This is Spacious, a SwiftUI macOS disk-usage analyser packaged as a Swift
-Package. Read HANDOFF.md first. The code has never been compiled.
+This is Spacious Disk, a SwiftUI macOS disk-usage analyser packaged as a Swift
+Package. Read HANDOFF.md first.
 
 1. Run `swift build` and fix all compile errors with minimal changes,
    keeping the existing architecture and design.
