@@ -13,7 +13,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | Order | Feature id | Title | Outcome towards the north star | Status | PR |
 |-------|-----------|-------|-------------------------------|--------|----|
 | 1 | 0000001-build-and-run | Build and run the app | The app compiles, launches, and scans a folder | shipped | [#1](https://github.com/Spacious-Disk/spacious-disk/pull/1) |
-| 2 | 0000002-component-docs | Add the component manifest and docs | `src/spacious` has a `component.yml` and docs that match the code | planned | - |
+| 2 | 0000002-component-docs | Add the component manifest and docs | `src/spacious` has a `component.yml` and docs that match the code | active | - |
 | 3 | 0000003-scanner-unit-tests | Test the scanner and removal | `swift test` covers `DiskScanner` and `FileNode.applyRemoval` on temporary folders | planned | - |
 | 4 | 0000004-verification-checklist | Pass the verification checklist | Each section 8 check passes with evidence, or the report lists it as open for the human | planned | - |
 | 5 | 0000005-app-project-and-icon | Add the app project and icon | The bundle has an icon, entitlements, and a proper bundle ID | planned | - |
@@ -32,3 +32,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-27T17:12:04Z: roadmap written from the north star.
 - 2026-12-27T17:13:17Z: 0000001-build-and-run set to active (first planned row).
 - 2026-12-27T17:49:01Z: 0000001-build-and-run set to shipped (PR 1 squashed into main).
+- 2026-12-27T17:49:08Z: 0000002-component-docs set to active (first planned row).
