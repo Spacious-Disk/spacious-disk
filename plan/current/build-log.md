@@ -76,9 +76,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-27T17:42:03Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-27T17:44:47Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `164` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -95,3 +95,26 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Requirement change: cosmetic: Component Paths lists ./LICENSE, because gate-write skips a bare name with no extension (2026-12-27T17:43:58Z)
 - GREEN: U3 (docs, 2026-12-27T17:44:18Z)
 - Done: U3 (docs, inline, none, 2026-12-27T17:44:18Z)
+- RED: U4 (docs, 2026-12-27T17:44:21Z)
+- GREEN: U4 (docs, 2026-12-27T17:44:45Z)
+- Done: U4 (docs, inline, none, 2026-12-27T17:44:46Z)
+- Tests run: REQ-001: swift build exits 0, the scan harness prints PASS, and the bundle shows a window (2026-12-27T17:44:46Z)
+- Tests run: REQ-002: Info.plist, window title, and docs checks pass (2026-12-27T17:44:46Z)
+- Tests run: REQ-003: the prose check exits 0 (2026-12-27T17:44:46Z)
+- Tests run: full suite: 1 passed, 0 failed (swift build, no unit suite exists) (2026-12-27T17:44:46Z)
+- Complete: P2 (2026-12-27T17:44:47Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-27T17:44:47Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
