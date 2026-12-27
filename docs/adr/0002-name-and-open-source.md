@@ -46,3 +46,7 @@ The human wants an open source project. Other products already use the name Spac
 
 **Risks:**
 - A public release also publishes the North Star pack. The human must hold the right to publish it.
+
+## Revision
+
+2026-12-27T17:35:53Z: the human made the repository public before the first build. This replaces the private start in the Decision section.

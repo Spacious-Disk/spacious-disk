@@ -26,7 +26,7 @@ The source exists, but nobody has compiled it. `HANDOFF.md` holds the design, th
 - Never delete a file outright. Removal goes through the Trash.
 - Tests use temporary folders only. They never scan or trash the human's own files.
 - Keep the code in `src/spacious`. The rename covers the display name, the bundle ID, and the docs.
-- Keep the repository `Spacious-Disk/spacious-disk` private. Only the human approves making it public.
+- Develop in the open. The repository `Spacious-Disk/spacious-disk` is public.
 - Commit with the GitHub no-reply address, never a personal one.
 - Leave Developer ID signing and notarisation to the human, because they need the human's Apple account.
 
