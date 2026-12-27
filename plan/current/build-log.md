@@ -109,6 +109,27 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-27T17:44:47Z` |
+| End | `2026-12-27T17:46:57Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `130` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: docs-edit (docs, 2026-12-27T17:46:55Z)
+- GREEN: docs-edit (docs, 2026-12-27T17:46:56Z)
+- Done: docs-edit (docs, primary, none, 2026-12-27T17:46:56Z)
+- Docs edit pass: 1 cycle, 3 files changed, prose-check exit 0 (2026-12-27T17:46:56Z)
+- Baseline check: swift build passes, so no new failure exists (2026-12-27T17:46:56Z)
+- Complete: P3 (2026-12-27T17:46:57Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-27T17:46:57Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
