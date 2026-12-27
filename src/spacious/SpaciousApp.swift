@@ -7,7 +7,7 @@ struct SpaciousApp: App {
     @AppStorage(SettingsKey.appearance) private var appearance: Appearance = .system
 
     var body: some Scene {
-        WindowGroup("Spacious") {
+        WindowGroup("Spacious Disk") {
             ContentView()
                 .frame(minWidth: 900, minHeight: 600)
                 .onChange(of: appearance, initial: true) { _, newValue in
