@@ -131,13 +131,15 @@ struct ScanningSettings: View {
                     Text("Shows .app, .photoslibrary and similar as one file, like Finder.")
                 }
             }
-            Section("Results") {
+            Section {
                 Picker("Items listed per folder", selection: $childLimit) {
                     ForEach([100, 250, 500, 1000], id: \.self) { Text("\($0)").tag($0) }
                 }
                 Picker("Largest files to keep", selection: $largestFilesLimit) {
                     ForEach([100, 200, 500, 1000], id: \.self) { Text("\($0)").tag($0) }
                 }
+            } header: {
+                Text("Results")
             } footer: {
                 Text("Changes apply to the next scan. Smaller items are grouped together to keep memory use low.")
                     .font(.caption)

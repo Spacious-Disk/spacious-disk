@@ -7,7 +7,7 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "Spacious",
-            path: "Sources/Spacious"
+            path: "src/spacious"
         )
     ],
     swiftLanguageModes: [.v5]
