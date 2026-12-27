@@ -7,8 +7,8 @@ feature: "0000001-build-and-run"
 # No component.yml exists until feature 0000002, so the version is explicit.
 versionPolicy: "explicit"
 
-# No test suite exists yet. P2 replaces this value.
-baselineCommand: "true"
+# No test suite exists until feature 0000003. The build is the check until then.
+baselineCommand: "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift build"
 
 components:
   - id: "spacious"
