@@ -37,7 +37,7 @@
 - scripts/
 - docs/
 - Package.swift
-- LICENSE
+- ./LICENSE
 - README.md
 - HANDOFF.md
 - product.yml

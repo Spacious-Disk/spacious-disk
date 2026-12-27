@@ -91,3 +91,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U2 (2026-12-27T17:42:48Z)
 - GREEN: U2 (2026-12-27T17:43:29Z)
 - Done: U2 (code, inline, none, 2026-12-27T17:43:29Z)
+- RED: U3 (docs, 2026-12-27T17:43:30Z)
+- Requirement change: cosmetic: Component Paths lists ./LICENSE, because gate-write skips a bare name with no extension (2026-12-27T17:43:58Z)
