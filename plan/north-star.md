@@ -9,11 +9,11 @@ speed: "standard"
 
 ## Goal
 
-Spacious is a native macOS disk-usage analyser written in SwiftUI. It scans a folder or disk and ranks the largest folders and files, biggest first, so the user can see where to free space. It feels native to macOS, with subtle colours, smooth animations, and light and dark themes that follow the system by default.
+Spacious Disk is an open source, native macOS disk-usage analyser written in SwiftUI. It scans a folder or disk and ranks the largest folders and files, biggest first, so the user can see where to free space. It feels native to macOS, with subtle colours, smooth animations, and light and dark themes that follow the system by default.
 
 The source exists, but nobody has compiled it. `HANDOFF.md` holds the design, the architecture, the likely compile errors, and the refinement backlog. Work in this order:
 
-1. Get the app to build and run. `Package.swift` points at `Sources/Spacious`, but the source sits in `src/spacious`. Fix the compile errors with minimal changes.
+1. Get the app to build and run, rename it to Spacious Disk, and add an MIT `LICENSE` in the name of Martin Mayer. `Package.swift` points at `Sources/Spacious`, but the source sits in `src/spacious`. Fix the compile errors with minimal changes.
 2. Add the component manifest and docs for `src/spacious`, as a retrofit.
 3. Add unit tests for `DiskScanner` and `FileNode.applyRemoval`.
 4. Pass the verification checklist in section 8 of `HANDOFF.md`.
@@ -25,6 +25,9 @@ The source exists, but nobody has compiled it. `HANDOFF.md` holds the design, th
 - Support macOS 15 as the minimum, with Liquid Glass on macOS 26 and later.
 - Never delete a file outright. Removal goes through the Trash.
 - Tests use temporary folders only. They never scan or trash the human's own files.
+- Keep the code in `src/spacious`. The rename covers the display name, the bundle ID, and the docs.
+- Keep the repository `Spacious-Disk/spacious-disk` private. Only the human approves making it public.
+- Commit with the GitHub no-reply address, never a personal one.
 - Leave Developer ID signing and notarisation to the human, because they need the human's Apple account.
 
 ## Quality bar
