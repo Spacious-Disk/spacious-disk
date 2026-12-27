@@ -1,0 +1,303 @@
+# Spacious: Handoff Notes for Claude Code
+
+**Date:** 2026-11-13
+**Status:** Code finished, **never compiled**. It was written in a Linux workspace with no Swift toolchain, so the first job is to build it and fix any compile errors.
+
+---
+
+## 1. Summary
+
+Spacious is a native macOS disk-usage analyser written in SwiftUI. It scans a folder or disk and ranks the largest folders and files, biggest first, so the user can see where space could be freed.
+
+### Original brief
+
+- A macOS desktop app (latest version) that analyses disk usage
+- Lists the biggest files and folders, biggest first, to show how space could be freed
+- Beautiful, with animations that feel native to macOS and a subtle but appealing colour scheme
+- Light and dark themes chosen in Settings, with **follow system** as the default
+
+### Technology decisions
+
+| Decision | Choice | Reason |
+|---|---|---|
+| UI framework | SwiftUI + Swift Charts | Native look, built-in animations, Liquid Glass |
+| Target OS | macOS 26 Tahoe, minimum macOS 15 | Liquid Glass on 26, material fallback on 15 |
+| Project format | Swift Package (`Package.swift`) | Can be written by hand without an `.xcodeproj`; Xcode opens it directly |
+| Language mode | Swift 6 tools, **Swift 5 language mode** | Avoids strict-concurrency errors on the first build |
+| Sandbox | None | Needs to read arbitrary folders; not App Store ready |
+| Size measure | Allocated size (`totalFileAllocatedSize`) | Matches the space actually used on disk (sparse and compressed files) |
+
+---
+
+## 2. Steps to a working build
+
+```mermaid
+flowchart TD
+    A[Unzip spacious-macos-app.zip] --> B[cd Spacious]
+    B --> C[swift build]
+    C -->|errors| D[Fix compile errors<br/>see section 6]
+    D --> C
+    C -->|success| E[swift run<br/>smoke test]
+    E --> F[Grant Full Disk Access<br/>to Terminal / Xcode]
+    F --> G[Work through the<br/>section 8 checklist]
+    G --> H[./scripts/make-app.sh]
+    H --> I[build/Spacious.app]
+```
+
+### Requirements
+
+- macOS 26 Tahoe (macOS 15 Sequoia also works)
+- **Xcode 26 or later.** The macOS 26 SDK is needed for `glassEffect` and `.glassProminent`, even with the `#available` checks.
+
+### Commands
+
+```bash
+cd Spacious
+
+# Debug build and run
+swift build
+swift run
+
+# Release run
+swift run -c release
+
+# Build a double-clickable, ad-hoc signed app bundle
+./scripts/make-app.sh          # creates build/Spacious.app
+```
+
+Or in Xcode: open `Package.swift`, choose the **Spacious** scheme and **My Mac**, then press ⌘R.
+
+### Permissions
+
+To scan protected folders (Mail, Safari, other users' data and so on), grant **Full Disk Access** in System Settings › Privacy & Security › Full Disk Access to:
+
+- Terminal or Xcode while developing
+- `Spacious.app` once bundled
+
+---
+
+## 3. Features
+
+### Main window
+
+- **Sidebar:** Home, Downloads, Documents, Desktop, Applications, Macintosh HD, plus any folder chosen with ⌘O (listed under *Folders*)
+- **Disk gauge:** startup-disk capacity bar at the foot of the sidebar, refreshed every 30 seconds
+- **Welcome screen:** shown for each location until it is scanned. It has a large "Scan" button and, for Macintosh HD, a Full Disk Access hint with a button that opens System Settings.
+- **Scanning screen:** spinning ring, live byte and file counts, current path, Stop button
+- **Results are kept per location**, so switching sidebar items doesn't lose a scan
+
+### Results
+
+- **Folders view:**
+  - Breadcrumb bar with the folder's total size and item count
+  - Ring chart of the top eight children plus "Everything else"; click a segment to select it, double-click to open it
+  - Ranked list with icon, name, percentage, size and a proportional bar
+  - Double-click a folder to drill in; ⌘↑ or the breadcrumbs to go back
+- **Largest Files view:** a table of the biggest files and bundles anywhere in the scan (name, size bar, modified date, location), with a summary of the top 10 and the current selection
+
+### Actions
+
+| Action | How |
+|---|---|
+| Scan / Rescan | Toolbar button or ⌘R |
+| Stop scan | Toolbar button or ⌘. |
+| Scan a chosen folder | Sidebar button or ⌘O |
+| Open folder | Double-click, or Open in the context menu |
+| Enclosing folder | ⌘↑ or breadcrumbs |
+| Show in Finder | Context menu, or double-click a file |
+| Move to Trash | Context menu or ⌘⌫, with optional confirmation; sizes update in place |
+
+### Settings (⌘,)
+
+| Tab | Setting | Default |
+|---|---|---|
+| General | Appearance: Automatic / Light / Dark (picked from mini window previews) | Automatic |
+| General | Ask before moving items to the Trash | On |
+| Scanning | Include hidden files and folders | On (`~/Library` is often the biggest) |
+| Scanning | Treat apps and bundles as single items | On |
+| Scanning | Items listed per folder (100 / 250 / 500 / 1,000) | 250 |
+| Scanning | Largest files to keep (100 / 200 / 500 / 1,000) | 200 |
+
+The appearance setting goes through `NSApp.appearance`, so every window (main, Settings, alerts, menus) switches together. Automatic sets it to `nil`, which follows the system setting.
+
+---
+
+## 4. Design system
+
+### Palette (`Theme/Palette.swift`)
+
+Muted, desaturated hues. Each colour has a lighter dark-mode version so contrast stays even. An item's colour comes from a hash of its name, so it keeps the same colour while drilling in and out.
+
+| Name | Light | Dark |
+|---|---|---|
+| Slate blue | `#5B7DB1` | `#86A5DA` |
+| Sage | `#6F9E87` | `#8FC2A8` |
+| Dusty rose | `#C27C8E` | `#E09CAE` |
+| Sand | `#C9A15B` | `#E2BF7E` |
+| Lavender | `#8C7BB8` | `#AE9FDB` |
+| Teal | `#4E9AA6` | `#72BCC7` |
+| Terracotta | `#C47B5A` | `#E09A7C` |
+| Olive | `#8E9B5A` | `#B0BC7C` |
+| Other / aggregate | `#A9ADB5` | `#6B7079` |
+| Accent (tint) | `#4F8A8B` | `#7DBFC0` |
+| Backdrop gradient | `#F6F7F9` → `#ECEFF3` | `#1C1E22` → `#16181B` |
+
+### Surfaces
+
+- `glassCard()`: `.glassEffect(.regular, in: .rect(cornerRadius:))` on macOS 26; `.regularMaterial` plus a hairline border on macOS 15
+- `prominentButton()`: `.glassProminent` on macOS 26; `.borderedProminent` on macOS 15
+
+### Animations
+
+| Element | Animation |
+|---|---|
+| Ring chart | Spring sweep-in on appear; selected segment grows and the others dim |
+| List bars | Spring growth from the left, staggered 25 ms per row for the first 20 rows |
+| Numbers | `.contentTransition(.numericText())` for sizes and counts |
+| Drill in / out | `.push` transition from the trailing or leading edge depending on direction |
+| Phase changes | Opacity and scale between Welcome, Scanning and Results |
+| Folders / Largest Files switch | Asymmetric move and opacity |
+| Welcome icon | `.symbolEffect(.breathe)` |
+| Scanning ring | Linear rotation that repeats forever |
+| Appearance picker | `matchedGeometryEffect` selection ring with a spring |
+| Disk gauge | Spring fill on appear |
+
+---
+
+## 5. Architecture
+
+```mermaid
+flowchart LR
+    subgraph UI [SwiftUI views - MainActor]
+        CV[ContentView] --> SB[SidebarView]
+        CV --> DV[DetailView]
+        DV --> WV[WelcomeView]
+        DV --> SV[ScanningView]
+        DV --> RV[ResultsView]
+        RV --> FB[FolderBrowser]
+        RV --> LF[LargestFilesView]
+        FB --> UC[UsageChart]
+        FB --> IR[ItemRow]
+    end
+    CV --> SS[SessionStore]
+    SS --> SM[ScanModel<br/>one per Location]
+    SM -->|Task.detached| DS[DiskScanner]
+    DS --> SP[ScanProgress<br/>locked counters]
+    SM -->|polls every 120 ms| SP
+    DS -->|returns| FN[FileNode tree<br/>+ LargeFile list]
+    SM --> FN
+```
+
+### Data flow
+
+1. `ContentView` keeps the sidebar `selection`. `SessionStore` returns (or creates) a `ScanModel` for that `Location`.
+2. `ScanModel.start()` reads `ScanOptions.current` from `UserDefaults` and runs `DiskScanner.scan(root:)` in a `Task.detached`. Cancellation is passed on with `withTaskCancellationHandler`.
+3. `DiskScanner`:
+   - Depths 0–1 run in parallel through a `TaskGroup`; deeper levels are synchronous and recursive
+   - Skips symbolic links and **any mount point** (`isVolume`), so a scan of `/` doesn't re-enter `/System/Volumes/*`, `/Volumes/*` or `/dev`
+   - Bundles are measured in full but kept as one leaf node when *treat as single items* is on
+   - Each folder keeps only its largest `childLimit` children; the rest are merged into one `"N smaller items"` aggregate node, which keeps memory use bounded on whole-disk scans
+   - The largest-files list is merged and trimmed to `largestFilesLimit` at each level
+4. While the scan runs, a polling task reads `ScanProgress.snapshot` every 120 ms and animates the counters.
+5. Trash: `FileManager.trashItem`, then `FileNode.applyRemoval(ofPath:bytes:)` walks down from the root, subtracting the size from each ancestor and removing the node. The largest-files list is filtered by path prefix.
+
+### File map
+
+| File | Responsibility |
+|---|---|
+| `Package.swift` | Executable target, macOS 15 minimum, Swift 5 language mode |
+| `SpaciousApp.swift` | `@main`, WindowGroup and Settings scenes, `AppDelegate` (makes the app a normal foreground app when run from SwiftPM), applies the appearance |
+| `Model/FileNode.swift` | `@Observable` tree node (weak `parent`, sorted `children`, `lineage`, `applyRemoval`); `LargeFile` struct |
+| `Model/DiskScanner.swift` | `ScanProgress` (NSLock) and `DiskScanner` |
+| `Model/ScanModel.swift` | `Location` enum, `ResultsMode`, `ScanModel` (phase, progress, navigation, Trash), `SessionStore`, `VolumeInfo` |
+| `Settings/AppSettings.swift` | `SettingsKey`, `Appearance` (with `apply()`), `ScanOptions` |
+| `Settings/SettingsView.swift` | General and Scanning tabs, `AppearanceTile`, `MiniWindow` |
+| `Theme/Palette.swift` | Adaptive colours, `Backdrop`, `glassCard()`, `prominentButton()`, `Int64.bytes` |
+| `Views/ContentView.swift` | Split view, toolbar, folder picker, `DetailView` phase switch |
+| `Views/SidebarView.swift` | Locations list, Scan Folder button, `VolumeGauge` |
+| `Views/WelcomeView.swift` | Welcome screen, `FullDiskAccessHint` |
+| `Views/ScanningView.swift` | Progress ring and live counters |
+| `Views/ResultsView.swift` | Mode picker, Trash confirmation and error alert, `FolderBrowser`, `Breadcrumbs` |
+| `Views/UsageChart.swift` | Swift Charts `SectorMark` ring, centre label, legend |
+| `Views/ItemRow.swift` | Ranked row with animated bar; `FileIcon` with an `NSCache` |
+| `Views/LargestFilesView.swift` | `Table` of the largest files, summary bar |
+| `scripts/make-app.sh` | Release build → `.app` bundle with `Info.plist` → ad-hoc `codesign` |
+
+---
+
+## 6. Likely compile issues to check first
+
+The code hasn't been compiled. These are the places most likely to need fixing:
+
+| Area | File | What to check |
+|---|---|---|
+| Liquid Glass APIs | `Theme/Palette.swift` | `glassEffect(_:in:)` and `.glassProminent` signatures against the installed SDK |
+| `@Observable` + `@unchecked Sendable` + `weak var` | `Model/FileNode.swift` | Macro expansion with `@ObservationIgnored weak var parent` |
+| Implicit `self` in `TaskGroup.addTask` | `Model/DiskScanner.swift` | May need `self.scanDirectoryAsync` |
+| Sendability of the `Partial` tuple across the detached task | `Model/ScanModel.swift`, `DiskScanner.swift` | Warnings are fine in Swift 5 mode; errors aren't |
+| `if let` inside `.toolbar {}` | `Views/ContentView.swift` | `ToolbarContentBuilder` support; switch to `if model != nil` if needed |
+| `contextMenu(forSelectionType:)` placement | `ResultsView.swift`, `LargestFilesView.swift` | Must be attached directly to `List` / `Table` (it currently is) |
+| `SectorMark(outerRadius:)` and `.cornerRadius` | `Views/UsageChart.swift` | Swift Charts API shape |
+| `Slice: Equatable` holding `Color` and `FileNode?` | `Views/UsageChart.swift` | Drop `Equatable` if it isn't needed |
+| `Tab("…", systemImage:)` without a selection | `Settings/SettingsView.swift` | macOS 15 `Tab` API |
+| `Timer.publish` | `Views/SidebarView.swift` | `import Combine` is present |
+| SF Symbol names | various | `sparkle.magnifyingglass`, `menubar.dock.rectangle`, `chevron.compact.right` |
+
+---
+
+## 7. Known limitations and refinement backlog
+
+### Known limitations
+
+- Hard-linked files may be counted more than once
+- Purgeable space and Time Machine local snapshots aren't shown
+- Not sandboxed, so not ready for the Mac App Store (would need security-scoped bookmarks)
+- No app icon or asset catalogue
+- Scan errors (permission denied) are silently skipped; the `.failed` phase exists but is never set
+- `chartAngleSelection` needs a click on macOS, not hover
+
+### Suggested refinements (priority order)
+
+1. **Get it compiling** and fix any runtime layout issues in both themes
+2. **Convert to `.xcodeproj` or XcodeGen** for an asset catalogue, app icon, entitlements and a proper bundle ID
+3. **Count skipped folders** (permission denied) and show "N folders couldn't be read, grant Full Disk Access"
+4. **Hover selection** on the chart (`onContinuousHover` plus angle maths) linked to row highlighting
+5. **Quick Look** (spacebar) for selected files
+6. **Hard-link de-duplication** using inode and device IDs (`fileResourceIdentifierKey`)
+7. **Smart suggestions panel:** caches, old Downloads, Xcode DerivedData, iOS backups, large `node_modules`
+8. **Menu commands** (File › Scan Folder…, View › Folders / Largest Files) using `FocusedValue`
+9. **Reduce Motion support:** check `accessibilityReduceMotion` and drop the staggered and push animations
+10. **Unit tests** for `DiskScanner` (temporary directory fixtures) and `FileNode.applyRemoval`
+11. **Developer ID signing and notarisation** for distribution
+
+---
+
+## 8. Verification checklist
+
+- [ ] `swift build` succeeds with no errors on Xcode 26
+- [ ] Launches with a Dock icon and menu bar, and the window becomes key
+- [ ] Settings › Appearance: Automatic follows the system; Light and Dark override it; the main window and Settings both change immediately
+- [ ] The setting survives a relaunch
+- [ ] Scan Home: progress updates, Stop works, results appear
+- [ ] Lists are sorted biggest first; percentages add up to about 100%
+- [ ] Drilling in and back works with the correct push direction; breadcrumbs work
+- [ ] Largest Files table is sorted biggest first; Show in Finder selects the file
+- [ ] Move to Trash on a test file: the confirmation appears, the file is in the Trash, and sizes update in every ancestor
+- [ ] Scan Macintosh HD with Full Disk Access: total is roughly equal to used space in Finder › Get Info (no double counting of `/System/Volumes/Data`)
+- [ ] Memory stays reasonable on a full-disk scan (check in Activity Monitor)
+- [ ] Both themes look right on macOS 26 (glass) and macOS 15 (material), if available
+- [ ] `./scripts/make-app.sh` produces an app that launches from Finder
+
+---
+
+## 9. Suggested opening prompt for Claude Code
+
+```text
+This is Spacious, a SwiftUI macOS disk-usage analyser packaged as a Swift
+Package. Read HANDOFF.md first. The code has never been compiled.
+
+1. Run `swift build` and fix all compile errors with minimal changes,
+   keeping the existing architecture and design.
+2. Run the app and work through the verification checklist in section 8.
+3. Then propose which items from the refinement backlog in section 7 to do next.
+```

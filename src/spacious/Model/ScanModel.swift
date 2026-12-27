@@ -1,0 +1,203 @@
+import SwiftUI
+import AppKit
+
+enum Location: Hashable, Identifiable {
+    case home, downloads, documents, desktop, applications, startupDisk
+    case custom(URL)
+
+    var id: String { url.path }
+
+    static let standard: [Location] = [.home, .downloads, .documents, .desktop, .applications]
+
+    var url: URL {
+        let fm = FileManager.default
+        switch self {
+        case .home: return fm.homeDirectoryForCurrentUser
+        case .downloads: return fm.urls(for: .downloadsDirectory, in: .userDomainMask)[0]
+        case .documents: return fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        case .desktop: return fm.urls(for: .desktopDirectory, in: .userDomainMask)[0]
+        case .applications: return URL(fileURLWithPath: "/Applications")
+        case .startupDisk: return URL(fileURLWithPath: "/")
+        case .custom(let url): return url
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .home: "Home"
+        case .downloads: "Downloads"
+        case .documents: "Documents"
+        case .desktop: "Desktop"
+        case .applications: "Applications"
+        case .startupDisk: "Macintosh HD"
+        case .custom(let url): url.lastPathComponent
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .home: "house"
+        case .downloads: "arrow.down.circle"
+        case .documents: "doc"
+        case .desktop: "menubar.dock.rectangle"
+        case .applications: "square.grid.3x3"
+        case .startupDisk: "internaldrive"
+        case .custom: "folder"
+        }
+    }
+}
+
+enum ResultsMode: String, CaseIterable, Identifiable {
+    case folders = "Folders"
+    case files = "Largest Files"
+    var id: String { rawValue }
+}
+
+/// Owns the scan of one location: lifecycle, live progress, the resulting
+/// tree, drill-down position and Trash operations.
+@MainActor @Observable
+final class ScanModel {
+    enum Phase: Equatable { case idle, scanning, finished, failed(String) }
+
+    let location: Location
+    private(set) var phase: Phase = .idle
+    private(set) var root: FileNode?
+    var current: FileNode?
+    private(set) var largestFiles: [LargeFile] = []
+    private(set) var scannedFiles = 0
+    private(set) var scannedBytes: Int64 = 0
+    private(set) var currentPath = ""
+    private(set) var startedAt: Date?
+    private(set) var duration: TimeInterval = 0
+    var mode: ResultsMode = .folders
+    /// Direction of the last navigation, used to pick the push transition edge.
+    private(set) var forward = true
+
+    @ObservationIgnored private var scanTask: Task<Void, Never>?
+    @ObservationIgnored private var pollTask: Task<Void, Never>?
+
+    init(location: Location) { self.location = location }
+
+    var isScanning: Bool { phase == .scanning }
+
+    func start() {
+        cancel()
+        let progress = ScanProgress()
+        let scanner = DiskScanner(options: .current, progress: progress)
+        let url = location.url
+        scannedFiles = 0; scannedBytes = 0; currentPath = url.path
+        startedAt = .now
+        withAnimation(.smooth) { phase = .scanning }
+
+        pollTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(120))
+                let snap = progress.snapshot
+                withAnimation(.snappy) {
+                    self?.scannedFiles = snap.files
+                    self?.scannedBytes = snap.bytes
+                }
+                self?.currentPath = snap.current
+            }
+        }
+
+        scanTask = Task { [weak self] in
+            // Detached so the walk runs off the main actor; cancellation is
+            // forwarded explicitly because detached tasks don't inherit it.
+            let worker = Task.detached(priority: .userInitiated) {
+                await scanner.scan(root: url)
+            }
+            let result = await withTaskCancellationHandler {
+                await worker.value
+            } onCancel: {
+                worker.cancel()
+            }
+            guard let self, !Task.isCancelled else { return }
+            self.pollTask?.cancel()
+            self.duration = Date.now.timeIntervalSince(self.startedAt ?? .now)
+            withAnimation(.smooth(duration: 0.45)) {
+                self.root = result.node
+                self.current = result.node
+                self.largestFiles = result.largest
+                self.phase = .finished
+            }
+        }
+    }
+
+    func cancel() {
+        scanTask?.cancel(); pollTask?.cancel()
+        scanTask = nil; pollTask = nil
+        if phase == .scanning {
+            withAnimation(.smooth) { phase = root == nil ? .idle : .finished }
+        }
+    }
+
+    // MARK: Navigation
+
+    func open(_ node: FileNode) {
+        guard node.canOpen else { return }
+        forward = node.parent?.id == current?.id || !(current?.lineage.contains(node) ?? false)
+        withAnimation(.smooth(duration: 0.35)) { current = node }
+    }
+
+    func goUp() {
+        guard let parent = current?.parent else { return }
+        forward = false
+        withAnimation(.smooth(duration: 0.35)) { current = parent }
+    }
+
+    func reveal(_ urls: [URL]) {
+        NSWorkspace.shared.activateFileViewerSelecting(urls)
+    }
+
+    // MARK: Trash
+
+    /// Moves items to the Trash (recoverable) and updates the tree in place.
+    func moveToTrash(_ items: [(url: URL, size: Int64)]) -> [String] {
+        var failures: [String] = []
+        for item in items {
+            do {
+                try FileManager.default.trashItem(at: item.url, resultingItemURL: nil)
+                let path = item.url.path
+                withAnimation(.smooth) {
+                    root?.applyRemoval(ofPath: path, bytes: item.size)
+                    largestFiles.removeAll { $0.url.path == path || $0.url.path.hasPrefix(path + "/") }
+                }
+            } catch {
+                failures.append("\(item.url.lastPathComponent): \(error.localizedDescription)")
+            }
+        }
+        return failures
+    }
+}
+
+/// Keeps one ScanModel per sidebar location so results survive switching.
+@MainActor
+final class SessionStore {
+    private var sessions: [Location: ScanModel] = [:]
+
+    func session(for location: Location) -> ScanModel {
+        if let existing = sessions[location] { return existing }
+        let model = ScanModel(location: location)
+        sessions[location] = model
+        return model
+    }
+}
+
+struct VolumeInfo {
+    let name: String
+    let total: Int64
+    let available: Int64
+    var used: Int64 { total - available }
+    var fraction: Double { total > 0 ? Double(used) / Double(total) : 0 }
+
+    static func startupDisk() -> VolumeInfo? {
+        let url = URL(fileURLWithPath: "/")
+        guard let v = try? url.resourceValues(forKeys: [
+            .volumeLocalizedNameKey, .volumeTotalCapacityKey, .volumeAvailableCapacityForImportantUsageKey,
+        ]), let total = v.volumeTotalCapacity else { return nil }
+        return VolumeInfo(name: v.volumeLocalizedName ?? "Macintosh HD",
+                          total: Int64(total),
+                          available: v.volumeAvailableCapacityForImportantUsage ?? 0)
+    }
+}

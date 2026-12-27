@@ -1,0 +1,97 @@
+import SwiftUI
+import AppKit
+
+struct ContentView: View {
+    @State private var store = SessionStore()
+    @State private var selection: Location? = .home
+    @State private var customLocations: [Location] = []
+    @State private var model: ScanModel?
+
+    var body: some View {
+        NavigationSplitView {
+            SidebarView(selection: $selection,
+                        customLocations: customLocations,
+                        chooseFolder: chooseFolder)
+                .navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 300)
+        } detail: {
+            ZStack {
+                Backdrop()
+                if let model {
+                    DetailView(model: model)
+                        .id(model.location)
+                        .transition(.opacity.combined(with: .scale(scale: 0.985)))
+                }
+            }
+            .animation(.smooth(duration: 0.3), value: model?.location)
+        }
+        .tint(Palette.accent)
+        .onChange(of: selection, initial: true) { _, location in
+            model = location.map { store.session(for: $0) }
+        }
+        .toolbar {
+            if let model {
+                ToolbarItemGroup(placement: .primaryAction) {
+                    if model.isScanning {
+                        Button("Stop", systemImage: "stop.fill") { model.cancel() }
+                            .keyboardShortcut(".", modifiers: .command)
+                    } else {
+                        Button(model.root == nil ? "Scan" : "Rescan",
+                               systemImage: "arrow.clockwise") { model.start() }
+                            .keyboardShortcut("r", modifiers: .command)
+                    }
+                }
+            }
+        }
+    }
+
+    private func chooseFolder() {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.allowsMultipleSelection = false
+        panel.prompt = "Scan"
+        panel.message = "Choose a folder or disk to analyse"
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        let location = Location.custom(url)
+        if !customLocations.contains(location) {
+            withAnimation(.smooth) { customLocations.append(location) }
+        }
+        selection = location
+        store.session(for: location).start()
+    }
+}
+
+struct DetailView: View {
+    @Bindable var model: ScanModel
+
+    var body: some View {
+        Group {
+            switch model.phase {
+            case .idle:
+                WelcomeView(location: model.location) { model.start() }
+                    .transition(.opacity)
+            case .scanning:
+                ScanningView(model: model)
+                    .transition(.opacity.combined(with: .scale(scale: 0.96)))
+            case .finished:
+                ResultsView(model: model)
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
+            case .failed(let message):
+                ContentUnavailableView("Scan Failed", systemImage: "exclamationmark.triangle",
+                                       description: Text(message))
+            }
+        }
+        .navigationTitle(model.location.title)
+        .navigationSubtitle(subtitle)
+    }
+
+    private var subtitle: String {
+        switch model.phase {
+        case .finished:
+            guard let root = model.root else { return "" }
+            return "\(root.size.bytes) · \(root.itemCount.formatted()) items · scanned in \(model.duration.formatted(.number.precision(.fractionLength(1))))s"
+        case .scanning: return "Scanning…"
+        default: return model.location.url.path
+        }
+    }
+}

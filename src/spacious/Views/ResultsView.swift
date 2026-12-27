@@ -1,0 +1,186 @@
+import SwiftUI
+
+struct ResultsView: View {
+    @Bindable var model: ScanModel
+    @AppStorage(SettingsKey.confirmTrash) private var confirmTrash = true
+    @State private var pendingTrash: [(url: URL, size: Int64)] = []
+    @State private var showTrashConfirm = false
+    @State private var trashErrors: [String] = []
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Picker("View", selection: $model.mode.animation(.smooth)) {
+                ForEach(ResultsMode.allCases) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .frame(width: 260)
+
+            Group {
+                switch model.mode {
+                case .folders:
+                    if let current = model.current {
+                        FolderBrowser(model: model, folder: current, requestTrash: requestTrash)
+                            .id(current.id)
+                            .transition(.asymmetric(insertion: .push(from: model.forward ? .trailing : .leading),
+                                                    removal: .opacity))
+                    }
+                case .files:
+                    LargestFilesView(model: model, requestTrash: requestTrash)
+                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                                removal: .opacity))
+                }
+            }
+        }
+        .padding(18)
+        .confirmationDialog(trashTitle, isPresented: $showTrashConfirm) {
+            Button("Move to Trash", role: .destructive) { performTrash() }
+            Button("Cancel", role: .cancel) { pendingTrash = [] }
+        } message: {
+            Text("You can restore items from the Trash until it is emptied.")
+        }
+        .alert("Some items couldn't be moved", isPresented: Binding(
+            get: { !trashErrors.isEmpty }, set: { if !$0 { trashErrors = [] } })) {
+            Button("OK") { trashErrors = [] }
+        } message: {
+            Text(trashErrors.joined(separator: "\n"))
+        }
+    }
+
+    private var trashTitle: String {
+        let total = pendingTrash.reduce(Int64(0)) { $0 + $1.size }
+        let label = pendingTrash.count == 1 ? "“\(pendingTrash[0].url.lastPathComponent)”"
+                                            : "\(pendingTrash.count) items"
+        return "Move \(label) to the Trash? This frees about \(total.bytes)."
+    }
+
+    private func requestTrash(_ items: [(url: URL, size: Int64)]) {
+        guard !items.isEmpty else { return }
+        pendingTrash = items
+        if confirmTrash { showTrashConfirm = true } else { performTrash() }
+    }
+
+    private func performTrash() {
+        trashErrors = model.moveToTrash(pendingTrash)
+        pendingTrash = []
+    }
+}
+
+// MARK: - Folder browser (chart + ranked list)
+
+struct FolderBrowser: View {
+    let model: ScanModel
+    let folder: FileNode
+    let requestTrash: ([(url: URL, size: Int64)]) -> Void
+    @State private var selection = Set<FileNode.ID>()
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Breadcrumbs(model: model, folder: folder)
+
+            HStack(alignment: .top, spacing: 14) {
+                UsageChart(folder: folder, highlighted: highlightedNode) { node in
+                    if node.canOpen { model.open(node) } else { selection = [node.id] }
+                }
+                .frame(width: 320)
+                .padding(18)
+                .glassCard()
+
+                list
+                    .glassCard()
+            }
+        }
+    }
+
+    private var highlightedNode: FileNode? {
+        guard selection.count == 1, let id = selection.first else { return nil }
+        return folder.children.first { $0.id == id }
+    }
+
+    private var list: some View {
+        List(selection: $selection) {
+            ForEach(Array(folder.children.enumerated()), id: \.element.id) { index, node in
+                ItemRow(node: node, total: folder.size, rank: index)
+                    .tag(node.id)
+            }
+        }
+        .contextMenu(forSelectionType: FileNode.ID.self) { ids in
+            let picked = nodes(for: ids)
+            if picked.count == 1, let node = picked.first, node.canOpen {
+                Button("Open", systemImage: "arrow.right.circle") { model.open(node) }
+            }
+            if !picked.isEmpty {
+                Button("Show in Finder", systemImage: "folder") { model.reveal(picked.map(\.url)) }
+                Divider()
+                Button("Move to Trash", systemImage: "trash", role: .destructive) {
+                    requestTrash(picked.map { (url: $0.url, size: $0.size) })
+                }
+            }
+        } primaryAction: { ids in
+            if let node = nodes(for: ids).first {
+                if node.canOpen { model.open(node) } else { model.reveal([node.url]) }
+            }
+        }
+        .onDeleteCommand {
+            requestTrash(nodes(for: selection).map { (url: $0.url, size: $0.size) })
+        }
+        .listStyle(.inset)
+        .scrollContentBackground(.hidden)
+        .alternatingRowBackgrounds(.disabled)
+        .clipShape(.rect(cornerRadius: 18))
+        .overlay {
+            if folder.children.isEmpty {
+                ContentUnavailableView("Empty Folder", systemImage: "folder")
+            }
+        }
+    }
+
+    private func nodes(for ids: Set<FileNode.ID>) -> [FileNode] {
+        folder.children.filter { ids.contains($0.id) && !$0.isAggregate }
+    }
+}
+
+struct Breadcrumbs: View {
+    let model: ScanModel
+    let folder: FileNode
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Button { model.goUp() } label: {
+                Image(systemName: "chevron.left")
+            }
+            .disabled(folder.parent == nil)
+            .keyboardShortcut(.upArrow, modifiers: .command)
+            .help("Enclosing folder (⌘↑)")
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 4) {
+                    ForEach(folder.lineage) { node in
+                        if node.id != folder.lineage.first?.id {
+                            Image(systemName: "chevron.compact.right").foregroundStyle(.tertiary)
+                        }
+                        Button(node.name) { if node.id != folder.id { model.open(node) } }
+                            .buttonStyle(.plain)
+                            .font(node.id == folder.id ? .headline : .body)
+                            .foregroundStyle(node.id == folder.id ? .primary : .secondary)
+                    }
+                }
+            }
+
+            Spacer(minLength: 12)
+
+            VStack(alignment: .trailing, spacing: 1) {
+                Text(folder.size.bytes)
+                    .font(.title3.weight(.semibold))
+                    .monospacedDigit()
+                    .contentTransition(.numericText(value: Double(folder.size)))
+                Text("\(folder.itemCount.formatted()) items")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .glassCard(cornerRadius: 14)
+    }
+}

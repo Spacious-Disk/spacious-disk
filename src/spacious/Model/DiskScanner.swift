@@ -1,0 +1,159 @@
+import Foundation
+
+/// Thread-safe running totals the UI polls while a scan is in progress.
+final class ScanProgress: @unchecked Sendable {
+    private let lock = NSLock()
+    private var files = 0
+    private var bytes: Int64 = 0
+    private var current = ""
+
+    func record(files: Int, bytes: Int64, current: String) {
+        lock.lock(); defer { lock.unlock() }
+        self.files += files
+        self.bytes += bytes
+        self.current = current
+    }
+
+    var snapshot: (files: Int, bytes: Int64, current: String) {
+        lock.lock(); defer { lock.unlock() }
+        return (files, bytes, current)
+    }
+}
+
+/// Walks a directory tree measuring *allocated* size (what the disk actually
+/// uses, so sparse and APFS-compressed files are reported honestly).
+///
+/// - Top two levels run in parallel via a task group; deeper levels are
+///   synchronous to avoid task overhead on millions of small folders.
+/// - Never crosses into other mounted volumes (skips /System/Volumes/*,
+///   /Volumes/*, /dev) so a scan of "/" isn't double counted.
+/// - Symbolic links are skipped. Hard links may be counted more than once.
+struct DiskScanner: Sendable {
+    let options: ScanOptions
+    let progress: ScanProgress
+
+    typealias Partial = (node: FileNode, largest: [LargeFile])
+
+    private static let keys: [URLResourceKey] = [
+        .isDirectoryKey, .isSymbolicLinkKey, .isPackageKey, .isVolumeKey,
+        .totalFileAllocatedSizeKey, .fileAllocatedSizeKey, .contentModificationDateKey,
+    ]
+    private static let keySet = Set(keys)
+
+    func scan(root: URL) async -> Partial {
+        let values = try? root.resourceValues(forKeys: Self.keySet)
+        return await scanDirectoryAsync(root, values: values, depth: 0)
+    }
+
+    // MARK: - Directory walking
+
+    private func scanDirectoryAsync(_ url: URL, values: URLResourceValues?, depth: Int) async -> Partial {
+        guard depth < 2 else { return scanDirectorySync(url, values: values) }
+        let entries = contents(of: url)
+        var leaves: [Partial] = []
+        var folders: [(URL, URLResourceValues?)] = []
+
+        for (child, v) in entries {
+            switch classify(v) {
+            case .skip: continue
+            case .file: leaves.append(fileEntry(child, values: v))
+            case .package: leaves.append(packageEntry(child, values: v))
+            case .folder: folders.append((child, v))
+            }
+        }
+        report(leaves, at: url)
+
+        let nested = await withTaskGroup(of: Partial.self) { group in
+            for (child, v) in folders {
+                group.addTask { await scanDirectoryAsync(child, values: v, depth: depth + 1) }
+            }
+            var results: [Partial] = []
+            for await result in group { results.append(result) }
+            return results
+        }
+        return assemble(url, values: values, parts: leaves + nested)
+    }
+
+    private func scanDirectorySync(_ url: URL, values: URLResourceValues?) -> Partial {
+        var parts: [Partial] = []
+        var leaves: [Partial] = []
+        for (child, v) in contents(of: url) {
+            if Task.isCancelled { break }
+            switch classify(v) {
+            case .skip: continue
+            case .file: leaves.append(fileEntry(child, values: v))
+            case .package: leaves.append(packageEntry(child, values: v))
+            case .folder: parts.append(scanDirectorySync(child, values: v))
+            }
+        }
+        report(leaves, at: url)
+        return assemble(url, values: values, parts: leaves + parts)
+    }
+
+    // MARK: - Helpers
+
+    private enum Kind { case skip, file, folder, package }
+
+    private func classify(_ v: URLResourceValues?) -> Kind {
+        guard let v else { return .skip }
+        if v.isSymbolicLink == true || v.isVolume == true { return .skip }
+        guard v.isDirectory == true else { return .file }
+        return (options.packagesAsFiles && v.isPackage == true) ? .package : .folder
+    }
+
+    private func contents(of url: URL) -> [(URL, URLResourceValues?)] {
+        var opts: FileManager.DirectoryEnumerationOptions = []
+        if !options.includeHidden { opts.insert(.skipsHiddenFiles) }
+        let urls = (try? FileManager.default.contentsOfDirectory(
+            at: url, includingPropertiesForKeys: Self.keys, options: opts)) ?? []
+        return urls.map { ($0, try? $0.resourceValues(forKeys: Self.keySet)) }
+    }
+
+    private func fileEntry(_ url: URL, values v: URLResourceValues?) -> Partial {
+        let size = Int64(v?.totalFileAllocatedSize ?? v?.fileAllocatedSize ?? 0)
+        let node = FileNode(url: url, isDirectory: false, modified: v?.contentModificationDate,
+                            size: size, itemCount: 1)
+        return (node, [LargeFile(url: url, size: size, modified: v?.contentModificationDate, isPackage: false)])
+    }
+
+    /// Bundles such as .app or .photoslibrary are measured fully but shown as
+    /// a single item, which is how Finder presents them.
+    private func packageEntry(_ url: URL, values v: URLResourceValues?) -> Partial {
+        let inner = scanDirectorySync(url, values: v)
+        let node = FileNode(url: url, isDirectory: false, isPackage: true,
+                            modified: v?.contentModificationDate,
+                            size: inner.node.size, itemCount: inner.node.itemCount)
+        return (node, [LargeFile(url: url, size: node.size, modified: node.modified, isPackage: true)])
+    }
+
+    private func report(_ leaves: [Partial], at url: URL) {
+        let bytes = leaves.reduce(Int64(0)) { $0 + ($1.node.isPackage ? 0 : $1.node.size) }
+        let files = leaves.reduce(0) { $0 + ($1.node.isPackage ? 0 : 1) }
+        progress.record(files: files, bytes: bytes, current: url.path)
+    }
+
+    private func assemble(_ url: URL, values v: URLResourceValues?, parts: [Partial]) -> Partial {
+        var children = parts.map(\.node).sorted { $0.size > $1.size }
+        let total = children.reduce(Int64(0)) { $0 + $1.size }
+        let count = children.reduce(0) { $0 + $1.itemCount }
+
+        if children.count > options.childLimit {
+            let tail = children[options.childLimit...]
+            let tailSize = tail.reduce(Int64(0)) { $0 + $1.size }
+            let tailCount = tail.reduce(0) { $0 + max(1, $1.itemCount) }
+            children = Array(children.prefix(options.childLimit))
+            children.append(FileNode(url: url.appendingPathComponent(".spacious-aggregate"),
+                                     name: "\(tail.count.formatted()) smaller items",
+                                     isDirectory: false, isAggregate: true, modified: nil,
+                                     size: tailSize, itemCount: tailCount))
+        }
+
+        let largest = parts.flatMap(\.largest)
+            .sorted { $0.size > $1.size }
+            .prefix(options.largestFilesLimit)
+
+        let node = FileNode(url: url, isDirectory: true, modified: v?.contentModificationDate,
+                            size: total, itemCount: count, children: children)
+        return (node, Array(largest))
+    }
+}
