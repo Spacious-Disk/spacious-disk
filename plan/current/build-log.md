@@ -100,6 +100,26 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T02:23:41Z` |
+| End | `2026-12-28T02:25:32Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `111` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Docs edit pass: 1 cycle, 3 files changed, prose-check exit 0 (2026-12-28T02:24:43Z)
+- Rework: REQ-001 (U1): the reviewer found that a cancelled poll shows old counts, and that two tests checked too little. No test covers the poll fix, because its timing varies (2026-12-28T02:25:28Z)
+- Clean clone: swift test passes 29 of 29, and make-app.sh exits 0 with no warnings (2026-12-28T02:25:28Z)
+- Baseline check: every earlier test still passes (2026-12-28T02:25:28Z)
+- Complete: P3 (2026-12-28T02:25:32Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T02:25:32Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -109,7 +129,3 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- Docs edit pass: 1 cycle, 3 files changed, prose-check exit 0 (2026-12-28T02:24:43Z)
-- Rework: REQ-001 (U1): the reviewer found that a cancelled poll shows old counts, and that two tests checked too little. No test covers the poll fix, because its timing varies (2026-12-28T02:25:28Z)
-- Clean clone: swift test passes 29 of 29, and make-app.sh exits 0 with no warnings (2026-12-28T02:25:28Z)
-- Baseline check: every earlier test still passes (2026-12-28T02:25:28Z)
