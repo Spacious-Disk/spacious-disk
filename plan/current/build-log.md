@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds four features) (2026-12-28T02:39:23Z)
+- Track: light (one project file, one icon, one entitlements file, and a build script) (2026-12-28T02:39:23Z)
+- Baseline: swift test passes 29 of 29 in a clean clone and in CI on this tree (2026-12-28T02:39:23Z)
+- Version: 0.5.0 (minor bump from 0.4.0) (2026-12-28T02:39:24Z)
+- Backlog pickup: 0000013-trash-shortcut stays for 0000011 (2026-12-28T02:39:24Z)
+- P0 exchange (expected behaviour): Q: what must the bundle hold? / A: an icon, entitlements, and the bundle ID, built from an Xcode project, from section 7 item 2 of HANDOFF.md (2026-12-28T02:39:24Z)
+- P0 exchange (package): Q: does Package.swift stay? / A: yes, because the quality bar names swift build and swift test (2026-12-28T02:39:24Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: make-app.sh builds the bundle in a clean clone and in CI, and the agent reads its contents (2026-12-28T02:39:25Z)
+- P0 exchange (version bump): Q: which version? / A: 0.5.0 (2026-12-28T02:39:25Z)
+- Design confirmed: agent (2026-12-28T02:39:26Z)
