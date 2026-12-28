@@ -21,10 +21,11 @@
 ## Self-corrections
 
 - Four rules could suggest live data, and one item could count in two groups. The reviewer found them. Avoidable: test each rule against data that must stay.
+- The agent wrote the end markers of U1 late, and the log check stopped the archive. It corrected them from the recorded test run.
 
 ## Suggestions
 
-- None.
+- P2: write each marker when the unit ends.
 
 ## Stops
 
