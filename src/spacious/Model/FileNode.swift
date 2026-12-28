@@ -12,6 +12,8 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
     let isDirectory: Bool
     let isPackage: Bool
     let isAggregate: Bool
+    /// Used space on a disk that the scan can't link to a file (ADR-0017).
+    let isUnknown: Bool
     let modified: Date?
     /// The latest change of this item or of anything inside it, folded items included.
     let lastChange: Date?
@@ -21,13 +23,14 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
     @ObservationIgnored weak var parent: FileNode?
 
     init(url: URL, name: String? = nil, isDirectory: Bool, isPackage: Bool = false,
-         isAggregate: Bool = false, modified: Date?, lastChange: Date? = nil, size: Int64, itemCount: Int,
+         isAggregate: Bool = false, isUnknown: Bool = false, modified: Date?, lastChange: Date? = nil, size: Int64, itemCount: Int,
          children: [FileNode] = []) {
         self.url = url
         self.name = name ?? (url.path == "/" ? "Macintosh HD" : url.lastPathComponent)
         self.isDirectory = isDirectory
         self.isPackage = isPackage
         self.isAggregate = isAggregate
+        self.isUnknown = isUnknown
         self.modified = modified
         self.lastChange = children.reduce(Self.later(modified, lastChange)) { Self.later($0, $1.lastChange) }
         self.size = size
@@ -41,7 +44,9 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
         return max(a, b)
     }
 
-    var canOpen: Bool { isDirectory && !isAggregate && !children.isEmpty }
+    /// True for a real file or folder, which the user can show, preview, or remove.
+    var isItem: Bool { !isAggregate && !isUnknown }
+    var canOpen: Bool { isDirectory && isItem && !children.isEmpty }
 
     /// Ancestors from the scan root down to (and including) this node.
     var lineage: [FileNode] {
@@ -78,9 +83,7 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
                 guard let count = child.applyRemoval(ofPath: path, bytes: bytes) else { return nil }
                 removed = count
                 // The child shrank, so its rank may change. The aggregate stays last.
-                children.sort { a, b in
-                    a.isAggregate != b.isAggregate ? b.isAggregate : a.size > b.size
-                }
+                rankChildren()
             }
         } else if let index = children.firstIndex(where: \.isAggregate) {
             let aggregate = children[index]
@@ -96,8 +99,35 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
         return removed
     }
 
+    /// Makes the children of a disk add up to `used`. The Unknown item fills the
+    /// gap. If the found files add up to more, there is no gap to show.
+    func account(forUsed used: Int64) {
+        let found = children.reduce(Int64(0)) { $0 + ($1.isUnknown ? 0 : $1.size) }
+        let gap = used - found
+        let unknown = children.first(where: \.isUnknown)
+        if gap <= 0 {
+            children.removeAll(where: \.isUnknown)
+        } else if let unknown {
+            unknown.size = gap
+        } else {
+            let node = FileNode(url: url.appendingPathComponent(".spacious-unknown"), name: "Unknown",
+                                isDirectory: false, isUnknown: true, modified: nil, size: gap, itemCount: 0)
+            node.parent = self
+            children.append(node)
+        }
+        size = max(used, found)
+        rankChildren()
+    }
+
+    /// Biggest first, with the aggregate entry last.
+    private func rankChildren() {
+        children.sort { a, b in
+            a.isAggregate != b.isAggregate ? b.isAggregate : a.size > b.size
+        }
+    }
+
     func contains(path: String) -> Bool {
-        guard !isAggregate else { return false }
+        guard isItem else { return false }
         let mine = url.path
         if path == mine { return true }
         return path.hasPrefix(mine.hasSuffix("/") ? mine : mine + "/")

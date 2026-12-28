@@ -17,6 +17,7 @@ enum Palette {
     ]
 
     static let other = Color.adaptive(light: 0xA9ADB5, dark: 0x6B7079)
+    static let unknown = Color.adaptive(light: 0x7C818B, dark: 0x9AA0AB)
     static let accent = Color.adaptive(light: 0x4F8A8B, dark: 0x7DBFC0)
 
     static let backdropTop = Color.adaptive(light: 0xF6F7F9, dark: 0x1C1E22)

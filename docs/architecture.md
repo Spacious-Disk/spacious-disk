@@ -29,17 +29,18 @@ flowchart LR
 ```
 
 1. `ScanModel` reads `ScanOptions` from the preferences and starts `DiskScanner` off the main actor.
-2. `DiskScanner` reads folders in parallel down to two levels below the root. Below that level, each branch reads its folders one after another.
+2. `DiskScanner` reads folders in parallel down to two levels below the root.
 3. The scan measures allocated size. It skips symbolic links and mounted volumes, and it counts each hard-linked file once.
 4. Each folder keeps its largest children, up to `childLimit`. One aggregate entry stands for the rest, which limits memory use.
 5. The scan also keeps a list of the largest files, up to `largestFilesLimit`.
 6. `Suggestions` searches the finished tree for five kinds of large item. ADR-0013 lists the rules.
+7. For a whole disk, `ScanModel` sets the total to Used. An Unknown item fills the gap (ADR-0017).
 
 If a folder refuses a read, the scan gives it size 0 and adds one to the count in `ScanProgress`. `ScanModel` keeps the count with the results. If the count is above 0, the results show a notice.
 
 ## Chart and list
 
-`ChartSlices` holds the segments of the ring chart. It also finds the segment under a point, because Swift Charts offers only click selection on macOS. `FolderBrowser` keeps one hover state for the chart, the legend, and the list. The item under the pointer wins over the selected row.
+`ChartSlices` holds the segments of the ring chart. It also finds the segment under the pointer. `FolderBrowser` keeps one hover state for the chart, the legend, and the list. The item under the pointer wins over the selected row.
 
 `QuickLook.swift` opens the system preview for the selected items when the user presses the spacebar.
 

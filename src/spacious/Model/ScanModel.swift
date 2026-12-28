@@ -71,6 +71,8 @@ final class ScanModel {
     private(set) var currentPath = ""
     /// Folders that refused a read in the scan that produced `root`.
     private(set) var skippedFolders = 0
+    /// Used and Available, if the location is a whole disk.
+    private(set) var disk: VolumeInfo?
     private(set) var startedAt: Date?
     private(set) var duration: TimeInterval = 0
     var mode: ResultsMode = .folders
@@ -82,13 +84,17 @@ final class ScanModel {
 
     /// Sends one item to the Trash. Only tests replace it (ADR-0007).
     @ObservationIgnored private let moveItem: (URL) throws -> Void
+    /// Reads the size of a disk, or nil for a folder. Only tests replace it.
+    @ObservationIgnored private let readDisk: (URL) -> VolumeInfo?
 
     init(location: Location,
          moveItem: @escaping (URL) throws -> Void = {
              try FileManager.default.trashItem(at: $0, resultingItemURL: nil)
-         }) {
+         },
+         readDisk: @escaping (URL) -> VolumeInfo? = { VolumeInfo(at: $0) }) {
         self.location = location
         self.moveItem = moveItem
+        self.readDisk = readDisk
     }
 
     var isScanning: Bool { phase == .scanning }
@@ -132,6 +138,8 @@ final class ScanModel {
             self.pollTask?.cancel()
             self.duration = Date.now.timeIntervalSince(self.startedAt ?? .now)
             withAnimation(.smooth(duration: 0.45)) {
+                self.disk = self.readDisk(url)
+                self.accountForDisk(in: result.node)
                 self.skippedFolders = progress.snapshot.skipped
                 self.root = result.node
                 self.current = result.node
@@ -186,7 +194,19 @@ final class ScanModel {
                 failures.append("\(item.url.lastPathComponent): \(error.localizedDescription)")
             }
         }
+        // The Trash still takes up space, so Used stays until the user empties it.
+        // If the disk is gone, the last figures stay.
+        if let root, let last = disk {
+            withAnimation(.smooth) {
+                disk = readDisk(location.url) ?? last
+                accountForDisk(in: root)
+            }
+        }
         return failures
+    }
+
+    private func accountForDisk(in root: FileNode) {
+        if let disk { root.account(forUsed: disk.used) }
     }
 }
 
@@ -203,6 +223,8 @@ final class SessionStore {
     }
 }
 
+/// The space on one disk. Used holds files, Available holds none, and the two add
+/// up to the total. Files that macOS can clear count as Used.
 struct VolumeInfo {
     let name: String
     let total: Int64
@@ -210,13 +232,19 @@ struct VolumeInfo {
     var used: Int64 { total - available }
     var fraction: Double { total > 0 ? Double(used) / Double(total) : 0 }
 
-    static func startupDisk() -> VolumeInfo? {
-        let url = URL(fileURLWithPath: "/")
+    static func startupDisk() -> VolumeInfo? { VolumeInfo(at: URL(fileURLWithPath: "/")) }
+}
+
+extension VolumeInfo {
+    /// Returns nil if `url` isn't the top folder of a disk.
+    init?(at url: URL) {
+        var url = url
+        url.removeAllCachedResourceValues()
         guard let v = try? url.resourceValues(forKeys: [
-            .volumeLocalizedNameKey, .volumeTotalCapacityKey, .volumeAvailableCapacityForImportantUsageKey,
-        ]), let total = v.volumeTotalCapacity else { return nil }
-        return VolumeInfo(name: v.volumeLocalizedName ?? "Macintosh HD",
-                          total: Int64(total),
-                          available: v.volumeAvailableCapacityForImportantUsage ?? 0)
+            .isVolumeKey, .volumeLocalizedNameKey, .volumeTotalCapacityKey, .volumeAvailableCapacityKey,
+        ]), v.isVolume == true, let total = v.volumeTotalCapacity,
+            let available = v.volumeAvailableCapacity else { return nil }
+        self.init(name: v.volumeLocalizedName ?? "Macintosh HD",
+                  total: Int64(total), available: Int64(available))
     }
 }

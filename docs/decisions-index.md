@@ -22,6 +22,7 @@
 | [ADR-0014](adr/0014-menu-commands.md) | Drive the front window from the menu bar | accepted |
 | [ADR-0015](adr/0015-reduce-motion.md) | Stop all motion with one rule per window | accepted |
 | [ADR-0016](adr/0016-results-layout.md) | Stop the detail view from setting the window height | accepted |
+| [ADR-0017](adr/0017-disk-total.md) | Start a disk scan from the used space | accepted |
 
 ## Status key
 

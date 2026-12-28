@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "spacious"
 name: "Spacious Disk"
-feature: "0000015-results-scrollbars"
-version: "0.13.0"
+feature: "0000016-disk-total"
+version: "0.14.0"
 status: "active"
 # The pack has no desktop type. ADR-0004 explains this choice.
 type: "microfrontend"
@@ -81,7 +81,7 @@ quality:
     integration: 0
     e2e: 0
   techDebt:
-    - "A removal of the counted name of a hard-linked file lowers the total until the next scan"
+    - "A removal of the counted name of a hard-linked file lowers the total of a folder scan until the next scan"
     - "The name of an aggregate entry keeps its first number after a removal"
     - "A removed bundle inside an aggregate entry counts as one item, although the scan counted its files"
     - "ScanModel never sets its failed phase"

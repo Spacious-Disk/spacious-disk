@@ -26,7 +26,7 @@ enum Suggestions {
     ) -> [Group] {
         func large(in folder: String) -> [FileNode] {
             (node(at: home.path + folder, under: root)?.children ?? [])
-                .filter { !$0.isAggregate && $0.size >= minimumSize }
+                .filter { $0.isItem && $0.size >= minimumSize }
         }
 
         // A download can keep the date that its server gave it, so the date when

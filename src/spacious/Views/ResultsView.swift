@@ -16,7 +16,7 @@ struct ResultsView: View {
             .labelsHidden()
             .frame(width: 380)
 
-            SkippedFoldersNotice(count: model.skippedFolders)
+            SkippedFoldersNotice(count: model.skippedFolders, hasUnknown: model.root?.children.contains(where: \.isUnknown) ?? false)
 
             Group {
                 switch model.mode {
@@ -43,7 +43,7 @@ struct ResultsView: View {
             Button("Move to Trash", role: .destructive) { performTrash() }
             Button("Cancel", role: .cancel) { pendingTrash = [] }
         } message: {
-            Text("You can restore items from the Trash until it is emptied.")
+            Text("The space becomes available when you empty the Trash. Until then, you can restore the items.")
         }
         .alert("Some items couldn't be moved", isPresented: Binding(
             get: { !trashErrors.isEmpty }, set: { if !$0 { trashErrors = [] } })) {
@@ -57,7 +57,7 @@ struct ResultsView: View {
         let total = pendingTrash.reduce(Int64(0)) { $0 + $1.size }
         let label = pendingTrash.count == 1 ? "“\(pendingTrash[0].url.lastPathComponent)”"
                                             : "\(pendingTrash.count) items"
-        return "Move \(label) to the Trash? This frees about \(total.bytes)."
+        return "Move \(label) (about \(total.bytes)) to the Trash?"
     }
 
     private func requestTrash(_ items: [(url: URL, size: Int64)]) {
@@ -168,13 +168,15 @@ struct FolderBrowser: View {
     }
 
     private func nodes(for ids: Set<FileNode.ID>) -> [FileNode] {
-        folder.children.filter { ids.contains($0.id) && !$0.isAggregate }
+        folder.children.filter { ids.contains($0.id) && $0.isItem }
     }
 }
 
 struct Breadcrumbs: View {
     let model: ScanModel
     let folder: FileNode
+
+    private var isDisk: Bool { model.disk != nil && folder.parent == nil }
 
     var body: some View {
         HStack(spacing: 10) {
@@ -201,11 +203,11 @@ struct Breadcrumbs: View {
             Spacer(minLength: 12)
 
             VStack(alignment: .trailing, spacing: 1) {
-                Text(folder.size.bytes)
+                Text(isDisk ? "\(folder.size.bytes) used" : folder.size.bytes)
                     .font(.title3.weight(.semibold))
                     .monospacedDigit()
                     .contentTransition(.numericText(value: Double(folder.size)))
-                Text("\(folder.itemCount.formatted()) items")
+                Text(isDisk ? "\((model.disk?.available ?? 0).bytes) available" : "\(folder.itemCount.formatted()) items")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

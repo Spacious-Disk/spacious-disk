@@ -57,8 +57,9 @@ struct VolumeGauge: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Image(systemName: "internaldrive").foregroundStyle(.secondary)
-                Text(volume.name).font(.callout.weight(.medium))
+                Text(volume.name).font(.callout.weight(.medium)).lineLimit(1)
                 Spacer()
+                Text(volume.total.bytes).font(.caption).foregroundStyle(.secondary)
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
@@ -70,13 +71,21 @@ struct VolumeGauge: View {
                 }
             }
             .frame(height: 6)
-            Text("\(volume.available.bytes) available of \(volume.total.bytes)")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .contentTransition(.numericText())
+            amount("Used", volume.used)
+            amount("Available", volume.available)
         }
         .padding(12)
         .glassCard(cornerRadius: 14)
         .onAppear { withAnimation(.spring(duration: 0.9, bounce: 0.15).delay(0.2)) { shown = true } }
+    }
+
+    private func amount(_ title: String, _ bytes: Int64) -> some View {
+        HStack {
+            Text(title)
+            Spacer()
+            Text(bytes.bytes).monospacedDigit().contentTransition(.numericText())
+        }
+        .font(.caption)
+        .foregroundStyle(.secondary)
     }
 }

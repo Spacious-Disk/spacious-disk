@@ -2,7 +2,7 @@
 
 **Feature:** Keep the results inside the window
 **Version:** 0.13.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#14](https://github.com/Spacious-Disk/spacious-disk/pull/14). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
