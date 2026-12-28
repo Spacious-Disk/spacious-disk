@@ -18,6 +18,7 @@
 | [ADR-0010](adr/0010-chart-hit-test.md) | Find the chart segment under the pointer with angle maths | accepted |
 | [ADR-0011](adr/0011-quick-look.md) | Preview files with the SwiftUI Quick Look modifier | accepted |
 | [ADR-0012](adr/0012-count-hard-links-once.md) | Count each hard-linked file once per scan | accepted |
+| [ADR-0013](adr/0013-suggestions.md) | Suggest items from five known places | accepted |
 
 ## Status key
 
