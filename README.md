@@ -84,6 +84,7 @@ The [architecture page](docs/architecture.md) explains the parts of the app. The
 
 - A hard-linked file adds its size once. If you move that name to the Trash, the total of a folder scan drops until the next scan. The other names still use the space.
 - Time Machine local snapshots and protected folders count towards **Unknown** in a disk scan. A folder scan leaves them out.
+- Volumes can share the space of one disk. **Used** then covers them all, and **Unknown** holds the files on the other volumes.
 - **Available** can be lower than the figure in Finder, which also counts files that macOS can clear.
 - The app has no sandbox, so the Mac App Store would not accept it.
 

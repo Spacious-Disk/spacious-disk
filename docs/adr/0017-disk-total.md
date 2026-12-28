@@ -42,6 +42,7 @@ The human asked the app to start from the disk size and the free space. The app 
 
 **Negative:**
 - Available can be lower than the figure in Finder.
+- Volumes on one disk share its free space. For a second volume, Unknown also holds the files on the others.
 
 **Risks:**
 - If the found files add up to more than Used, the app shows no Unknown item.
