@@ -1,0 +1,33 @@
+# Build report - 0000010-smart-suggestions
+
+**Run speed:** standard
+
+## Phases
+
+| Phase | Agents | Model tier | Wall clock (min) | Wall clock (s) | Parallel batches |
+|-------|--------|------------|------------------|----------------|------------------|
+| P0 Discovery | 0 | primary | 0 | 8 | 0 |
+| P1 Plan | 0 | primary | 0 | 5 | 0 |
+| P2 Implement | 0 | primary | 4 | 239 | 0 |
+| P3 Validate and Accept | 1 | primary | 4 | 263 | 0 |
+| P4 Ship | 0 | primary | 0 | 2 | 0 |
+
+- The P4 time is provisional. `post-squash.mjs` closes it at the PR's close time.
+
+## Parallelism
+
+- One subagent edited the docs and reviewed the code.
+
+## Self-corrections
+
+- Four rules could suggest live data, and one item could count in two groups. The reviewer found them. Avoidable: test each rule against data that must stay.
+
+## Suggestions
+
+- None.
+
+## Stops
+
+- None in this run.
+
+Inherited failures: none
