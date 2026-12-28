@@ -5,6 +5,8 @@ struct ItemRow: View {
     let node: FileNode
     let total: Int64
     let rank: Int
+    /// True while the pointer is on this row or on its chart segment.
+    var isHovered = false
     @State private var appeared = false
 
     private var fraction: Double { node.fraction(of: total) }
@@ -48,6 +50,12 @@ struct ItemRow: View {
             }
         }
         .padding(.vertical, 5)
+        .background {
+            RoundedRectangle(cornerRadius: 8)
+                .fill(tint.opacity(isHovered ? 0.16 : 0))
+                .padding(.horizontal, -6)
+        }
+        .animation(.smooth(duration: 0.15), value: isHovered)
         .contentShape(.rect)
         .help(node.isAggregate ? "Too small to list individually" : node.url.path)
         .onAppear {
