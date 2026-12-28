@@ -74,6 +74,23 @@ struct DiskTotalTests {
         #expect(root.children.first { $0.isUnknown }?.size == before + item.size)
     }
 
+    @Test("If the app can't read the disk after a removal, it keeps the last figures")
+    func diskGone() async throws {
+        let temp = try TempFolder()
+        try temp.file("one.bin", kilobytes: 64)
+        var answers: [VolumeInfo?] = [Self.disk, nil]
+        let model = ScanModel(location: .custom(temp.url), moveItem: { _ in },
+                              readDisk: { _ in answers.removeFirst() })
+        model.start()
+        while model.isScanning { try await Task.sleep(for: .milliseconds(5)) }
+        let root = try #require(model.root)
+        let item = try #require(root.children.first { $0.isItem })
+
+        #expect(model.moveToTrash([(url: item.url, size: item.size)]).isEmpty)
+        #expect(model.disk?.used == Self.disk.used)
+        #expect(sum(root) == Self.disk.used)
+    }
+
     @Test("The Unknown item has its own segment, whatever its size")
     func segment() async throws {
         let temp = try TempFolder()

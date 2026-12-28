@@ -17,7 +17,8 @@ struct ItemRow: View {
     private var help: String {
         if node.isUnknown {
             return "Used space that the scan can't identify. It can hold protected folders, "
-                + "snapshots, system data, and items moved to the Trash since the scan."
+                + "snapshots, system data, other volumes on the same disk, and items moved "
+                + "to the Trash since the scan."
         }
         return node.isAggregate ? "Too small to list individually" : node.url.path
     }

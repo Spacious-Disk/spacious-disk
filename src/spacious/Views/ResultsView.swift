@@ -16,7 +16,7 @@ struct ResultsView: View {
             .labelsHidden()
             .frame(width: 380)
 
-            SkippedFoldersNotice(count: model.skippedFolders, isDisk: model.disk != nil)
+            SkippedFoldersNotice(count: model.skippedFolders, hasUnknown: model.root?.children.contains(where: \.isUnknown) ?? false)
 
             Group {
                 switch model.mode {
@@ -43,7 +43,7 @@ struct ResultsView: View {
             Button("Move to Trash", role: .destructive) { performTrash() }
             Button("Cancel", role: .cancel) { pendingTrash = [] }
         } message: {
-            Text("You can restore items from the Trash until it is emptied.")
+            Text("The space becomes available when you empty the Trash. Until then, you can restore the items.")
         }
         .alert("Some items couldn't be moved", isPresented: Binding(
             get: { !trashErrors.isEmpty }, set: { if !$0 { trashErrors = [] } })) {
@@ -57,7 +57,7 @@ struct ResultsView: View {
         let total = pendingTrash.reduce(Int64(0)) { $0 + $1.size }
         let label = pendingTrash.count == 1 ? "“\(pendingTrash[0].url.lastPathComponent)”"
                                             : "\(pendingTrash.count) items"
-        return "Move \(label) to the Trash? This frees about \(total.bytes)."
+        return "Move \(label) (about \(total.bytes)) to the Trash?"
     }
 
     private func requestTrash(_ items: [(url: URL, size: Int64)]) {

@@ -138,6 +138,7 @@ final class ScanModel {
             self.pollTask?.cancel()
             self.duration = Date.now.timeIntervalSince(self.startedAt ?? .now)
             withAnimation(.smooth(duration: 0.45)) {
+                self.disk = self.readDisk(url)
                 self.accountForDisk(in: result.node)
                 self.skippedFolders = progress.snapshot.skipped
                 self.root = result.node
@@ -194,14 +195,17 @@ final class ScanModel {
             }
         }
         // The Trash still takes up space, so Used stays until the user empties it.
-        if let root, disk != nil {
-            withAnimation(.smooth) { accountForDisk(in: root) }
+        // If the disk is gone, the last figures stay.
+        if let root, let last = disk {
+            withAnimation(.smooth) {
+                disk = readDisk(location.url) ?? last
+                accountForDisk(in: root)
+            }
         }
         return failures
     }
 
     private func accountForDisk(in root: FileNode) {
-        disk = readDisk(location.url)
         if let disk { root.account(forUsed: disk.used) }
     }
 }

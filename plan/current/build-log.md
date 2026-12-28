@@ -103,3 +103,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Rework: REQ-001 (U1): the reviewer found stale figures after a disk goes away, and two texts that did not match the new total (2026-12-28T05:49:41Z)
+- Docs edit pass: 1 cycle, one reviewer, 3 files changed, prose-check exit 0 (2026-12-28T05:49:41Z)
