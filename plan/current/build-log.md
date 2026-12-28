@@ -68,9 +68,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T03:11:24Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-28T03:13:59Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `155` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -86,3 +86,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: 3 tests pass, one of them with 200 names in parallel branches (2026-12-28T03:13:56Z)
 - Tests run: REQ-002: the total matches du, and the scan is 8.6% slower at the median (2026-12-28T03:13:57Z)
 - Tests run: full suite: 45 passed, 0 failed (2026-12-28T03:13:57Z)
+- Complete: P2 (2026-12-28T03:13:59Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T03:13:59Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
