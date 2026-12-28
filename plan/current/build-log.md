@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2026-12-28T03:11:13Z)
+- Track: light (one register of linked files in the scanner) (2026-12-28T03:11:14Z)
+- Baseline: swift test passes 40 of 40 in CI on this tree (2026-12-28T03:11:14Z)
+- Version: 0.9.0 (minor bump from 0.8.0) (2026-12-28T03:11:14Z)
+- Backlog pickup: none for this feature (2026-12-28T03:11:15Z)
+- P0 exchange (expected behaviour): Q: what does the user see? / A: a file with several hard links adds its size once to the totals and once to the largest files (2026-12-28T03:11:15Z)
+- P0 exchange (edge case): Q: what if one link sits outside the scan? / A: the link inside the scan counts as normal (2026-12-28T03:11:15Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests build hard links in temporary folders, and the agent compares the total with the du command (2026-12-28T03:11:15Z)
+- P0 exchange (version bump): Q: which version? / A: 0.9.0 (2026-12-28T03:11:16Z)
+- Design confirmed: agent (2026-12-28T03:11:17Z)
