@@ -88,19 +88,28 @@ struct FolderBrowser: View {
             Breadcrumbs(model: model, folder: folder)
 
             HStack(alignment: .top, spacing: 14) {
-                UsageChart(folder: folder, selected: selectedPath, hovered: $hovered) { node in
-                    selection = [node.id]
-                } activate: { node in
-                    if node.canOpen { model.open(node) } else { selection = [node.id] }
+                // In a short window, the chart card scrolls.
+                ViewThatFits(in: .vertical) {
+                    chart
+                    ScrollView { chart }
+                        .frame(width: 356)
                 }
-                .frame(width: 320)
-                .padding(18)
                 .glassCard()
 
                 list
                     .glassCard()
             }
         }
+    }
+
+    private var chart: some View {
+        UsageChart(folder: folder, selected: selectedPath, hovered: $hovered) { node in
+            selection = [node.id]
+        } activate: { node in
+            if node.canOpen { model.open(node) } else { selection = [node.id] }
+        }
+        .frame(width: 320)
+        .padding(18)
     }
 
     private var selectedPath: String? {
