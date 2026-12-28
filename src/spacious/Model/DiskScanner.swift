@@ -118,7 +118,9 @@ struct DiskScanner: Sendable {
                 .map { ($0, try? $0.resourceValues(forKeys: Self.keySet)) }
         } catch {
             // A folder that vanished during the scan holds nothing to count.
-            if (error as? CocoaError)?.code != .fileReadNoSuchFile { progress.recordSkippedFolder() }
+            let reason = error as NSError
+            let vanished = reason.domain == NSCocoaErrorDomain && reason.code == NSFileReadNoSuchFileError
+            if !vanished { progress.recordSkippedFolder() }
             return []
         }
     }
