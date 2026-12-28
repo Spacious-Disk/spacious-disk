@@ -17,7 +17,7 @@ As a Mac user, I see large items that people often remove, so that I can free sp
 ## Functional Requirements
 - The app searches the results of the scan for the five groups.
 - An item needs at least 50 MB. A download also needs an age of 180 days.
-- A `node_modules` folder needs a `package.json` beside it.
+- A `node_modules` folder needs a `package.json` and a lock file beside it.
 
 ## Acceptance Criteria
 - [ ] AC-1: Five groups

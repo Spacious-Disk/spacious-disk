@@ -18,11 +18,14 @@ The roadmap asks for a panel that lists caches, old downloads, and other common 
 
 ## Decision
 
-- The app searches the results of the scan. It reads no other folder.
+- The app searches the results of the scan. It reads no folder outside the scan.
 - The five groups are caches, old downloads, Xcode build data, device backups, and `node_modules` folders.
-- An item needs at least 50 MB. A download also needs 180 days since it arrived and since its last change.
-- A `node_modules` folder counts only with a `package.json` beside it, because `npm install` can then bring it back.
-- The app selects nothing. Each removal goes through the same question and the Trash.
+- An item needs at least 50 MB. A download also needs 180 days since it arrived and since the last change inside it.
+- A `node_modules` folder counts only with a `package.json` and a lock file beside it. A package manager can then bring it back.
+- Caches of JetBrains IDEs and Android Studio stay out, because they hold Local History.
+- The `node_modules` search skips hidden folders, apps, and `~/Library`, because installed tools live there.
+- The app selects nothing. Each removal goes to the Trash.
+- The app asks before each removal, unless the user turned off that question.
 
 ## Alternatives Considered
 
@@ -44,10 +47,12 @@ The roadmap asks for a panel that lists caches, old downloads, and other common 
 - The user finds common large items without a search.
 
 **Negative:**
-- The paths of five places live in the source.
+- The paths of four places live in the source. If macOS moves one, its group stays empty.
 
 **Risks:**
-- A user could remove the only copy of a backup. The note warns them, and the Trash keeps the item.
+- A user could remove the only copy of a backup. The note warns them, and the Trash keeps the item until the user empties it.
+
+- An app could keep work in its cache that nothing rebuilds. The note asks the user to check.
 
 ## Related ADRs
 

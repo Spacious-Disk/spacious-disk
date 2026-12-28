@@ -106,3 +106,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Rework: REQ-001 (U1): the reviewer found four rules that could suggest live data and one double count. Five new tests cover the tighter rules (2026-12-28T03:29:46Z)
+- Docs edit pass: 1 cycle, 2 files changed, prose-check exit 0 (2026-12-28T03:29:46Z)
