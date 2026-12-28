@@ -77,3 +77,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-28T04:12:03Z)
+- GREEN: U1 (2026-12-28T04:13:06Z)
+- Done: U1 (code, inline, none, 2026-12-28T04:13:07Z)
+- RED: U2 (docs, 2026-12-28T04:13:08Z)
+- GREEN: U2 (docs, 2026-12-28T04:13:12Z)
+- Done: U2 (docs, inline, none, 2026-12-28T04:13:12Z)
+- Tests run: REQ-001: 4 new cases pass, and the real views show no movement with the rule on (2026-12-28T04:13:13Z)
+- Tests run: REQ-002: 16 pictures of each still view match (2026-12-28T04:13:13Z)
+- Tests run: full suite: 63 passed, 0 failed (2026-12-28T04:13:13Z)

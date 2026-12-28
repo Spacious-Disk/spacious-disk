@@ -164,6 +164,8 @@ Muted, desaturated hues. Each colour has a lighter dark-mode version so contrast
 | Appearance picker | `matchedGeometryEffect` selection ring with a spring |
 | Disk gauge | Spring fill on appear |
 
+With Reduce Motion on, `followsReduceMotion()` stops all of these at the top of each window. The scanning ring then shows a full circle.
+
 ---
 
 ## 5. Architecture
@@ -222,6 +224,7 @@ flowchart LR
 | `Views/ScanningView.swift` | Progress ring and live counters |
 | `Views/ResultsView.swift` | Mode picker, Trash confirmation and error alert, `FolderBrowser`, `Breadcrumbs` |
 | `Views/UsageChart.swift` | Swift Charts `SectorMark` ring, centre label, legend |
+| `Theme/Motion.swift` | The Reduce Motion rule for each window |
 | `Views/MenuCommands.swift` | File and View menus, with every shortcut |
 | `Views/QuickLook.swift` | The spacebar and the Quick Look panel for both result views |
 | `Views/ChartSlices.swift` | The segments of the ring, and the segment under the pointer |
@@ -274,7 +277,7 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 6. **Done in 0.9.0:** one count for each hard-linked file
 7. **Done in 0.10.0:** a Suggestions view for five groups of large items
 8. **Done in 0.11.0:** commands in the File and View menus
-9. **Reduce Motion support:** check `accessibilityReduceMotion` and drop the staggered and push animations
+9. **Done in 0.12.0:** no animation while Reduce Motion is on
 10. **Unit tests** for `DiskScanner` (temporary directory fixtures) and `FileNode.applyRemoval`
 11. **Developer ID signing and notarisation** for distribution
 
@@ -313,6 +316,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Without Full Disk Access, scan Home. A notice shows how many folders the scan skipped. Its button opens the Full Disk Access settings.
 - [ ] With Full Disk Access, scan Macintosh HD. The total is close to the used space in Finder.
 - [ ] Watch Activity Monitor during that scan. The memory use stays reasonable.
+- [ ] Turn on Reduce Motion in System Settings while the app runs. Nothing slides, grows, or spins, and a scan still shows its progress.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---
