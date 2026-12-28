@@ -19,7 +19,7 @@ Each folder keeps its largest children and folds the rest into one aggregate ent
 ## Decision
 
 - A removal walks to the deepest folder that holds the path.
-- If that folder has no node for the item, its aggregate entry loses the size and one item.
+- If that folder has no node for the item, its aggregate entry loses the size and one item. Each folder above the item loses the same.
 - If that folder has no aggregate entry either, nothing changes.
 
 ## Alternatives Considered
@@ -38,7 +38,7 @@ Each folder keeps its largest children and folds the rest into one aggregate ent
 ## Consequences
 
 **Positive:**
-- A folder always equals the sum of its children.
+- After a removal, a folder's size still equals the sum of its children's sizes.
 
 **Negative:**
 - A folded bundle counts as one item, although the scan counted its files.
