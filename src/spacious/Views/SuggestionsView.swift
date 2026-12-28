@@ -40,6 +40,7 @@ struct SuggestionsView: View {
             model.reveal(items(for: ids).map(\.url))
         }
         .onDeleteCommand { trash(items(for: selection)) }
+        .menuTrash(isOn: !items(for: selection).isEmpty) { trash(items(for: selection)) }
         .quickLook($preview, items: items(for: selection).map(\.url))
         .listStyle(.inset)
         .scrollContentBackground(.hidden)

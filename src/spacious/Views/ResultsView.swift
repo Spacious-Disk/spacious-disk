@@ -140,9 +140,8 @@ struct FolderBrowser: View {
                 if node.canOpen { model.open(node) } else { model.reveal([node.url]) }
             }
         }
-        .onDeleteCommand {
-            requestTrash(nodes(for: selection).map { (url: $0.url, size: $0.size) })
-        }
+        .onDeleteCommand(perform: trashSelection)
+        .menuTrash(isOn: !nodes(for: selection).isEmpty, perform: trashSelection)
         .quickLook($preview, items: nodes(for: selection).map(\.url))
         .listStyle(.inset)
         .scrollContentBackground(.hidden)
@@ -153,6 +152,10 @@ struct FolderBrowser: View {
                 ContentUnavailableView("Empty Folder", systemImage: "folder")
             }
         }
+    }
+
+    private func trashSelection() {
+        requestTrash(nodes(for: selection).map { (url: $0.url, size: $0.size) })
     }
 
     private func nodes(for ids: Set<FileNode.ID>) -> [FileNode] {
@@ -170,7 +173,6 @@ struct Breadcrumbs: View {
                 Image(systemName: "chevron.left")
             }
             .disabled(folder.parent == nil)
-            .keyboardShortcut(.upArrow, modifiers: .command)
             .help("Enclosing folder (⌘↑)")
 
             ScrollView(.horizontal, showsIndicators: false) {

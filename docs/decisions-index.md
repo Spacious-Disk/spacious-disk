@@ -19,6 +19,7 @@
 | [ADR-0011](adr/0011-quick-look.md) | Preview files with the SwiftUI Quick Look modifier | accepted |
 | [ADR-0012](adr/0012-count-hard-links-once.md) | Count each hard-linked file once per scan | accepted |
 | [ADR-0013](adr/0013-suggestions.md) | Suggest items from five known places | accepted |
+| [ADR-0014](adr/0014-menu-commands.md) | Drive the front window from the menu bar | accepted |
 
 ## Status key
 

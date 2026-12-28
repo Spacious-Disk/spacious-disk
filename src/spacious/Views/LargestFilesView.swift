@@ -63,7 +63,8 @@ struct LargestFilesView: View {
             } primaryAction: { ids in
                 model.reveal(files(for: ids).map(\.url))
             }
-            .onDeleteCommand { requestTrash(files(for: selection).map { (url: $0.url, size: $0.size) }) }
+            .onDeleteCommand(perform: trashSelection)
+            .menuTrash(isOn: !files(for: selection).isEmpty, perform: trashSelection)
             .quickLook($preview, items: files(for: selection).map(\.url))
             .scrollContentBackground(.hidden)
             .clipShape(.rect(cornerRadius: 18))
@@ -96,6 +97,10 @@ struct LargestFilesView: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .glassCard(cornerRadius: 14)
+    }
+
+    private func trashSelection() {
+        requestTrash(files(for: selection).map { (url: $0.url, size: $0.size) })
     }
 
     private func files(for ids: Set<LargeFile.ID>) -> [LargeFile] {

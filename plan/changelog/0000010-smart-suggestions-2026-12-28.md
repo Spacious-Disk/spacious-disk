@@ -2,7 +2,7 @@
 
 **Feature:** Suggest large items that people often remove
 **Version:** 0.10.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#10](https://github.com/Spacious-Disk/spacious-disk/pull/10). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
