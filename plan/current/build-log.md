@@ -70,6 +70,32 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T00:07:04Z` |
+| End | `2026-12-28T00:08:23Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `79` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-28T00:07:05Z)
+- GREEN: U1 (2026-12-28T00:07:51Z)
+- Requirement change: cosmetic: scripts/make-app.sh reads the version from component.yml, because it held 0.1.0 as fixed text (2026-12-28T00:08:07Z)
+- P2 finding: a scratch run shows applyRemoval leaves the item count of each higher ancestor unchanged. Filed as 0000014 (2026-12-28T00:08:08Z)
+- Done: U1 (content, inline, none, 2026-12-28T00:08:08Z)
+- RED: U2 docs (2026-12-28T00:08:21Z)
+- GREEN: U2 (2026-12-28T00:08:22Z)
+- Tests run: REQ-001: the doc check passes for the manifest fields and the version, and swift build prints no warning (2026-12-28T00:08:22Z)
+- Tests run: REQ-002: the doc check passes for 6 preferences and the names in the architecture page (2026-12-28T00:08:22Z)
+- Tests run: full suite: 1 passed, 0 failed (swift build, no unit suite exists) (2026-12-28T00:08:23Z)
+- Complete: P2 (2026-12-28T00:08:23Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T00:08:23Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
