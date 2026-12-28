@@ -18,10 +18,10 @@ A shell script wrote the app bundle by hand, with no icon and no entitlements. T
 
 ## Decision
 
-- `SpaciousDisk.xcodeproj` builds the app bundle. It reads `src/spacious` as a folder, so a new source file needs no project change.
+- `SpaciousDisk.xcodeproj` builds the app bundle. It reads five subfolders of `src/spacious`, so a new file in one of them needs no project change.
 - `Package.swift` stays for `swift build` and `swift test`.
-- The app stays outside the sandbox, because it reads any folder that the user picks.
-- The app turns on the hardened runtime, which notarisation requires.
+- The app stays outside the sandbox, because it scans the home folder and the startup disk without an open panel.
+- The project turns on the hardened runtime, which notarisation requires.
 - `scripts/make-icon.swift` draws the icon.
 
 ## Alternatives Considered
@@ -41,13 +41,14 @@ A shell script wrote the app bundle by hand, with no icon and no entitlements. T
 ## Consequences
 
 **Positive:**
-- The human can archive and sign the app in Xcode.
+- The human can archive the app in Xcode, then sign it after they set a team and a certificate.
 
 **Negative:**
 - Two build files describe one app.
 
 **Risks:**
 - A setting could differ between them. CI builds both.
+- The project repeats the version. `make-app.sh` stops if it differs from `component.yml`.
 
 ## Related ADRs
 

@@ -22,7 +22,7 @@ Spacious Disk is a native macOS disk-usage analyser written in SwiftUI. It scans
 |---|---|---|
 | UI framework | SwiftUI + Swift Charts | Native look, built-in animations, Liquid Glass |
 | Target OS | macOS 26 Tahoe, minimum macOS 15 | Liquid Glass on 26, material fallback on 15 |
-| Project format | Xcode project for the app, Swift Package for the tests | The project gives the bundle its icon and entitlements. See ADR-0008. |
+| Project format | Xcode project for the app, Swift Package for `swift run` and `swift test` | The project gives the bundle its icon and entitlements. See ADR-0008. |
 | Language mode | Swift 6 tools, **Swift 5 language mode** | Avoids strict-concurrency errors on the first build |
 | Sandbox | None | Needs to read arbitrary folders; not App Store ready |
 | Size measure | Allocated size (`totalFileAllocatedSize`) | Matches the space actually used on disk (sparse and compressed files) |
@@ -261,7 +261,7 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 ### Suggested refinements (priority order)
 
 1. **Get it compiling** and fix any runtime layout issues in both themes
-2. **Convert to `.xcodeproj` or XcodeGen** for an asset catalogue, app icon, entitlements and a proper bundle ID
+2. **Done in 0.5.0:** `.xcodeproj` for an asset catalogue, app icon, entitlements and a proper bundle ID
 3. **Count skipped folders** (permission denied) and show "N folders couldn't be read, grant Full Disk Access"
 4. **Hover selection** on the chart (`onContinuousHover` plus angle maths) linked to row highlighting
 5. **Quick Look** (spacebar) for selected files

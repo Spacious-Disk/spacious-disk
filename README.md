@@ -15,7 +15,7 @@ Run these commands from the repository root:
 - To build the app, run `./scripts/make-app.sh`. The script creates `build/Spacious Disk.app` for Apple silicon and Intel, with an ad-hoc signature.
 - To use Xcode, open `SpaciousDisk.xcodeproj`, choose the **Spacious Disk** scheme and **My Mac**, then press ⌘R.
 
-If the build reports a missing `SwiftUIMacros` plugin, your Mac uses the Command Line Tools. Select the Xcode toolchain first:
+If the build reports a missing `SwiftUIMacros` plugin, or `xcodebuild` asks for Xcode, your Mac uses the Command Line Tools. Select the Xcode toolchain first:
 
 ```bash
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
@@ -69,7 +69,7 @@ src/spacious/
 └── Views/                   Content, sidebar, welcome, scanning, results, chart, rows, table
 ```
 
-To change the icon, edit `scripts/make-icon.swift` and run `swift scripts/make-icon.swift`.
+To change the icon, edit `scripts/make-icon.swift`. Then run `swift scripts/make-icon.swift` from the repository root.
 
 The [architecture page](docs/architecture.md) explains the parts of the app. The [handoff notes](HANDOFF.md) describe the design.
 
