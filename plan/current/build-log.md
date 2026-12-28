@@ -35,3 +35,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Blocked: north-star conflict: the squash commit bb21a35 of PR 2 had a personal author address (2026-12-28T01:32:14Z)
+- Resolved: north-star conflict: the human approved a second rewrite, and 8b66177 replaced bb21a35 on main with the same tree (2026-12-28T01:32:15Z)
+- P0 finding: the gh token lacks the user:email scope, so the agent holds the next merge until it can read the setting (2026-12-28T01:32:15Z)
+- Adoption mode: standard-iterative (plan/_archive holds two features) (2026-12-28T01:32:15Z)
+- Track: light (unit tests, one CI job, and a small fix to applyRemoval) (2026-12-28T01:32:16Z)
+- Baseline: the clean-clone build passed on this tree in P3 of 0000002, and no unit suite exists yet (2026-12-28T01:32:16Z)
+- Version: 0.3.0 (minor bump from 0.2.0) (2026-12-28T01:32:16Z)
+- Backlog pickup: 0000014-removal-counts pulled in. 0000013-trash-shortcut stays for 0000004 (2026-12-28T01:32:16Z)
+- P0 exchange (expected behaviour): Q: what must the tests cover? / A: DiskScanner and FileNode.applyRemoval on temporary folders, from north star step 3 (2026-12-28T01:32:17Z)
+- P0 exchange (aggregate): Q: how does a removal change a folder that hides the item? / A: it lowers the aggregate entry of the deepest folder, because that entry holds the item (2026-12-28T01:32:17Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: swift test passes in a clean clone and in a macOS CI job (2026-12-28T01:32:17Z)
+- P0 exchange (version bump): Q: which version? / A: 0.3.0 (2026-12-28T01:32:17Z)
+- Design confirmed: agent (2026-12-28T01:32:18Z)
