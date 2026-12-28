@@ -77,3 +77,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-28T03:51:33Z)
+- GREEN: U1 (2026-12-28T03:56:44Z)
+- Done: U1 (code, inline, none, 2026-12-28T03:56:44Z)
+- RED: U2 (docs, 2026-12-28T03:56:45Z)
+- GREEN: U2 (docs, 2026-12-28T03:57:02Z)
+- Done: U2 (docs, inline, none, 2026-12-28T03:57:03Z)
+- Tests run: REQ-001: 4 new tests pass, and the real menu reacts in a test window with a simulated focus (2026-12-28T03:57:03Z)
+- Tests run: REQ-002: the menu command asks before it moves an item, in a test window (2026-12-28T03:57:03Z)
+- Tests run: full suite: 62 passed, 0 failed (2026-12-28T03:57:04Z)
