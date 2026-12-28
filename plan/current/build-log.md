@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-27T17:49:08Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-28T00:05:59Z` |
+| Wall clock | `376` |
+| Wall clock (s) | `22611` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -46,3 +46,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (acceptance check): Q: how does the agent prove a match? / A: a script compares each documented file, key, and default with the source (2026-12-28T00:05:46Z)
 - P0 exchange (version bump): Q: which version? / A: 0.2.0, read from component.yml from now on (2026-12-28T00:05:46Z)
 - Backlog pickup: 0000013-trash-shortcut stays for 0000004, because this feature changes no command (2026-12-28T00:05:46Z)
+- Design confirmed: agent (2026-12-28T00:05:58Z)
+- Complete: P0 (2026-12-28T00:05:59Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T00:05:59Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
