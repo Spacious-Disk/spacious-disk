@@ -23,7 +23,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 9 | 0000009-hard-link-dedup | Count hard links once | Totals count each hard-linked file once | shipped | [#9](https://github.com/Spacious-Disk/spacious-disk/pull/9) |
 | 10 | 0000010-smart-suggestions | Suggest space to free | A panel lists caches, old downloads, and other common large items | shipped | [#10](https://github.com/Spacious-Disk/spacious-disk/pull/10) |
 | 11 | 0000011-menu-commands | Add menu commands | The File and View menus drive scanning and view switching | shipped | [#11](https://github.com/Spacious-Disk/spacious-disk/pull/11) |
-| 12 | 0000012-reduce-motion | Support Reduce Motion | The app drops staggered and push animations when the system asks | active | - |
+| 12 | 0000012-reduce-motion | Support Reduce Motion | The app drops staggered and push animations when the system asks | shipped | [#12](https://github.com/Spacious-Disk/spacious-disk/pull/12) |
 
 ## Change log
 
@@ -53,3 +53,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-28T03:50:21Z: 0000011-menu-commands set to active (first planned row).
 - 2026-12-28T04:11:05Z: 0000011-menu-commands set to shipped (PR 11 squashed into main).
 - 2026-12-28T04:11:06Z: 0000012-reduce-motion set to active (first planned row).
+- 2026-12-28T04:21:23Z: 0000012-reduce-motion set to shipped (PR 12 squashed into main).
