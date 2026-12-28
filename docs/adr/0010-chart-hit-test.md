@@ -14,7 +14,7 @@ version: "0.7.0"
 
 ## Context
 
-`chartAngleSelection` needs a click on macOS. The north star asks for hover that links the chart to the list.
+`chartAngleSelection` needs a click on macOS. The roadmap asks for hover that links the chart to the list.
 
 ## Decision
 
@@ -42,7 +42,7 @@ version: "0.7.0"
 - The user can link a segment to a row without a click.
 
 **Negative:**
-- The app repeats the ring size that Swift Charts draws.
+- The app repeats the layout rules that Swift Charts uses to draw the ring.
 
 **Risks:**
 - A later Swift Charts release could draw sectors in another way. The highlight would then land on the wrong segment.

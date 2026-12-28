@@ -8,6 +8,7 @@ out_of_scope:
 sections:
   - "Parts"
   - "Scan flow"
+  - "Chart and list"
   - "Trash flow"
   - "Data ownership"
   - "External dependencies"

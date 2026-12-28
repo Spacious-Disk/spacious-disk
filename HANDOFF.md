@@ -90,7 +90,8 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 
 - **Folders view:**
   - Breadcrumb bar with the folder's total size and item count
-  - Ring chart of the top eight children plus "Everything else"; click a segment to select it, double-click to open it
+  - Ring chart of the top eight children plus "Everything else"
+  - Point at a segment to highlight its row, click to select it, or double-click to open it
   - Ranked list with icon, name, percentage, size and a proportional bar
   - Double-click a folder to drill in; ⌘↑ or the breadcrumbs to go back
 - **Largest Files view:** a table of the biggest files and bundles anywhere in the scan (name, size bar, modified date, location), with a summary of the top 10 and the current selection
@@ -151,7 +152,7 @@ Muted, desaturated hues. Each colour has a lighter dark-mode version so contrast
 
 | Element | Animation |
 |---|---|
-| Ring chart | Spring sweep-in on appear; selected segment grows and the others dim |
+| Ring chart | Spring sweep-in on appear; the segment under the pointer, or else the selected one, grows and the others dim |
 | List bars | Spring growth from the left, staggered 25 ms per row for the first 20 rows |
 | Numbers | `.contentTransition(.numericText())` for sizes and counts |
 | Drill in / out | `.push` transition from the trailing or leading edge depending on direction |
@@ -220,6 +221,7 @@ flowchart LR
 | `Views/ScanningView.swift` | Progress ring and live counters |
 | `Views/ResultsView.swift` | Mode picker, Trash confirmation and error alert, `FolderBrowser`, `Breadcrumbs` |
 | `Views/UsageChart.swift` | Swift Charts `SectorMark` ring, centre label, legend |
+| `Views/ChartSlices.swift` | The segments of the ring, and the segment under the pointer |
 | `Views/ItemRow.swift` | Ranked row with animated bar; `FileIcon` with an `NSCache` |
 | `Views/LargestFilesView.swift` | `Table` of the largest files, summary bar |
 | `SpaciousDisk.xcodeproj` | Builds the app bundle, with the icon, the entitlements, and an ad-hoc signature |
@@ -242,7 +244,6 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 | `if let` inside `.toolbar {}` | `Views/ContentView.swift` | `ToolbarContentBuilder` support; switch to `if model != nil` if needed |
 | `contextMenu(forSelectionType:)` placement | `ResultsView.swift`, `LargestFilesView.swift` | Must be attached directly to `List` / `Table` (it currently is) |
 | `SectorMark(outerRadius:)` and `.cornerRadius` | `Views/UsageChart.swift` | Swift Charts API shape |
-| `Slice: Equatable` holding `Color` and `FileNode?` | `Views/UsageChart.swift` | Drop `Equatable` if it isn't needed |
 | `Tab("…", systemImage:)` without a selection | `Settings/SettingsView.swift` | macOS 15 `Tab` API |
 | `Timer.publish` | `Views/SidebarView.swift` | `import Combine` is present |
 | SF Symbol names | various | `sparkle.magnifyingglass`, `menubar.dock.rectangle`, `chevron.compact.right` |
@@ -257,14 +258,13 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 - Purgeable space and Time Machine local snapshots aren't shown
 - Not sandboxed, so not ready for the Mac App Store (would need security-scoped bookmarks)
 - The scan counts folders it can't read but doesn't list them. The `.failed` phase exists but is never set.
-- `chartAngleSelection` needs a click on macOS, not hover
 
 ### Suggested refinements (priority order)
 
 1. **Get it compiling** and fix any runtime layout issues in both themes
 2. **Done in 0.5.0:** `.xcodeproj` for an asset catalogue, app icon, entitlements and a proper bundle ID
 3. **Done in 0.6.0:** a count of skipped folders, with a notice about Full Disk Access
-4. **Hover selection** on the chart (`onContinuousHover` plus angle maths) linked to row highlighting
+4. **Done in 0.7.0:** hover on the chart, linked to row highlighting
 5. **Quick Look** (spacebar) for selected files
 6. **Hard-link de-duplication** using inode and device IDs (`fileResourceIdentifierKey`)
 7. **Smart suggestions panel:** caches, old Downloads, Xcode DerivedData, iOS backups, large `node_modules`
@@ -298,6 +298,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Quit and open the app again. The appearance stays.
 - [ ] Scan Home. The progress moves, and **Stop** works.
 - [ ] Open a folder and go back. The animation and the breadcrumbs match the direction.
+- [ ] Point at a chart segment, a legend entry, and a row. Each one highlights the matching item. One click on a segment selects its row, and a double-click opens the folder.
 - [ ] Choose **Show in Finder**. Finder selects the file.
 - [ ] Move a test file to the Trash. The app asks first, the file reaches the Trash, and the chart and the list update.
 - [ ] Select an item and press `⌘⌫`. The app asks to move it to the Trash.

@@ -68,6 +68,34 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T02:56:42Z` |
+| End | `2026-12-28T02:57:56Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `74` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-28T02:56:48Z)
+- GREEN: U1 (2026-12-28T02:57:43Z)
+- Done: U1 (code, inline, none, 2026-12-28T02:57:43Z)
+- RED: U2 (2026-12-28T02:57:44Z)
+- RED: U3 (docs, 2026-12-28T02:57:44Z)
+- GREEN: U2 (2026-12-28T02:57:50Z)
+- Done: U2 (code, inline, none, 2026-12-28T02:57:50Z)
+- GREEN: U3 (docs, 2026-12-28T02:57:51Z)
+- Done: U3 (docs, inline, none, 2026-12-28T02:57:51Z)
+- Tests run: REQ-001: the hit test passes, and it matches the pixels of a rendered chart (2026-12-28T02:57:51Z)
+- Tests run: REQ-002: the row and priority tests pass (2026-12-28T02:57:52Z)
+- Tests run: full suite: 38 passed, 0 failed (2026-12-28T02:57:52Z)
+- Complete: P2 (2026-12-28T02:57:56Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T02:57:56Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
