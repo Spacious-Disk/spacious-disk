@@ -94,6 +94,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T05:44:35Z` |
+| End | `2026-12-28T05:50:24Z` |
+| Wall clock | `5` |
+| Wall clock (s) | `349` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Rework: REQ-001 (U1): the reviewer found stale figures after a disk goes away, and two texts that did not match the new total (2026-12-28T05:49:41Z)
+- Docs edit pass: 1 cycle, one reviewer, 3 files changed, prose-check exit 0 (2026-12-28T05:49:41Z)
+- Clean clone: swift test passes 73 of 73, and the bundle matches 15 of 15 facts (2026-12-28T05:50:23Z)
+- Complete: P3 (2026-12-28T05:50:24Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T05:50:24Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -103,5 +122,3 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- Rework: REQ-001 (U1): the reviewer found stale figures after a disk goes away, and two texts that did not match the new total (2026-12-28T05:49:41Z)
-- Docs edit pass: 1 cycle, one reviewer, 3 files changed, prose-check exit 0 (2026-12-28T05:49:41Z)
