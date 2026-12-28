@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2026-12-28T05:41:40Z)
+- Track: light (one new item in the tree, and one source for Used and Available) (2026-12-28T05:41:40Z)
+- Baseline: swift test passes 65 of 65 in CI on this tree (2026-12-28T05:41:40Z)
+- Version: 0.14.0 (minor bump from 0.13.0) (2026-12-28T05:41:40Z)
+- Backlog pickup: 0000016-disk-total (2026-12-28T05:41:41Z)
+- P0 exchange (expected behaviour): Q: what total does a disk scan show? / A: Used, which is the disk size minus Available, with an Unknown item for the space that the scan can't identify (2026-12-28T05:41:41Z)
+- P0 exchange (edge case): Q: what happens after a move to the Trash? / A: Used stays the same, because the file still takes up space until the user empties the Trash (2026-12-28T05:41:41Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests give the model a made-up disk and add up every item, and a real check compares the figures with df (2026-12-28T05:41:41Z)
+- P0 exchange (version bump): Q: which version? / A: 0.14.0 (2026-12-28T05:41:42Z)
+- Design confirmed: agent (2026-12-28T05:41:43Z)
