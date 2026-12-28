@@ -50,6 +50,7 @@ enum Location: Hashable, Identifiable {
 enum ResultsMode: String, CaseIterable, Identifiable {
     case folders = "Folders"
     case files = "Largest Files"
+    case suggestions = "Suggestions"
     var id: String { rawValue }
 }
 
@@ -64,6 +65,7 @@ final class ScanModel {
     private(set) var root: FileNode?
     var current: FileNode?
     private(set) var largestFiles: [LargeFile] = []
+    private(set) var suggestions: [Suggestions.Group] = []
     private(set) var scannedFiles = 0
     private(set) var scannedBytes: Int64 = 0
     private(set) var currentPath = ""
@@ -118,9 +120,10 @@ final class ScanModel {
             // Detached so the walk runs off the main actor; cancellation is
             // forwarded explicitly because detached tasks don't inherit it.
             let worker = Task.detached(priority: .userInitiated) {
-                await scanner.scan(root: url)
+                let result = await scanner.scan(root: url)
+                return (result, Task.isCancelled ? [] : Suggestions.find(in: result.node))
             }
-            let result = await withTaskCancellationHandler {
+            let (result, suggestions) = await withTaskCancellationHandler {
                 await worker.value
             } onCancel: {
                 worker.cancel()
@@ -133,6 +136,7 @@ final class ScanModel {
                 self.root = result.node
                 self.current = result.node
                 self.largestFiles = result.largest
+                self.suggestions = suggestions
                 self.phase = .finished
             }
         }
@@ -176,6 +180,7 @@ final class ScanModel {
                 withAnimation(.smooth) {
                     root?.applyRemoval(ofPath: path, bytes: item.size)
                     largestFiles.removeAll { $0.url.path == path || $0.url.path.hasPrefix(path + "/") }
+                    suggestions = Suggestions.removing(path, from: suggestions)
                 }
             } catch {
                 failures.append("\(item.url.lastPathComponent): \(error.localizedDescription)")
