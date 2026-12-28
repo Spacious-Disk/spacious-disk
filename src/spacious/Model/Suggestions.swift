@@ -32,13 +32,13 @@ enum Suggestions {
         // A download can keep the date that its server gave it, so the date when
         // it arrived counts too.
         let downloads = large(in: "/Downloads").filter { item in
-            guard let newest = [item.modified, added(item.url)].compactMap({ $0 }).max() else { return false }
+            guard let newest = FileNode.later(item.lastChange, added(item.url)) else { return false }
             return now.timeIntervalSince(newest) >= downloadAge
         }
         let taken = Set(downloads.map(\.url.path))
 
         return [
-            Group(kind: .caches, items: large(in: "/Library/Caches")),
+            Group(kind: .caches, items: large(in: "/Library/Caches").filter { !holdsWork($0) }),
             Group(kind: .downloads, items: downloads),
             Group(kind: .xcode, items: large(in: "/Library/Developer/Xcode/DerivedData")),
             Group(kind: .backups, items: large(in: "/Library/Application Support/MobileSync/Backup")),
@@ -58,22 +58,37 @@ enum Suggestions {
         .filter { !$0.items.isEmpty }
     }
 
-    /// Folders that `npm install` can bring back: those with a `package.json`
-    /// beside them. Hidden folders, apps, and ~/Library hold installed tools,
-    /// and a removal there would break a tool.
+    /// JetBrains IDEs and Android Studio keep Local History in their caches, and
+    /// nothing can build it again.
+    private static func holdsWork(_ cache: FileNode) -> Bool {
+        cache.name == "JetBrains" || cache.children.contains { $0.name.hasPrefix("AndroidStudio") }
+    }
+
+    private static let lockFiles = [
+        "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lock", "bun.lockb",
+    ]
+
+    /// Folders that a package manager can bring back: those with a `package.json`
+    /// and a lock file beside them. An installed tool has no lock file as a rule.
+    /// Hidden folders, apps, and ~/Library hold installed tools too, and a removal
+    /// there would break a tool.
     private static func nodeModules(in root: FileNode, home: URL, skipping taken: Set<String>,
                                     exists: (URL) -> Bool) -> [FileNode] {
         let library = home.path + "/Library"
-        guard !(root.url.path + "/").hasPrefix(library + "/") else { return [] }
+        guard !(root.url.path + "/").hasPrefix(library + "/"),
+              !root.url.pathComponents.contains(where: { $0.hasPrefix(".") || $0.hasSuffix(".app") }) else { return [] }
         var found: [FileNode] = []
         var pending = [node(at: home.path, under: root) ?? root]
         while let folder = pending.popLast() {
             for child in folder.children where child.isDirectory && child.size >= minimumSize {
                 let path = child.url.path
+                if path == library || taken.contains(path) { continue }
                 if child.name == "node_modules" {
-                    if exists(folder.url.appendingPathComponent("package.json")) { found.append(child) }
-                } else if !child.name.hasPrefix("."), child.url.pathExtension != "app",
-                          path != library, !taken.contains(path) {
+                    if exists(folder.url.appendingPathComponent("package.json")),
+                       lockFiles.contains(where: { exists(folder.url.appendingPathComponent($0)) }) {
+                        found.append(child)
+                    }
+                } else if !child.name.hasPrefix("."), child.url.pathExtension != "app" {
                     pending.append(child)
                 }
             }

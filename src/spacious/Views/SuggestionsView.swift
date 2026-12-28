@@ -146,11 +146,11 @@ extension Suggestions.Kind {
 
     var note: String {
         switch self {
-        case .caches: "Apps build these files again when they need them. Quit the app first."
-        case .downloads: "These items arrived more than 180 days ago, and nothing has changed them since."
+        case .caches: "Most apps build or download these files again. Quit the app first, and check that it keeps no work here."
+        case .downloads: "These items arrived more than 180 days ago, and the scan found no newer change inside them."
         case .xcode: "Xcode builds this data again, so the next build takes longer."
         case .backups: "A backup can be the only copy of a device. Keep any backup that you may need."
-        case .nodeModules: "Run npm install in the project to bring a folder back."
+        case .nodeModules: "Run your package manager in the project, such as npm install, to bring a folder back."
         }
     }
 

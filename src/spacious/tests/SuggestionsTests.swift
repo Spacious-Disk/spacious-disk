@@ -26,16 +26,18 @@ struct SuggestionsTests {
                 }
             }
             children.sort { $0.size > $1.size }
-            return FileNode(url: URL(fileURLWithPath: path), isDirectory: true, modified: daysAgo(0),
+            return FileNode(url: URL(fileURLWithPath: path), isDirectory: true, modified: daysAgo(900),
                             size: children.reduce(0) { $0 + $1.size }, itemCount: files.count, children: children)
         }
         return build(root)
     }
 
     private func find(_ root: FileNode, added: @escaping (URL) -> Date? = { _ in nil },
-                      noPackage: Set<String> = []) -> [Suggestions.Group] {
-        Suggestions.find(in: root, home: home, now: now, added: added,
-                         exists: { !noPackage.contains($0.deletingLastPathComponent().path) })
+                      missing: Set<String> = []) -> [Suggestions.Group] {
+        // Every folder holds package.json and package-lock.json, except the missing ones.
+        Suggestions.find(in: root, home: home, now: now, added: added, exists: { url in
+            ["package.json", "package-lock.json"].contains(url.lastPathComponent) && !missing.contains(url.path)
+        })
     }
 
     private func summary(_ groups: [Suggestions.Group]) -> [String] {
@@ -90,8 +92,45 @@ struct SuggestionsTests {
             ("/Users/someone/Apps/Tool.app/Contents/app/node_modules/x.js", 100, 1),
             ("/Users/someone/Library/Thing/node_modules/x.js", 100, 1),
         ])
-        let groups = find(root, noPackage: ["/Users/someone/lib"])
+        let groups = find(root, missing: ["/Users/someone/lib/package.json"])
         #expect(groups.flatMap(\.items).map(\.url.path) == ["/Users/someone/code/a/node_modules"])
+    }
+
+    @Test("A tool without a lock file, and a scan inside a hidden folder or an app, give nothing")
+    func installedTools() {
+        let tool = tree("/Users/someone", [("/Users/someone/tool/node_modules/x.js", 100, 1)])
+        #expect(find(tool).count == 1)
+        #expect(find(tool, missing: ["/Users/someone/tool/package-lock.json"]).isEmpty)
+
+        for root in ["/Users/someone/.vscode/extensions", "/Applications/Tool.app/Contents"] {
+            #expect(find(tree(root, [(root + "/e/node_modules/x.js", 100, 1)])).isEmpty)
+        }
+    }
+
+    @Test("A folder with a recent change deep inside is not an old download")
+    func deepChange() {
+        let root = tree("/Users/someone", [
+            ("/Users/someone/Downloads/project/assets.bin", 200, 900),
+            ("/Users/someone/Downloads/project/src/main.swift", 1, 1),
+        ])
+        #expect(find(root, added: { _ in daysAgo(900) }).isEmpty)
+    }
+
+    @Test("A node_modules folder in an old download counts in one group")
+    func oneGroupEach() {
+        let root = tree("/Users/someone", [("/Users/someone/Downloads/node_modules/x.js", 200, 900)])
+        #expect(summary(find(root)) == ["downloads: node_modules"])
+    }
+
+    @Test("Caches that hold work which nothing rebuilds stay out")
+    func unsafeCaches() {
+        let caches = "/Users/someone/Library/Caches/"
+        let root = tree("/Users/someone", [
+            (caches + "JetBrains/IDE/LocalHistory/x", 300, 1),
+            (caches + "Google/AndroidStudio2026/LocalHistory/x", 300, 1),
+            (caches + "com.example.app/x", 300, 1),
+        ])
+        #expect(summary(find(root)) == ["caches: com.example.app"])
     }
 
     // MARK: AC-3 Other locations
@@ -127,6 +166,7 @@ struct SuggestionsTests {
     func modelRemoval() async throws {
         let temp = try TempFolder()
         try temp.file("site/package.json")
+        try temp.file("site/yarn.lock")
         try temp.file("site/node_modules/pkg.bin", kilobytes: 52_000)
         let model = ScanModel(location: .custom(temp.url), moveItem: { _ in })
         model.start()
@@ -136,6 +176,6 @@ struct SuggestionsTests {
 
         #expect(model.moveToTrash([(url: item.url, size: item.size)]).isEmpty)
         #expect(model.suggestions.isEmpty)
-        #expect(model.root?.size == 4096)
+        #expect(model.root?.size == 8192)
     }
 }

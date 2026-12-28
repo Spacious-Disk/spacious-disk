@@ -137,6 +137,28 @@ struct DiskScannerTests {
         #expect(largest.map(\.name) == ["b.bin", "c.bin"])
     }
 
+    @Test("The last change covers bundles and items past the limit")
+    func lastChange() async throws {
+        let temp = try TempFolder()
+        let old = Date(timeIntervalSince1970: 1_000_000_000), recent = Date(timeIntervalSince1970: 1_500_000_000)
+        for path in ["box/big.bin", "box/tiny.bin", "Demo.app/Contents/x.bin"] {
+            try temp.file(path, kilobytes: path.contains("big") ? 64 : 4)
+        }
+        func date(_ path: String, _ value: Date) throws {
+            try FileManager.default.setAttributes([.modificationDate: value],
+                                                  ofItemAtPath: temp.url.appendingPathComponent(path).path)
+        }
+        try date("box/big.bin", old); try date("box/tiny.bin", recent); try date("box", old)
+        try date("Demo.app/Contents/x.bin", recent); try date("Demo.app/Contents", old); try date("Demo.app", old)
+
+        let children = await scan(temp, childLimit: 1).node.children
+        #expect(children.first?.name == "box")
+        #expect(children.first?.lastChange == recent)
+        let bundle = await scan(temp).node.children.first { $0.name == "Demo.app" }
+        #expect(bundle?.modified == old)
+        #expect(bundle?.lastChange == recent)
+    }
+
     // MARK: AC-3 Skips
 
     @Test("AC-3: skips symbolic links")
