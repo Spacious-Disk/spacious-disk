@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2026-12-28T03:22:39Z)
+- Track: light (one search over the scan results and one view) (2026-12-28T03:22:39Z)
+- Baseline: swift test passes 45 of 45 in CI on this tree (2026-12-28T03:22:39Z)
+- Version: 0.10.0 (minor bump from 0.9.0) (2026-12-28T03:22:39Z)
+- Backlog pickup: none for this feature (2026-12-28T03:22:40Z)
+- P0 exchange (expected behaviour): Q: what does the user see? / A: a third view beside Folders and Largest Files. It groups large items that people often remove, with a short note on each group (2026-12-28T03:22:40Z)
+- P0 exchange (edge case): Q: what may the app remove? / A: nothing on its own. The user picks the items, and each one goes through the same question and the Trash (2026-12-28T03:22:40Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests search made-up folder trees with known sizes and dates (2026-12-28T03:22:40Z)
+- P0 exchange (version bump): Q: which version? / A: 0.10.0 (2026-12-28T03:22:41Z)
+- Design confirmed: agent (2026-12-28T03:22:42Z)
