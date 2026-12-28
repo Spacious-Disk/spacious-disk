@@ -108,3 +108,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (docs, inline, none, 2026-12-28T00:09:03Z)
 - Marker note: the agent logged the U2 RED line late. The architecture check failed in the run before the agent wrote the page (2026-12-28T00:09:03Z)
 - Clean clone: swift build and make-app.sh exit 0 with no warnings (2026-12-28T00:09:04Z)
+- RED: docs-edit (docs, 2026-12-28T00:10:04Z)
+- GREEN: docs-edit (docs, 2026-12-28T00:10:05Z)
+- Done: docs-edit (docs, primary, none, 2026-12-28T00:10:05Z)
+- Docs edit pass: 1 cycle, 3 files changed, two factual errors corrected, prose-check exit 0 (2026-12-28T00:10:05Z)
+- Baseline check: swift build passes, so no new failure exists (2026-12-28T00:10:05Z)

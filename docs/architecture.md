@@ -28,12 +28,12 @@ flowchart LR
 ```
 
 1. `ScanModel` reads `ScanOptions` from the preferences and starts `DiskScanner` off the main actor.
-2. `DiskScanner` reads the root and its direct subfolders in parallel. It reads deeper folders one after another within each branch.
+2. `DiskScanner` reads folders in parallel down to two levels below the root. Below that level, each branch reads its folders one after another.
 3. The scan measures allocated size. It skips symbolic links and mounted volumes.
 4. Each folder keeps its largest children, up to `childLimit`. One aggregate entry stands for the rest, which limits memory use.
 5. The scan also keeps a list of the largest files, up to `largestFilesLimit`.
 
-The scan skips a folder that it can't read and shows no message.
+If the scan can't read a folder, it counts the folder as empty and shows no message.
 
 ## Trash flow
 
@@ -48,7 +48,7 @@ The scan skips a folder that it can't read and shows no message.
 |------|-------|----------------|
 | Preferences | `src/spacious` | `UserDefaults`, as `src/spacious/docs/data-contract.md` describes |
 | Scan results | `src/spacious` | Memory only |
-| Files on disk | The user | The app reads them and moves them to the Trash on request |
+| Files on disk | The user | The app reads their metadata and moves them to the Trash on request |
 
 ## External dependencies
 

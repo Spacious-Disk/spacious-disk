@@ -84,7 +84,7 @@ quality:
   techDebt:
     - "FileNode.applyRemoval lowers the item count of the direct parent only"
     - "FileNode.applyRemoval lowers folder sizes even when the tree doesn't hold the path"
-    - "ScanModel never sets its failed phase, and the scan skips unreadable folders without a message"
+    - "ScanModel never sets its failed phase, and the scan counts an unreadable folder as empty without a message"
   quirks:
     - "swift build needs the Xcode toolchain, because the Command Line Tools lack the SwiftUI macros"
     - "The scan can count a hard-linked file more than once"
