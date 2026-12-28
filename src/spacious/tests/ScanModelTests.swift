@@ -70,6 +70,7 @@ struct ScanModelTests {
 
         model.start()
         model.cancel()
+        try await Task.sleep(for: .milliseconds(300))
 
         #expect(model.phase == .finished)
         #expect(model.root == first)
@@ -164,6 +165,7 @@ struct ScanModelTests {
         #expect(moved == ["a"])
         #expect(root.children.map(\.name) == ["small.bin"])
         #expect(root.itemCount == 1)
+        #expect(root.size == root.children.first?.size)
         #expect(model.largestFiles.map(\.name) == ["small.bin"])
     }
 

@@ -101,6 +101,8 @@ final class ScanModel {
         pollTask = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .milliseconds(120))
+                // A cancelled sleep returns at once. Don't show the old counts.
+                guard !Task.isCancelled else { return }
                 let snap = progress.snapshot
                 withAnimation(.snappy) {
                     self?.scannedFiles = snap.files
