@@ -14,19 +14,19 @@ version: "0.4.0"
 
 ## Context
 
-`ScanModel` called `FileManager.trashItem` directly. A test of a removal would put a file in the real Trash of the person who runs it.
+`ScanModel` called `FileManager.trashItem` directly. A test of `moveToTrash` would put a file in the real Trash of the person who runs it.
 
 ## Decision
 
-- `ScanModel` takes a move function when it starts. The default calls `trashItem`.
-- The app never passes another function. Only tests do.
+- The `ScanModel` initialiser takes an optional move function. The default calls `trashItem`.
+- The app always uses the default. Only tests pass another function.
 
 ## Alternatives Considered
 
 | Alternative | Pros | Cons | Why Rejected |
 |-------------|------|------|-------------|
 | Test with the real Trash | Covers the system call | Leaves files in the user's Trash | The north star keeps tests to temporary folders |
-| Leave removals untested | No code change | Errors would show wrong sizes | Feature 0000003 found such a fault |
+| Leave removals untested | No code change | A fault could show wrong sizes unseen | Feature 0000003 found such a fault |
 
 ## Affected Components
 
