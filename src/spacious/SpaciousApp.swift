@@ -10,6 +10,7 @@ struct SpaciousApp: App {
         WindowGroup("Spacious Disk") {
             ContentView()
                 .frame(minWidth: 900, minHeight: 600)
+                .followsReduceMotion()
                 .onChange(of: appearance, initial: true) { _, newValue in
                     newValue.apply()
                 }
@@ -20,6 +21,7 @@ struct SpaciousApp: App {
 
         Settings {
             SettingsView()
+                .followsReduceMotion()
         }
     }
 }
