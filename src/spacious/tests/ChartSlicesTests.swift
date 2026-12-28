@@ -46,7 +46,7 @@ struct ChartSlicesTests {
     func rowsToSegments() {
         let root = folder([100, 90, 80, 70, 60, 50, 40, 30, 20, 10])
         let slices = ChartSlices(folder: root)
-        let ids = root.children.map { slices.id(for: $0) }
+        let ids = root.children.map { slices.slice(for: $0.url.path)?.id }
 
         #expect(slices.all.count == 9)
         #expect(Set(ids.prefix(8)).count == 8)
@@ -59,8 +59,8 @@ struct ChartSlicesTests {
     func priority() {
         let root = folder([50, 25, 25])
         let slices = ChartSlices(folder: root)
-        let first = slices.id(for: root.children[0])
-        let second = slices.id(for: root.children[1])
+        let first = root.children[0].url.path
+        let second = root.children[1].url.path
 
         #expect(slices.active(hovered: second, selected: first)?.name == "item1")
         #expect(slices.active(hovered: nil, selected: first)?.name == "item0")
@@ -70,7 +70,9 @@ struct ChartSlicesTests {
 
     @Test("An item with size 0 has no segment")
     func emptyItem() {
-        let root = folder([50, 0])
-        #expect(ChartSlices(folder: root).id(for: root.children[1]) == nil)
+        let root = folder([90, 80, 70, 60, 50, 40, 30, 20, 10, 0])
+        let slices = ChartSlices(folder: root)
+        #expect(slices.slice(for: root.children[8].url.path)?.id == ChartSlices.otherID)
+        #expect(slices.slice(for: root.children[9].url.path) == nil)
     }
 }

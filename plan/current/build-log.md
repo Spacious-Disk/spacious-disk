@@ -105,3 +105,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Rework: REQ-002 (U2): the reviewer found that a row outside the top eight never lit up. The hover state now holds the path of the item (2026-12-28T02:59:33Z)
+- Docs edit pass: 1 cycle, 2 files changed, prose-check exit 0 (2026-12-28T02:59:33Z)

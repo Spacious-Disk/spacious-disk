@@ -5,9 +5,9 @@ import Charts
 /// Point at a segment to see its row, click to select it, double-click to open it.
 struct UsageChart: View {
     let folder: FileNode
-    /// The segment of the selected row.
+    /// The path of the selected row.
     let selected: String?
-    /// The segment under the pointer, shared with the list.
+    /// The item under the pointer, shared with the list.
     @Binding var hovered: String?
     let select: (FileNode) -> Void
     let activate: (FileNode) -> Void

@@ -17,6 +17,8 @@ struct ChartSlices {
     static let innerRatio = 0.64
 
     let all: [Slice]
+    /// The paths of the items that share the grey segment.
+    private let small: Set<String>
 
     init(folder: FileNode) {
         let visible = folder.children.filter { !$0.isAggregate && $0.size > 0 }.prefix(8)
@@ -30,17 +32,19 @@ struct ChartSlices {
                                 color: Palette.other, node: nil))
         }
         all = slices
+        small = Set(folder.children.dropFirst(visible.count).filter { $0.size > 0 }.map(\.url.path))
     }
 
-    /// The segment that stands for an item in the list.
-    func id(for node: FileNode) -> String? {
-        if all.contains(where: { $0.node?.id == node.id }) { return node.url.path }
-        return node.size > 0 && all.last?.id == Self.otherID ? Self.otherID : nil
+    /// The segment that stands for an item in the list, by path or by `otherID`.
+    func slice(for item: String?) -> Slice? {
+        guard let item else { return nil }
+        let id = small.contains(item) ? Self.otherID : item
+        return all.first { $0.id == id }
     }
 
     /// The segment to show: the one under the pointer, then the selected one.
     func active(hovered: String?, selected: String?) -> Slice? {
-        all.first { $0.id == hovered } ?? all.first { $0.id == selected }
+        slice(for: hovered) ?? slice(for: selected)
     }
 
     /// The segment under `point`. Swift Charts draws the ring in the middle of

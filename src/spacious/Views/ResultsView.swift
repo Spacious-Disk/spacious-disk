@@ -83,7 +83,7 @@ struct FolderBrowser: View {
             Breadcrumbs(model: model, folder: folder)
 
             HStack(alignment: .top, spacing: 14) {
-                UsageChart(folder: folder, selected: selectedSlice, hovered: $hovered) { node in
+                UsageChart(folder: folder, selected: selectedPath, hovered: $hovered) { node in
                     selection = [node.id]
                 } activate: { node in
                     if node.canOpen { model.open(node) } else { selection = [node.id] }
@@ -98,21 +98,18 @@ struct FolderBrowser: View {
         }
     }
 
-    private var selectedSlice: String? {
-        guard selection.count == 1, let node = folder.children.first(where: { $0.id == selection.first }) else {
-            return nil
-        }
-        return ChartSlices(folder: folder).id(for: node)
+    private var selectedPath: String? {
+        guard selection.count == 1 else { return nil }
+        return folder.children.first { $0.id == selection.first }?.url.path
     }
 
     private var list: some View {
-        let slices = ChartSlices(folder: folder)
-        return List(selection: $selection) {
+        List(selection: $selection) {
             ForEach(Array(folder.children.enumerated()), id: \.element.id) { index, node in
                 ItemRow(node: node, total: folder.size, rank: index, isHovered: hovered == node.url.path)
                     .onHover { inside in
-                        let slice = slices.id(for: node)
-                        if inside { hovered = slice } else if hovered == slice { hovered = nil }
+                        let path = node.url.path
+                        if inside { hovered = path } else if hovered == path { hovered = nil }
                     }
                     .tag(node.id)
             }
