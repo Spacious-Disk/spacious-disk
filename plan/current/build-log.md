@@ -68,6 +68,32 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T05:41:50Z` |
+| End | `2026-12-28T05:44:35Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `165` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-28T05:41:54Z)
+- GREEN: U1 (2026-12-28T05:44:25Z)
+- Done: U1 (code, inline, none, 2026-12-28T05:44:25Z)
+- RED: U2 (docs, 2026-12-28T05:44:26Z)
+- GREEN: U2 (docs, 2026-12-28T05:44:32Z)
+- Done: U2 (docs, inline, none, 2026-12-28T05:44:32Z)
+- Tests run: REQ-001: 7 new tests pass, and a scan of a temporary disk image adds up to Used (2026-12-28T05:44:33Z)
+- Tests run: REQ-002: the Unknown item has its own segment and no action (2026-12-28T05:44:33Z)
+- Tests run: REQ-003: Available matches df to the byte on the disk image (2026-12-28T05:44:33Z)
+- Tests run: full suite: 72 passed, 0 failed (2026-12-28T05:44:33Z)
+- Complete: P2 (2026-12-28T05:44:35Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T05:44:35Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -77,4 +103,3 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- RED: U1 (2026-12-28T05:41:54Z)
