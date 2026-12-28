@@ -37,3 +37,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Blocked: north-star conflict: the squash commit 15311c7 on main has a personal author address (2026-12-27T17:49:13Z)
 - P0 finding: GitHub sets the squash author from the account email setting, so each later merge repeats the fault until the human changes it (2026-12-27T17:49:13Z)
+- Resolved: north-star conflict: the human approved option A (2026-12-28T00:04:33Z). Commit d7de4e0 replaced 15311c7 on main, with the same tree and the no-reply author address.
