@@ -68,9 +68,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T03:22:49Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-28T03:26:48Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `239` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -90,3 +90,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: 6 tests pass on made-up trees (2026-12-28T03:26:46Z)
 - Tests run: REQ-002: 2 removal tests pass. The agent did not render the view (2026-12-28T03:26:46Z)
 - Tests run: full suite: 53 passed, 0 failed (2026-12-28T03:26:47Z)
+- Complete: P2 (2026-12-28T03:26:48Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T03:26:48Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
