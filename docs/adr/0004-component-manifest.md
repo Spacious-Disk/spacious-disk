@@ -1,7 +1,7 @@
 ---
 title: "ADR 0004: Describe the app as one component that sets the version"
 summary: "One component.yml covers the whole app, and the product version comes from it."
-status: "proposed"
+status: "accepted"
 component: "spacious"
 version: "0.2.0"
 ---
