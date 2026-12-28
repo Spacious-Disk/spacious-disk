@@ -76,8 +76,9 @@ risk:
     - "The bundle has an ad-hoc signature, so macOS can't verify its author"
 
 quality:
+  # Unit is the line coverage of DiskScanner.swift and FileNode.swift together.
   testCoverage:
-    unit: 0
+    unit: 94
     integration: 0
     e2e: 0
   techDebt:

@@ -79,6 +79,22 @@ struct RemovalTests {
         #expect(root.children.map(\.name) == ["photo"])
     }
 
+    @Test("AC-1: a folder that shrinks moves down the ranking")
+    func reranks() async throws {
+        let temp = try TempFolder()
+        try temp.file("a/gone.bin", kilobytes: 64)
+        try temp.file("a/kept.bin", kilobytes: 8)
+        try temp.file("b.bin", kilobytes: 32)
+        try temp.file("c.bin", kilobytes: 4)
+        try temp.file("d.bin", kilobytes: 4)
+        let root = await scan(temp, childLimit: 2).node
+        let gone = try child("gone.bin", of: child("a", of: root))
+
+        root.applyRemoval(ofPath: gone.url.path, bytes: gone.size)
+
+        #expect(root.children.map(\.name) == ["b.bin", "a", "2 smaller items"])
+    }
+
     // MARK: AC-2 Hidden item
 
     @Test("AC-2: a hidden file leaves the aggregate entry and every folder above it")
@@ -125,8 +141,10 @@ struct RemovalTests {
         try temp.file("a/kept.bin")
         let root = await scan(temp).node
         let size = root.size
+        // Children carry the resolved path of the temporary folder.
+        let base = try child("a", of: root).url.deletingLastPathComponent().path
 
-        root.applyRemoval(ofPath: root.url.path + "/" + path, bytes: 1024)
+        root.applyRemoval(ofPath: base + "/" + path, bytes: 1024)
 
         #expect(root.size == size)
         #expect(root.itemCount == 1)

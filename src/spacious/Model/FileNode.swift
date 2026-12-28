@@ -50,12 +50,13 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
     /// Updates sizes after `path` (size `bytes`) has been moved to the Trash.
     /// Walks down from this node to the item, drops it, and lowers the size and
     /// item count of every folder above it. If the item sits in an aggregate
-    /// entry, that entry shrinks instead. A path that no folder holds changes
-    /// nothing. Returns the number of items removed, or nil for no change.
+    /// entry, that entry shrinks instead. Returns the number of items removed,
+    /// or nil for no change.
     ///
-    /// The path must come from this scan. The root's own path can't confirm
-    /// that, because macOS lists children under the resolved path of a link
-    /// such as /var or /tmp.
+    /// The path must come from this scan and still be in it. A folder with an
+    /// aggregate entry can't tell an unknown path from a folded one. The root's
+    /// own path can't confirm it either, because macOS lists children under the
+    /// resolved path of a link such as /var or /tmp.
     @discardableResult
     func applyRemoval(ofPath path: String, bytes: Int64) -> Int? {
         guard isDirectory, path != url.path else { return nil }
@@ -68,6 +69,10 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
             } else {
                 guard let count = child.applyRemoval(ofPath: path, bytes: bytes) else { return nil }
                 removed = count
+                // The child shrank, so its rank may change. The aggregate stays last.
+                children.sort { a, b in
+                    a.isAggregate != b.isAggregate ? b.isAggregate : a.size > b.size
+                }
             }
         } else if let index = children.firstIndex(where: \.isAggregate) {
             let aggregate = children[index]
