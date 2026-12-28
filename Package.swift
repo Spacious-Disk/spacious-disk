@@ -8,7 +8,12 @@ let package = Package(
         .executableTarget(
             name: "Spacious",
             path: "src/spacious",
-            exclude: ["component.yml", "docs"]
+            exclude: ["component.yml", "docs", "tests"]
+        ),
+        .testTarget(
+            name: "SpaciousTests",
+            dependencies: ["Spacious"],
+            path: "src/spacious/tests"
         )
     ],
     swiftLanguageModes: [.v5]
