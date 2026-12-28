@@ -225,6 +225,8 @@ flowchart LR
 | `Views/ChartSlices.swift` | The segments of the ring, and the segment under the pointer |
 | `Views/ItemRow.swift` | Ranked row with animated bar; `FileIcon` with an `NSCache` |
 | `Views/LargestFilesView.swift` | `Table` of the largest files, summary bar |
+| `Views/SuggestionsView.swift` | Groups of suggested items, with a note on each group |
+| `Model/Suggestions.swift` | Finds the suggested items in the results of a scan |
 | `SpaciousDisk.xcodeproj` | Builds the app bundle, with the icon, the entitlements, and an ad-hoc signature |
 | `App/` | Asset catalogue and entitlements |
 | `scripts/make-app.sh` | Release build of the Xcode project, with the version from `component.yml` |
@@ -268,7 +270,7 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 4. **Done in 0.7.0:** hover on the chart, linked to row highlighting
 5. **Done in 0.8.0:** Quick Look with the spacebar
 6. **Done in 0.9.0:** one count for each hard-linked file
-7. **Smart suggestions panel:** caches, old Downloads, Xcode DerivedData, iOS backups, large `node_modules`
+7. **Done in 0.10.0:** a Suggestions view for five groups of large items
 8. **Menu commands** (File › Scan Folder…, View › Folders / Largest Files) using `FocusedValue`
 9. **Reduce Motion support:** check `accessibilityReduceMotion` and drop the staggered and push animations
 10. **Unit tests** for `DiskScanner` (temporary directory fixtures) and `FileNode.applyRemoval`
@@ -301,6 +303,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Open a folder and go back. The animation and the breadcrumbs match the direction.
 - [ ] Point at a chart segment, a legend entry, and a row. Each one highlights the matching item. One click on a segment selects its row, and a double-click opens the folder.
 - [ ] Select a file and press the spacebar. Quick Look opens, follows the selection, and closes on the next press.
+- [ ] Scan Home and open **Suggestions**. The groups, notes, and sizes look right, and the app has selected nothing.
 - [ ] Choose **Show in Finder**. Finder selects the file.
 - [ ] Move a test file to the Trash. The app asks first, the file reaches the Trash, and the chart and the list update.
 - [ ] Select an item and press `⌘⌫`. The app asks to move it to the Trash.

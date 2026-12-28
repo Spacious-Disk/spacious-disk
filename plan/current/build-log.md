@@ -77,3 +77,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-28T03:23:48Z)
+- Skipped: the agent did not render the Suggestions view or time the search, because the permission check refused the script (2026-12-28T03:26:31Z)
+- GREEN: U1 (2026-12-28T03:26:32Z)
+- Done: U1 (code, inline, none, 2026-12-28T03:26:32Z)
+- RED: U2 (2026-12-28T03:26:32Z)
+- RED: U3 (docs, 2026-12-28T03:26:32Z)
+- GREEN: U2 (2026-12-28T03:26:45Z)
+- Done: U2 (code, inline, none, 2026-12-28T03:26:45Z)
+- GREEN: U3 (docs, 2026-12-28T03:26:45Z)
+- Done: U3 (docs, inline, none, 2026-12-28T03:26:46Z)
+- Tests run: REQ-001: 6 tests pass on made-up trees (2026-12-28T03:26:46Z)
+- Tests run: REQ-002: 2 removal tests pass. The agent did not render the view (2026-12-28T03:26:46Z)
+- Tests run: full suite: 53 passed, 0 failed (2026-12-28T03:26:47Z)
