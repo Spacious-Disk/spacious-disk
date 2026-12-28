@@ -64,3 +64,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - RED: U1 (2026-12-28T02:21:27Z)
+- GREEN: U1 (2026-12-28T02:21:51Z)
+- Done: U1 (code, inline, none, 2026-12-28T02:21:52Z)
+- Tests run: REQ-002: 100,000 files in 0.19 to 0.22 s with a 122 MB peak, in three runs (2026-12-28T02:22:48Z)
+- Tests run: REQ-003: the bundle opened as a foreground app with one 1180 by 760 window, and the agent stopped its own process (2026-12-28T02:22:49Z)
+- RED: U2 (test, 2026-12-28T02:22:49Z)
+- GREEN: U2 (test, 2026-12-28T02:22:50Z)
+- Done: U2 (test, inline, none, 2026-12-28T02:22:50Z)
+- RED: U3 (docs, 2026-12-28T02:22:50Z)
+- GREEN: U3 (docs, 2026-12-28T02:23:11Z)
+- Done: U3 (docs, inline, none, 2026-12-28T02:23:11Z)
+- Tests run: REQ-001: 9 model tests passed (2026-12-28T02:23:11Z)
+- Tests run: full suite: 29 passed, 0 failed (2026-12-28T02:23:12Z)

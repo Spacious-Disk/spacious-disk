@@ -274,19 +274,32 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 
 ## 8. Verification checklist
 
-- [ ] `swift build` succeeds with no errors on Xcode 26
-- [ ] Launches with a Dock icon and menu bar, and the window becomes key
-- [ ] Settings › Appearance: Automatic follows the system; Light and Dark override it; the main window and Settings both change immediately
-- [ ] The setting survives a relaunch
-- [ ] Scan Home: progress updates, Stop works, results appear
-- [ ] Lists are sorted biggest first; percentages add up to about 100%
-- [ ] Drilling in and back works with the correct push direction; breadcrumbs work
-- [ ] Largest Files table is sorted biggest first; Show in Finder selects the file
-- [ ] Move to Trash on a test file: the confirmation appears, the file is in the Trash, and sizes update in every ancestor
-- [ ] Scan Macintosh HD with Full Disk Access: total is roughly equal to used space in Finder › Get Info (no double counting of `/System/Volumes/Data`)
-- [ ] Memory stays reasonable on a full-disk scan (check in Activity Monitor)
-- [ ] Both themes look right on macOS 26 (glass) and macOS 15 (material), if available
-- [ ] `./scripts/make-app.sh` produces an app that launches from Finder
+A ticked check has evidence from the agent's run on 2026-12-28. An open check needs a person at the Mac.
+
+### Passed
+
+- [x] `swift build` succeeds with no errors. CI uses Xcode 26.6, and the local build uses Xcode 27.3.
+- [x] `./scripts/make-app.sh` builds an app that macOS opens as a foreground app with one window.
+- [x] The model tests cover start, stop, and rescan. Stop keeps the earlier results.
+- [x] Lists run biggest first, and the shares in a folder add up to 100%.
+- [x] The model tests cover the way into a folder and back out, with the right direction.
+- [x] The largest-files list runs biggest first.
+- [x] After a removal, the size and count change in every folder above the item. The tests replace the move to the Trash.
+- [x] A scan of 100,000 small files takes about 0.2 s and peaks at 122 MB. The files sat in a temporary folder.
+
+### Open for a person
+
+- [ ] Double-click the app in Finder. The Dock icon and the menu bar appear, and the window takes the focus.
+- [ ] In **Settings**, choose each appearance. Every window changes at once, and **Automatic** follows the system.
+- [ ] Quit and open the app again. The appearance stays.
+- [ ] Scan Home. The progress moves, and **Stop** works.
+- [ ] Open a folder and go back. The animation and the breadcrumbs match the direction.
+- [ ] Choose **Show in Finder**. Finder selects the file.
+- [ ] Move a test file to the Trash. The app asks first, the file reaches the Trash, and the chart and the list update.
+- [ ] Select an item and press `⌘⌫`. The app asks to move it to the Trash.
+- [ ] With Full Disk Access, scan Macintosh HD. The total is close to the used space in Finder.
+- [ ] Watch the memory in Activity Monitor during that scan.
+- [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available.
 
 ---
 
