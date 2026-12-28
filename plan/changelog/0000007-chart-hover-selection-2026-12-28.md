@@ -2,7 +2,7 @@
 
 **Feature:** Link chart segments and rows on hover
 **Version:** 0.7.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#7](https://github.com/Spacious-Disk/spacious-disk/pull/7). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
