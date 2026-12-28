@@ -76,7 +76,16 @@ final class ScanModel {
     @ObservationIgnored private var scanTask: Task<Void, Never>?
     @ObservationIgnored private var pollTask: Task<Void, Never>?
 
-    init(location: Location) { self.location = location }
+    /// Sends one item to the Trash. Only tests replace it (ADR-0007).
+    @ObservationIgnored private let moveItem: (URL) throws -> Void
+
+    init(location: Location,
+         moveItem: @escaping (URL) throws -> Void = {
+             try FileManager.default.trashItem(at: $0, resultingItemURL: nil)
+         }) {
+        self.location = location
+        self.moveItem = moveItem
+    }
 
     var isScanning: Bool { phase == .scanning }
 
@@ -157,7 +166,7 @@ final class ScanModel {
         var failures: [String] = []
         for item in items {
             do {
-                try FileManager.default.trashItem(at: item.url, resultingItemURL: nil)
+                try moveItem(item.url)
                 let path = item.url.path
                 withAnimation(.smooth) {
                     root?.applyRemoval(ofPath: path, bytes: item.size)
