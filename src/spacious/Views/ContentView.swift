@@ -82,6 +82,9 @@ struct DetailView: View {
                                        description: Text(message))
             }
         }
+        // A split view grows to the smallest height that its content asks for. Text that
+        // wraps asks for a huge one at a width of zero, so accept any height (ADR-0016).
+        .frame(maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .top)
         .navigationTitle(model.location.title)
         .navigationSubtitle(subtitle)
     }

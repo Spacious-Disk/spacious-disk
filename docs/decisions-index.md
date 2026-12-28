@@ -21,6 +21,7 @@
 | [ADR-0013](adr/0013-suggestions.md) | Suggest items from five known places | accepted |
 | [ADR-0014](adr/0014-menu-commands.md) | Drive the front window from the menu bar | accepted |
 | [ADR-0015](adr/0015-reduce-motion.md) | Stop all motion with one rule per window | accepted |
+| [ADR-0016](adr/0016-results-layout.md) | Stop the detail view from setting the window height | accepted |
 
 ## Status key
 

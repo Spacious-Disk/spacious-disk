@@ -1,8 +1,8 @@
 # product.yml: product-level version manifest.
 id: "spacious-disk"
 name: "Spacious Disk"
-version: "0.12.0"
-feature: "0000012-reduce-motion"
+version: "0.13.0"
+feature: "0000015-results-scrollbars"
 
 # The version comes from the component manifest below. See ADR-0004.
 versionPolicy: "max-component-version"
