@@ -26,11 +26,53 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T05:27:29Z` |
+| End | `2026-12-28T05:27:36Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `7` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2026-12-28T05:27:31Z)
+- Track: light (one frame on the detail view and one fallback for the chart card) (2026-12-28T05:27:31Z)
+- Baseline: swift test passes 63 of 63 in CI on this tree (2026-12-28T05:27:32Z)
+- Version: 0.13.0 (minor bump from 0.12.0) (2026-12-28T05:27:32Z)
+- Backlog pickup: 0000015-results-scrollbars (2026-12-28T05:27:32Z)
+- P0 exchange (expected behaviour): Q: what does the user see after a scan that skipped folders? / A: the sidebar, the picker, the notice, the chart, and a list with its scrollbar (2026-12-28T05:27:33Z)
+- P0 exchange (edge case): Q: what if the window is too short for the chart? / A: the chart card scrolls, and everything else stays in place (2026-12-28T05:27:33Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: a test places the real views in a small window and checks that each list stays inside it (2026-12-28T05:27:33Z)
+- P0 exchange (version bump): Q: which version? / A: 0.13.0 (2026-12-28T05:27:33Z)
+- Design confirmed: agent (2026-12-28T05:27:34Z)
+- Complete: P0 (2026-12-28T05:27:36Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T05:27:36Z` |
+| End | `2026-12-28T05:27:40Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `4` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2026-12-28T05:27:40Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T05:27:40Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
