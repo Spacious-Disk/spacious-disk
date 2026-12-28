@@ -38,3 +38,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Blocked: north-star conflict: the squash commit 15311c7 on main has a personal author address (2026-12-27T17:49:13Z)
 - P0 finding: GitHub sets the squash author from the account email setting, so each later merge repeats the fault until the human changes it (2026-12-27T17:49:13Z)
 - Resolved: north-star conflict: the human approved option A (2026-12-28T00:04:33Z). Commit d7de4e0 replaced 15311c7 on main, with the same tree and the no-reply author address.
+- Adoption mode: standard-iterative (plan/_archive holds 0000001-build-and-run) (2026-12-28T00:05:44Z)
+- Track: light (one manifest, two docs, and a package setting, with no change to app behaviour) (2026-12-28T00:05:45Z)
+- Baseline: swift build passes in a clean clone, and no unit suite exists yet (2026-12-28T00:05:45Z)
+- Version: 0.2.0 (minor bump from 0.1.0) (2026-12-28T00:05:45Z)
+- P0 exchange (expected behaviour): Q: what must exist? / A: a component.yml, a data contract, and an architecture doc that match the code, from north star step 2 (2026-12-28T00:05:45Z)
+- P0 exchange (acceptance check): Q: how does the agent prove a match? / A: a script compares each documented file, key, and default with the source (2026-12-28T00:05:46Z)
+- P0 exchange (version bump): Q: which version? / A: 0.2.0, read from component.yml from now on (2026-12-28T00:05:46Z)
+- Backlog pickup: 0000013-trash-shortcut stays for 0000004, because this feature changes no command (2026-12-28T00:05:46Z)
