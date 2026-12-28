@@ -77,7 +77,7 @@ risk:
 quality:
   # Unit is the line coverage of the Model folder. No test covers the views.
   testCoverage:
-    unit: 86
+    unit: 87
     integration: 0
     e2e: 0
   techDebt:
