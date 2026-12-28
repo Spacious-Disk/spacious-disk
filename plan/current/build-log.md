@@ -83,3 +83,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U1 (2026-12-28T01:33:33Z)
 - GREEN: U1 (2026-12-28T01:34:07Z)
 - Done: U1 (test, inline, none, 2026-12-28T01:34:07Z)
+- RED: U2 (2026-12-28T01:34:12Z)
+- RED evidence: the removal tests first ran against the old applyRemoval, after a compile fix in the test file (2026-12-28T01:34:26Z)
+- GREEN: U2 (2026-12-28T01:35:19Z)
+- Done: U2 (code, inline, none, 2026-12-28T01:35:20Z)
+- Rework: REQ-002 (U2): the first fix rejected each path, because a temporary root and its children use different forms of the same path (2026-12-28T01:35:20Z)
