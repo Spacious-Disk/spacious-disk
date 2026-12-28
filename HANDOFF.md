@@ -100,13 +100,14 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 
 | Action | How |
 |---|---|
-| Scan / Rescan | Toolbar button or ⌘R |
-| Stop scan | Toolbar button or ⌘. |
-| Scan a chosen folder | Sidebar button or ⌘O |
+| Scan / Rescan | Toolbar button, File menu, or ⌘R |
+| Stop scan | Toolbar button, File menu, or ⌘. |
+| Scan a chosen folder | Sidebar button, File menu, or ⌘O |
+| Switch the view | Picker, View menu, or ⌘1 to ⌘3 |
 | Open folder | Double-click, or Open in the context menu |
 | Enclosing folder | ⌘↑ or breadcrumbs |
 | Show in Finder | Context menu, or double-click a file |
-| Move to Trash | Context menu or ⌘⌫, with optional confirmation; sizes update in place |
+| Move to Trash | Context menu, File menu, or ⌘⌫, with optional confirmation; sizes update in place |
 
 ### Settings (⌘,)
 
@@ -221,6 +222,7 @@ flowchart LR
 | `Views/ScanningView.swift` | Progress ring and live counters |
 | `Views/ResultsView.swift` | Mode picker, Trash confirmation and error alert, `FolderBrowser`, `Breadcrumbs` |
 | `Views/UsageChart.swift` | Swift Charts `SectorMark` ring, centre label, legend |
+| `Views/MenuCommands.swift` | File and View menus, with every shortcut |
 | `Views/QuickLook.swift` | The spacebar and the Quick Look panel for both result views |
 | `Views/ChartSlices.swift` | The segments of the ring, and the segment under the pointer |
 | `Views/ItemRow.swift` | Ranked row with animated bar; `FileIcon` with an `NSCache` |
@@ -271,7 +273,7 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 5. **Done in 0.8.0:** Quick Look with the spacebar
 6. **Done in 0.9.0:** one count for each hard-linked file
 7. **Done in 0.10.0:** a Suggestions view for five groups of large items
-8. **Menu commands** (File › Scan Folder…, View › Folders / Largest Files) using `FocusedValue`
+8. **Done in 0.11.0:** commands in the File and View menus
 9. **Reduce Motion support:** check `accessibilityReduceMotion` and drop the staggered and push animations
 10. **Unit tests** for `DiskScanner` (temporary directory fixtures) and `FileNode.applyRemoval`
 11. **Developer ID signing and notarisation** for distribution
@@ -307,6 +309,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Choose **Show in Finder**. Finder selects the file.
 - [ ] Move a test file to the Trash. The app asks first, the file reaches the Trash, and the chart and the list update.
 - [ ] Select an item and press `⌘⌫`. The app asks to move it to the Trash.
+- [ ] Open the File and View menus before, during, and after a scan. The right commands are on, and each shortcut works.
 - [ ] Without Full Disk Access, scan Home. A notice shows how many folders the scan skipped. Its button opens the Full Disk Access settings.
 - [ ] With Full Disk Access, scan Macintosh HD. The total is close to the used space in Finder.
 - [ ] Watch Activity Monitor during that scan. The memory use stays reasonable.

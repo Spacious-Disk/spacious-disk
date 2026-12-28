@@ -43,6 +43,8 @@ If a folder refuses a read, the scan gives it size 0 and adds one to the count i
 
 `QuickLook.swift` opens the system preview for the selected items when the user presses the spacebar.
 
+`MenuCommands.swift` holds every shortcut. The front window shares its `ScanModel` and its selection with the menus through focused values.
+
 ## Trash flow
 
 1. `ResultsView` asks the user to confirm, unless the user turned off `confirmTrash`.
