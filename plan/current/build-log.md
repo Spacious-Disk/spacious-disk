@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2026-12-28T03:50:49Z)
+- Track: light (one commands file, with the shortcuts moved out of four views) (2026-12-28T03:50:50Z)
+- Baseline: swift test passes 58 of 58 in CI on this tree (2026-12-28T03:50:50Z)
+- Version: 0.11.0 (minor bump from 0.10.0) (2026-12-28T03:50:50Z)
+- Backlog pickup: 0000013-trash-shortcut, because it needs a menu item (2026-12-28T03:50:50Z)
+- P0 exchange (expected behaviour): Q: what does the user see? / A: the File menu scans, stops, and moves items to the Trash. The View menu switches views and goes up one folder (2026-12-28T03:50:51Z)
+- P0 exchange (edge case): Q: what if a command does not apply? / A: the menu shows it in grey, for example a stop with no scan (2026-12-28T03:50:51Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests check when each command applies, and the agent sends key presses to the real menu (2026-12-28T03:50:51Z)
+- P0 exchange (version bump): Q: which version? / A: 0.11.0 (2026-12-28T03:50:51Z)
+- Design confirmed: agent (2026-12-28T03:50:53Z)
