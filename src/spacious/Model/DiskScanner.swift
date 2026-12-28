@@ -170,7 +170,7 @@ struct DiskScanner: Sendable {
     private func packageEntry(_ url: URL, values v: URLResourceValues?) -> Partial {
         let inner = scanDirectorySync(url, values: v)
         let node = FileNode(url: url, isDirectory: false, isPackage: true,
-                            modified: v?.contentModificationDate,
+                            modified: v?.contentModificationDate, lastChange: inner.node.lastChange,
                             size: inner.node.size, itemCount: inner.node.itemCount)
         return (node, [LargeFile(url: url, size: node.size, modified: node.modified, isPackage: true)])
     }
@@ -194,6 +194,7 @@ struct DiskScanner: Sendable {
             children.append(FileNode(url: url.appendingPathComponent(".spacious-aggregate"),
                                      name: "\(tail.count.formatted()) smaller items",
                                      isDirectory: false, isAggregate: true, modified: nil,
+                                     lastChange: tail.reduce(nil) { FileNode.later($0, $1.lastChange) },
                                      size: tailSize, itemCount: tailCount))
         }
 

@@ -13,13 +13,15 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
     let isPackage: Bool
     let isAggregate: Bool
     let modified: Date?
+    /// The latest change of this item or of anything inside it, folded items included.
+    let lastChange: Date?
     var size: Int64
     var itemCount: Int
     var children: [FileNode]
     @ObservationIgnored weak var parent: FileNode?
 
     init(url: URL, name: String? = nil, isDirectory: Bool, isPackage: Bool = false,
-         isAggregate: Bool = false, modified: Date?, size: Int64, itemCount: Int,
+         isAggregate: Bool = false, modified: Date?, lastChange: Date? = nil, size: Int64, itemCount: Int,
          children: [FileNode] = []) {
         self.url = url
         self.name = name ?? (url.path == "/" ? "Macintosh HD" : url.lastPathComponent)
@@ -27,10 +29,16 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
         self.isPackage = isPackage
         self.isAggregate = isAggregate
         self.modified = modified
+        self.lastChange = children.reduce(Self.later(modified, lastChange)) { Self.later($0, $1.lastChange) }
         self.size = size
         self.itemCount = itemCount
         self.children = children
         for child in children { child.parent = self }
+    }
+
+    static func later(_ a: Date?, _ b: Date?) -> Date? {
+        guard let a, let b else { return a ?? b }
+        return max(a, b)
     }
 
     var canOpen: Bool { isDirectory && !isAggregate && !children.isEmpty }

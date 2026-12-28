@@ -14,7 +14,7 @@ struct ResultsView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            .frame(width: 260)
+            .frame(width: 380)
 
             SkippedFoldersNotice(count: model.skippedFolders)
 
@@ -29,6 +29,10 @@ struct ResultsView: View {
                     }
                 case .files:
                     LargestFilesView(model: model, requestTrash: requestTrash)
+                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                                removal: .opacity))
+                case .suggestions:
+                    SuggestionsView(model: model, requestTrash: requestTrash)
                         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
                                                 removal: .opacity))
                 }

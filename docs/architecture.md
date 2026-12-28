@@ -8,7 +8,7 @@ Spacious Disk is one macOS app with one component, `src/spacious`. Its manifest 
 |------|-------|-----|
 | Bundle | `src/spacious/App` | Holds the icon and the entitlements for `SpaciousDisk.xcodeproj` |
 | App entry | `SpaciousApp.swift` | Opens the main window and the settings, and applies the appearance |
-| Model | `FileNode.swift`, `DiskScanner.swift`, `ScanModel.swift` | Scans, holds the results, and moves items to the Trash |
+| Model | `FileNode.swift`, `DiskScanner.swift`, `ScanModel.swift`, `Suggestions.swift` | Scans, holds the results, finds suggestions, and moves items to the Trash |
 | Settings | `AppSettings.swift`, `SettingsView.swift` | Names the preferences and shows them |
 | Theme | `Palette.swift` | Holds the colours and the Liquid Glass fallback |
 | Views | `ContentView.swift` and the files beside it | Show the sidebar, the scan, and the results |
@@ -33,6 +33,7 @@ flowchart LR
 3. The scan measures allocated size. It skips symbolic links and mounted volumes, and it counts each hard-linked file once.
 4. Each folder keeps its largest children, up to `childLimit`. One aggregate entry stands for the rest, which limits memory use.
 5. The scan also keeps a list of the largest files, up to `largestFilesLimit`.
+6. `Suggestions` searches the finished tree for five kinds of large item. ADR-0013 lists the rules.
 
 If a folder refuses a read, the scan gives it size 0 and adds one to the count in `ScanProgress`. `ScanModel` keeps the count with the results. If the count is above 0, the results show a notice. Its button opens the Full Disk Access settings.
 

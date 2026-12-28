@@ -1,8 +1,8 @@
 # product.yml: product-level version manifest.
 id: "spacious-disk"
 name: "Spacious Disk"
-version: "0.9.0"
-feature: "0000009-hard-link-dedup"
+version: "0.10.0"
+feature: "0000010-smart-suggestions"
 
 # The version comes from the component manifest below. See ADR-0004.
 versionPolicy: "max-component-version"

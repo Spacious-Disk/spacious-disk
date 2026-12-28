@@ -40,6 +40,7 @@ macOS protects folders such as Mail and Safari. To scan them:
 - The **Folders** view shows a ranked list and a ring chart of the top eight items. Double-click a folder to open it, and press ⌘↑ to go up one level.
 - Point at a chart segment to highlight its row, or at a row to highlight its segment. Click a segment to select its row.
 - The **Largest Files** view lists the biggest files anywhere in the scan.
+- The **Suggestions** view groups large items that people often remove, such as caches and old downloads. The app removes nothing by itself.
 - Select an item and press the spacebar to preview it with Quick Look. Press it again to close the preview.
 - Right-click an item to show it in Finder or move it to the Trash. After a move, the sizes update in place.
 - If the scan can't read some folders, a notice shows how many. Its button opens the Full Disk Access settings.
