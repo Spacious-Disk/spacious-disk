@@ -45,6 +45,7 @@ macOS protects folders such as Mail and Safari. To scan them:
 - Right-click an item to show it in Finder or move it to the Trash. After a move, the sizes update in place.
 - If the scan can't read some folders, a notice shows how many. Its button opens the Full Disk Access settings.
 - The **File** and **View** menus hold every command and its shortcut. For example, ⌘R scans, ⌘1 to ⌘3 switch views, and ⌘⌫ moves the selection to the Trash.
+- If you turn on **Reduce Motion** in System Settings, the app shows each change without movement.
 - Each window keeps the results for each location until you close it.
 
 ## Settings
@@ -70,7 +71,7 @@ src/spacious/
 ├── Settings/
 │   ├── AppSettings.swift    Keys, Appearance, ScanOptions
 │   └── SettingsView.swift   General and Scanning tabs
-├── Theme/Palette.swift      Colours, backdrop, glass helpers
+├── Theme/                   Colours, backdrop, glass helpers, Reduce Motion rule
 └── Views/                   Content, sidebar, welcome, scanning, results, chart, rows, table
 ```
 

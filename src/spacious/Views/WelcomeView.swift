@@ -5,6 +5,7 @@ struct WelcomeView: View {
     let location: Location
     let scan: () -> Void
     @State private var appeared = false
+    @Environment(\.isMotionReduced) private var isMotionReduced
 
     var body: some View {
         VStack(spacing: 22) {
@@ -15,7 +16,7 @@ struct WelcomeView: View {
                 Image(systemName: location.symbol)
                     .font(.system(size: 52, weight: .light))
                     .foregroundStyle(Palette.accent)
-                    .symbolEffect(.breathe, options: .repeating)
+                    .symbolEffect(.breathe, options: .repeating, isActive: !isMotionReduced)
             }
             .scaleEffect(appeared ? 1 : 0.85)
             .opacity(appeared ? 1 : 0)
