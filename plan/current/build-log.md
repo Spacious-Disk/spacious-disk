@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2026-12-28T04:11:49Z)
+- Track: light (one modifier at the top of each window, and two views with their own motion) (2026-12-28T04:11:49Z)
+- Baseline: swift test passes 62 of 62 in CI on this tree (2026-12-28T04:11:49Z)
+- Version: 0.12.0 (minor bump from 0.11.0) (2026-12-28T04:11:49Z)
+- Backlog pickup: none for this feature (2026-12-28T04:11:50Z)
+- P0 exchange (expected behaviour): Q: what does the user see with Reduce Motion on? / A: each change appears at once, with no slide, growth, or spin (2026-12-28T04:11:50Z)
+- P0 exchange (edge case): Q: how does a scan look without a spinning ring? / A: the ring stands still, and the file count and the size keep changing (2026-12-28T04:11:50Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests read the animation that reaches a view, and the agent counts the steps of a real one (2026-12-28T04:11:50Z)
+- P0 exchange (version bump): Q: which version? / A: 0.12.0 (2026-12-28T04:11:51Z)
+- Design confirmed: agent (2026-12-28T04:11:52Z)
