@@ -15,6 +15,7 @@
 | [ADR-0007](adr/0007-replaceable-move.md) | Let a test replace the move to the Trash | accepted |
 | [ADR-0008](adr/0008-xcode-project.md) | Build the bundle from an Xcode project and keep the package | accepted |
 | [ADR-0009](adr/0009-count-skipped-folders.md) | Count unreadable folders and show one notice | accepted |
+| [ADR-0010](adr/0010-chart-hit-test.md) | Find the chart segment under the pointer with angle maths | accepted |
 
 ## Status key
 
