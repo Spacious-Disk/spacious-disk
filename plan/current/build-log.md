@@ -105,12 +105,54 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T01:35:49Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-28T01:38:24Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `155` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U5 (2026-12-28T01:37:29Z)
+- GREEN: U5 (2026-12-28T01:37:32Z)
+- Done: U5 (code, inline, none, 2026-12-28T01:37:33Z)
+- Rework: REQ-002 (U5): the docs reviewer found that a shrunken folder kept its rank, and that one test never reached its folder (2026-12-28T01:37:33Z)
+- Docs edit pass: 1 cycle, 2 files changed, prose-check exit 0 (2026-12-28T01:38:00Z)
+- Clean clone: swift test passes 20 of 20, and make-app.sh exits 0 with no warnings (2026-12-28T01:38:21Z)
+- Baseline check: no unit suite existed before, so no new failure exists (2026-12-28T01:38:21Z)
+- Complete: P3 (2026-12-28T01:38:24Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T01:38:24Z` |
+| End | `2026-12-28T01:38:25Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-corrections: 3 (a test compile error, a path check that was too strict, and the ranking fault) (2026-12-28T01:38:25Z)
+- Complete: P4 (2026-12-28T01:38:25Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `6` |
+| Total wall clock (s) | `395` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `3` |
+| Phases skipped | `none` |
