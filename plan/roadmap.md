@@ -15,8 +15,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 1 | 0000001-build-and-run | Build and run the app | The app compiles, launches, and scans a folder | shipped | [#1](https://github.com/Spacious-Disk/spacious-disk/pull/1) |
 | 2 | 0000002-component-docs | Add the component manifest and docs | `src/spacious` has a `component.yml` and docs that match the code | shipped | [#2](https://github.com/Spacious-Disk/spacious-disk/pull/2) |
 | 3 | 0000003-scanner-unit-tests | Test the scanner and removal | `swift test` covers `DiskScanner` and `FileNode.applyRemoval` on temporary folders | shipped | [#3](https://github.com/Spacious-Disk/spacious-disk/pull/3) |
-| 4 | 0000004-verification-checklist | Pass the verification checklist | Each section 8 check passes with evidence, or the report lists it as open for the human | active | - |
-| 5 | 0000005-app-project-and-icon | Add the app project and icon | The bundle has an icon, entitlements, and a proper bundle ID | planned | - |
+| 4 | 0000004-verification-checklist | Pass the verification checklist | Each section 8 check passes with evidence, or the report lists it as open for the human | shipped | [#4](https://github.com/Spacious-Disk/spacious-disk/pull/4) |
+| 5 | 0000005-app-project-and-icon | Add the app project and icon | The bundle has an icon, entitlements, and a proper bundle ID | active | - |
 | 6 | 0000006-skipped-folder-count | Count skipped folders | The results show how many folders the scan could not read, and how to grant access | planned | - |
 | 7 | 0000007-chart-hover-selection | Select chart segments on hover | Hovering over a segment highlights its row | planned | - |
 | 8 | 0000008-quick-look | Preview files with Quick Look | The spacebar previews the selected file | planned | - |
@@ -37,3 +37,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-28T01:31:50Z: 0000003-scanner-unit-tests set to active (first planned row).
 - 2026-12-28T02:19:54Z: 0000003-scanner-unit-tests set to shipped (PR 3 squashed into main).
 - 2026-12-28T02:19:55Z: 0000004-verification-checklist set to active (first planned row).
+- 2026-12-28T02:38:25Z: 0000004-verification-checklist set to shipped (PR 4 squashed into main).
+- 2026-12-28T02:38:25Z: 0000005-app-project-and-icon set to active (first planned row).

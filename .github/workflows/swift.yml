@@ -29,3 +29,14 @@ jobs:
 
       - name: Test
         run: swift test
+
+      - name: Build the app bundle
+        run: ./scripts/make-app.sh
+
+      - name: Check the bundle
+        run: |
+          app="build/Spacious Disk.app"
+          codesign --verify --strict "$app"
+          test -s "$app/Contents/Resources/AppIcon.icns"
+          test "$(lipo -archs "$app/Contents/MacOS/Spacious" | wc -w | xargs)" = 2
+          codesign -d -v "$app" 2>&1 | grep -q "flags=.*runtime"

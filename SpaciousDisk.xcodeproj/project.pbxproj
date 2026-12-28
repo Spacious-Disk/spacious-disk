@@ -1,0 +1,236 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5D15C0000000000000000001 /* SpaciousApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D15C0000000000000000002 /* SpaciousApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		5D15C0000000000000000002 /* SpaciousApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpaciousApp.swift; sourceTree = "<group>"; };
+		5D15C0000000000000000003 /* Spacious Disk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Spacious Disk.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5D15C0000000000000000010 /* App */ = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
+		5D15C0000000000000000011 /* Model */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Model; sourceTree = "<group>"; };
+		5D15C0000000000000000012 /* Settings */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Settings; sourceTree = "<group>"; };
+		5D15C0000000000000000013 /* Theme */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Theme; sourceTree = "<group>"; };
+		5D15C0000000000000000014 /* Views */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Views; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5D15C0000000000000000020 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5D15C0000000000000000030 = {
+			isa = PBXGroup;
+			children = (
+				5D15C0000000000000000031 /* spacious */,
+				5D15C0000000000000000032 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5D15C0000000000000000031 /* spacious */ = {
+			isa = PBXGroup;
+			children = (
+				5D15C0000000000000000002 /* SpaciousApp.swift */,
+				5D15C0000000000000000010 /* App */,
+				5D15C0000000000000000011 /* Model */,
+				5D15C0000000000000000012 /* Settings */,
+				5D15C0000000000000000013 /* Theme */,
+				5D15C0000000000000000014 /* Views */,
+			);
+			path = src/spacious;
+			sourceTree = "<group>";
+		};
+		5D15C0000000000000000032 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5D15C0000000000000000003 /* Spacious Disk.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5D15C0000000000000000040 /* Spacious Disk */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5D15C0000000000000000060 /* Build configuration list for PBXNativeTarget "Spacious Disk" */;
+			buildPhases = (
+				5D15C0000000000000000021 /* Sources */,
+				5D15C0000000000000000020 /* Frameworks */,
+				5D15C0000000000000000022 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5D15C0000000000000000010 /* App */,
+				5D15C0000000000000000011 /* Model */,
+				5D15C0000000000000000012 /* Settings */,
+				5D15C0000000000000000013 /* Theme */,
+				5D15C0000000000000000014 /* Views */,
+			);
+			name = "Spacious Disk";
+			productName = "Spacious Disk";
+			productReference = 5D15C0000000000000000003 /* Spacious Disk.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5D15C0000000000000000050 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2730;
+			};
+			buildConfigurationList = 5D15C0000000000000000061 /* Build configuration list for PBXProject "SpaciousDisk" */;
+			developmentRegion = "en-GB";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"en-GB",
+				Base,
+			);
+			mainGroup = 5D15C0000000000000000030;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5D15C0000000000000000032 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5D15C0000000000000000040 /* Spacious Disk */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5D15C0000000000000000022 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5D15C0000000000000000021 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D15C0000000000000000001 /* SpaciousApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5D15C0000000000000000070 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5D15C0000000000000000071 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		5D15C0000000000000000072 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = src/spacious/App/Spacious.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				EXECUTABLE_NAME = Spacious;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Spacious Disk";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				MARKETING_VERSION = 0.5.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.spacious-disk.SpaciousDisk";
+				PRODUCT_MODULE_NAME = Spacious;
+				PRODUCT_NAME = "Spacious Disk";
+			};
+			name = Debug;
+		};
+		5D15C0000000000000000073 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = src/spacious/App/Spacious.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				EXECUTABLE_NAME = Spacious;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Spacious Disk";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				MARKETING_VERSION = 0.5.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.spacious-disk.SpaciousDisk";
+				PRODUCT_MODULE_NAME = Spacious;
+				PRODUCT_NAME = "Spacious Disk";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5D15C0000000000000000060 /* Build configuration list for PBXNativeTarget "Spacious Disk" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D15C0000000000000000072 /* Debug */,
+				5D15C0000000000000000073 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5D15C0000000000000000061 /* Build configuration list for PBXProject "SpaciousDisk" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D15C0000000000000000070 /* Debug */,
+				5D15C0000000000000000071 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5D15C0000000000000000050 /* Project object */;
+}

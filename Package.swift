@@ -8,7 +8,7 @@ let package = Package(
         .executableTarget(
             name: "Spacious",
             path: "src/spacious",
-            exclude: ["component.yml", "docs", "tests"]
+            exclude: ["App", "component.yml", "docs", "tests"]
         ),
         .testTarget(
             name: "SpaciousTests",
