@@ -36,6 +36,10 @@ flowchart LR
 
 If a folder refuses a read, the scan gives it size 0 and adds one to the count in `ScanProgress`. `ScanModel` keeps the count with the results. If the count is above 0, the results show a notice. Its button opens the Full Disk Access settings.
 
+## Chart and list
+
+`ChartSlices` holds the segments of the ring chart. It also finds the segment under a point, because Swift Charts offers only click selection on macOS. `FolderBrowser` keeps one hover state for the chart, the legend, and the list. The item under the pointer wins over the selected row.
+
 ## Trash flow
 
 1. `ResultsView` asks the user to confirm, unless the user turned off `confirmTrash`.

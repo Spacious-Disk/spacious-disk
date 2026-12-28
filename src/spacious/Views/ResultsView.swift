@@ -75,13 +75,17 @@ struct FolderBrowser: View {
     let folder: FileNode
     let requestTrash: ([(url: URL, size: Int64)]) -> Void
     @State private var selection = Set<FileNode.ID>()
+    /// The item under the pointer, as a path or as `ChartSlices.otherID`.
+    @State private var hovered: String?
 
     var body: some View {
         VStack(spacing: 14) {
             Breadcrumbs(model: model, folder: folder)
 
             HStack(alignment: .top, spacing: 14) {
-                UsageChart(folder: folder, highlighted: highlightedNode) { node in
+                UsageChart(folder: folder, selected: selectedPath, hovered: $hovered) { node in
+                    selection = [node.id]
+                } activate: { node in
                     if node.canOpen { model.open(node) } else { selection = [node.id] }
                 }
                 .frame(width: 320)
@@ -94,15 +98,19 @@ struct FolderBrowser: View {
         }
     }
 
-    private var highlightedNode: FileNode? {
-        guard selection.count == 1, let id = selection.first else { return nil }
-        return folder.children.first { $0.id == id }
+    private var selectedPath: String? {
+        guard selection.count == 1 else { return nil }
+        return folder.children.first { $0.id == selection.first }?.url.path
     }
 
     private var list: some View {
         List(selection: $selection) {
             ForEach(Array(folder.children.enumerated()), id: \.element.id) { index, node in
-                ItemRow(node: node, total: folder.size, rank: index)
+                ItemRow(node: node, total: folder.size, rank: index, isHovered: hovered == node.url.path)
+                    .onHover { inside in
+                        let path = node.url.path
+                        if inside { hovered = path } else if hovered == path { hovered = nil }
+                    }
                     .tag(node.id)
             }
         }

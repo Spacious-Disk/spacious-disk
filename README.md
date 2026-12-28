@@ -38,6 +38,7 @@ macOS protects folders such as Mail and Safari. To scan them:
 - A gauge shows how full the startup disk is.
 - The scan measures allocated size, which is the space a file uses on disk. It shows live progress, and ⌘. stops it.
 - The **Folders** view shows a ranked list and a ring chart of the top eight items. Double-click a folder to open it, and press ⌘↑ to go up one level.
+- Point at a chart segment to highlight its row, or at a row to highlight its segment. Click a segment to select its row.
 - The **Largest Files** view lists the biggest files anywhere in the scan.
 - Right-click an item to show it in Finder or move it to the Trash. After a move, the sizes update in place.
 - If the scan can't read some folders, a notice shows how many. Its button opens the Full Disk Access settings.

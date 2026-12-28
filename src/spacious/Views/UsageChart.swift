@@ -1,90 +1,75 @@
 import SwiftUI
 import Charts
 
-/// Donut of the current folder's biggest children (top 8 + "Other").
-/// Click a segment to select it; click again (or double-click a row) to open.
+/// Ring chart of the current folder's biggest children (top 8 + "Everything else").
+/// Point at a segment to see its row, click to select it, double-click to open it.
 struct UsageChart: View {
     let folder: FileNode
-    let highlighted: FileNode?
+    /// The path of the selected row.
+    let selected: String?
+    /// The item under the pointer, shared with the list.
+    @Binding var hovered: String?
+    let select: (FileNode) -> Void
     let activate: (FileNode) -> Void
 
-    @State private var selectedValue: Double?
     @State private var revealed = false
 
-    private struct Slice: Identifiable, Equatable {
-        let id: String
-        let name: String
-        let size: Int64
-        let color: Color
-        let node: FileNode?
-    }
-
-    private var slices: [Slice] {
-        let visible = folder.children.filter { !$0.isAggregate && $0.size > 0 }.prefix(8)
-        var result = visible.map {
-            Slice(id: $0.url.path, name: $0.name, size: $0.size,
-                  color: Palette.color(for: $0.name), node: $0)
-        }
-        let rest = folder.size - visible.reduce(Int64(0)) { $0 + $1.size }
-        if rest > 0 {
-            result.append(Slice(id: "other", name: "Everything else", size: rest,
-                                color: Palette.other, node: nil))
-        }
-        return result
-    }
-
-    private var selectedSlice: Slice? {
-        if let highlighted, let match = slices.first(where: { $0.node?.id == highlighted.id }) {
-            return match
-        }
-        guard let selectedValue else { return nil }
-        var running = 0.0
-        for slice in slices {
-            running += Double(slice.size)
-            if selectedValue <= running { return slice }
-        }
-        return nil
-    }
-
     var body: some View {
+        let slices = ChartSlices(folder: folder)
+        let active = slices.active(hovered: hovered, selected: selected)
         VStack(spacing: 16) {
-            Chart(slices) { slice in
+            Chart(slices.all) { slice in
                 SectorMark(angle: .value("Size", revealed ? Double(slice.size) : 0.0001),
-                           innerRadius: .ratio(0.64),
-                           outerRadius: .ratio(selectedSlice?.id == slice.id ? 1.0 : 0.94),
+                           innerRadius: .ratio(ChartSlices.innerRatio),
+                           outerRadius: .ratio(active?.id == slice.id ? 1.0 : 0.94),
                            angularInset: 1.5)
                     .cornerRadius(5)
                     .foregroundStyle(slice.color)
-                    .opacity(selectedSlice == nil || selectedSlice?.id == slice.id ? 1 : 0.4)
+                    .opacity(active == nil || active?.id == slice.id ? 1 : 0.4)
             }
             .chartLegend(.hidden)
-            .chartAngleSelection(value: $selectedValue)
-            .chartBackground { proxy in
+            .chartOverlay { proxy in
                 GeometryReader { geo in
                     if let plot = proxy.plotFrame {
                         let frame = geo[plot]
-                        centreLabel
+                        centreLabel(for: active)
                             .frame(width: frame.width * 0.56)
                             .position(x: frame.midX, y: frame.midY)
+                            .allowsHitTesting(false)
+                        pointerArea(slices: slices, frame: frame)
                     }
                 }
             }
             .frame(height: 250)
-            .animation(.smooth(duration: 0.35), value: selectedSlice?.id)
-            .onTapGesture(count: 2) {
-                if let node = selectedSlice?.node { activate(node) }
-            }
+            .animation(.smooth(duration: 0.35), value: active?.id)
 
-            legend
+            legend(slices: slices, active: active)
         }
         .onAppear {
             withAnimation(.spring(duration: 0.9, bounce: 0.1)) { revealed = true }
         }
     }
 
+    private func pointerArea(slices: ChartSlices, frame: CGRect) -> some View {
+        Rectangle()
+            .fill(.clear)
+            .contentShape(.rect)
+            .onContinuousHover { phase in
+                switch phase {
+                case .active(let point): hovered = slices.slice(at: point, in: frame)?.id
+                case .ended: hovered = nil
+                }
+            }
+            .gesture(SpatialTapGesture(count: 2).onEnded { tap in
+                if let node = slices.slice(at: tap.location, in: frame)?.node { activate(node) }
+            })
+            .simultaneousGesture(SpatialTapGesture().onEnded { tap in
+                if let node = slices.slice(at: tap.location, in: frame)?.node { select(node) }
+            })
+    }
+
     @ViewBuilder
-    private var centreLabel: some View {
-        let slice = selectedSlice
+    private func centreLabel(for slice: ChartSlices.Slice?) -> some View {
         VStack(spacing: 2) {
             Text(slice?.name ?? folder.name)
                 .font(.caption.weight(.medium))
@@ -105,9 +90,9 @@ struct UsageChart: View {
         .multilineTextAlignment(.center)
     }
 
-    private var legend: some View {
+    private func legend(slices: ChartSlices, active: ChartSlices.Slice?) -> some View {
         VStack(alignment: .leading, spacing: 7) {
-            ForEach(slices) { slice in
+            ForEach(slices.all) { slice in
                 Button {
                     if let node = slice.node { activate(node) }
                 } label: {
@@ -123,7 +108,10 @@ struct UsageChart: View {
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
-                .opacity(selectedSlice == nil || selectedSlice?.id == slice.id ? 1 : 0.55)
+                .opacity(active == nil || active?.id == slice.id ? 1 : 0.55)
+                .onHover { inside in
+                    if inside { hovered = slice.id } else if hovered == slice.id { hovered = nil }
+                }
             }
         }
     }

@@ -1,8 +1,8 @@
 # product.yml: product-level version manifest.
 id: "spacious-disk"
 name: "Spacious Disk"
-version: "0.6.0"
-feature: "0000006-skipped-folder-count"
+version: "0.7.0"
+feature: "0000007-chart-hover-selection"
 
 # The version comes from the component manifest below. See ADR-0004.
 versionPolicy: "max-component-version"
