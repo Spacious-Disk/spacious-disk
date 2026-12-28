@@ -78,3 +78,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - RED: U1 (2026-12-28T05:27:46Z)
+- GREEN: U1 (2026-12-28T05:29:04Z)
+- Done: U1 (code, inline, none, 2026-12-28T05:29:04Z)
+- RED: U2 (docs, 2026-12-28T05:29:05Z)
+- GREEN: U2 (docs, 2026-12-28T05:29:09Z)
+- Done: U2 (docs, inline, none, 2026-12-28T05:29:09Z)
+- Tests run: REQ-001: 2 new tests fail on the old code and pass on the new code (2026-12-28T05:29:09Z)
+- Tests run: REQ-002: the real window at two sizes, with and without skipped folders (2026-12-28T05:29:10Z)
+- Tests run: full suite: 65 passed, 0 failed (2026-12-28T05:29:10Z)
