@@ -2,7 +2,7 @@
 
 **Feature:** Build the app from an Xcode project, with an icon
 **Version:** 0.5.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#5](https://github.com/Spacious-Disk/spacious-disk/pull/5). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
