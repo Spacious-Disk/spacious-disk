@@ -37,11 +37,16 @@ Space that a scan can miss includes:
 
 ## Suggested Action
 
-For a scan of a whole disk, set the total to the disk size minus the free space. Show the difference between that total and the scanned files as its own item, for example **Unknown or not readable**. Put it in the chart, the list, and the percentages. The scanned items and the unknown item must add up to the used space.
+Use two terms in the app, as the human decided on 2026-12-28:
+
+- **Used:** the disk space that holds files.
+- **Available:** the disk space that holds none.
+
+The two always add up to the disk size. For a scan of a whole disk, set the total to **Used**, which is the disk size minus **Available**. Show the difference between that total and the scanned files as its own item, for example **Unknown or not readable**. Put it in the chart, the list, and the percentages. The scanned items and the unknown item must add up to **Used**.
 
 Points for the design to settle:
 
-- **Free space:** `VolumeInfo` reads `volumeAvailableCapacityForImportantUsage`, which counts space that macOS can clear as free. The plain free space gives a higher used figure. Choose one, and use it for the gauge and the total.
+- **Source of Available:** `VolumeInfo` reads `volumeAvailableCapacityForImportantUsage`, which also counts files that macOS can clear. Those files still take up space, so they belong in **Used**. Read `volumeAvailableCapacity` instead, for the gauge and the total. Finder may then show a higher available figure than the app.
 - **Folder scans:** the disk size says nothing about the true size of one folder. A folder scan keeps its own total and says that it is incomplete if the scan skipped anything.
 - **Actions:** the unknown item has no path, so it needs no **Open**, **Show in Finder**, or **Move to Trash**.
 - **Negative difference:** files change during a scan, and copies can share space on the disk. The scanned total can then be higher than the used space.
