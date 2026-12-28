@@ -96,12 +96,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T00:08:23Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-28T00:10:09Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `106` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
@@ -113,3 +113,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: docs-edit (docs, primary, none, 2026-12-28T00:10:05Z)
 - Docs edit pass: 1 cycle, 3 files changed, two factual errors corrected, prose-check exit 0 (2026-12-28T00:10:05Z)
 - Baseline check: swift build passes, so no new failure exists (2026-12-28T00:10:05Z)
+- Complete: P3 (2026-12-28T00:10:09Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T00:10:09Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
