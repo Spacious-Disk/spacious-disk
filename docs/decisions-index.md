@@ -12,6 +12,7 @@
 | [ADR-0004](adr/0004-component-manifest.md) | Describe the app as one component that sets the version | accepted |
 | [ADR-0005](adr/0005-unit-test-setup.md) | Test with Swift Testing and a macOS CI job | accepted |
 | [ADR-0006](adr/0006-removal-and-aggregates.md) | Lower the aggregate entry when a removal hits a hidden item | accepted |
+| [ADR-0007](adr/0007-replaceable-move.md) | Let a test replace the move to the Trash | accepted |
 
 ## Status key
 

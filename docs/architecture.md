@@ -38,7 +38,7 @@ If the scan can't read a folder, it counts the folder as empty and shows no mess
 ## Trash flow
 
 1. `ResultsView` asks the user to confirm, unless the user turned off `confirmTrash`.
-2. `ScanModel` calls `trashItem`. The app has no other way to remove a file.
+2. `ScanModel` calls `trashItem`. The app has no other way to remove a file. Tests replace this call, so no test file reaches the real Trash.
 3. `applyRemoval` drops the item from the tree. If an aggregate entry holds the item, that entry shrinks instead. Each folder above the item loses its size and count, and the app ranks the folders again.
 4. If macOS refuses a move, the app lists the item and the error.
 
