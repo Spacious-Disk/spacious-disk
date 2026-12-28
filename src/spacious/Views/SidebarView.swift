@@ -36,7 +36,7 @@ struct SidebarView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .controlSize(.large)
-                .keyboardShortcut("o", modifiers: .command)
+                .help("Choose a folder or disk to scan (⌘O)")
 
                 if let volume { VolumeGauge(volume: volume) }
             }

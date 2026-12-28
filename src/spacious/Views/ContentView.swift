@@ -25,6 +25,7 @@ struct ContentView: View {
             .animation(.smooth(duration: 0.3), value: model?.location)
         }
         .tint(Palette.accent)
+        .menuState(model: model, chooseFolder: chooseFolder)
         .onChange(of: selection, initial: true) { _, location in
             model = location.map { store.session(for: $0) }
         }
@@ -33,11 +34,11 @@ struct ContentView: View {
                 ToolbarItemGroup(placement: .primaryAction) {
                     if model.isScanning {
                         Button("Stop", systemImage: "stop.fill") { model.cancel() }
-                            .keyboardShortcut(".", modifiers: .command)
+                            .help("Stop the scan (⌘.)")
                     } else {
-                        Button(model.root == nil ? "Scan" : "Rescan",
+                        Button(MenuState(model: model).scanTitle,
                                systemImage: "arrow.clockwise") { model.start() }
-                            .keyboardShortcut("r", modifiers: .command)
+                            .help("Scan \(model.location.title) (⌘R)")
                     }
                 }
             }
