@@ -68,9 +68,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T02:39:53Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-28T02:41:31Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `98` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -89,3 +89,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: 10 of 10 icon slots hold the right size, and the bundle names AppIcon (2026-12-28T02:41:29Z)
 - Tests run: REQ-002: the bundle check passes 15 of 15 facts, and the bundle opens with one window (2026-12-28T02:41:29Z)
 - Tests run: full suite: 29 passed, 0 failed (2026-12-28T02:41:30Z)
+- Complete: P2 (2026-12-28T02:41:31Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T02:41:31Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
