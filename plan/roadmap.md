@@ -21,7 +21,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 7 | 0000007-chart-hover-selection | Select chart segments on hover | Hovering over a segment highlights its row | shipped | [#7](https://github.com/Spacious-Disk/spacious-disk/pull/7) |
 | 8 | 0000008-quick-look | Preview files with Quick Look | The spacebar previews the selected file | shipped | [#8](https://github.com/Spacious-Disk/spacious-disk/pull/8) |
 | 9 | 0000009-hard-link-dedup | Count hard links once | Totals count each hard-linked file once | shipped | [#9](https://github.com/Spacious-Disk/spacious-disk/pull/9) |
-| 10 | 0000010-smart-suggestions | Suggest space to free | A panel lists caches, old downloads, and other common large items | active | - |
+| 10 | 0000010-smart-suggestions | Suggest space to free | A panel lists caches, old downloads, and other common large items | shipped | [#10](https://github.com/Spacious-Disk/spacious-disk/pull/10) |
 | 11 | 0000011-menu-commands | Add menu commands | The File and View menus drive scanning and view switching | planned | - |
 | 12 | 0000012-reduce-motion | Support Reduce Motion | The app drops staggered and push animations when the system asks | planned | - |
 
@@ -49,3 +49,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-28T03:10:39Z: 0000009-hard-link-dedup set to active (first planned row).
 - 2026-12-28T03:22:36Z: 0000009-hard-link-dedup set to shipped (PR 9 squashed into main).
 - 2026-12-28T03:22:36Z: 0000010-smart-suggestions set to active (first planned row).
+- 2026-12-28T03:50:20Z: 0000010-smart-suggestions set to shipped (PR 10 squashed into main).
