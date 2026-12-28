@@ -68,9 +68,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T03:51:00Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-28T03:57:06Z` |
+| Wall clock | `6` |
+| Wall clock (s) | `366` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -86,3 +86,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: 4 new tests pass, and the real menu reacts in a test window with a simulated focus (2026-12-28T03:57:03Z)
 - Tests run: REQ-002: the menu command asks before it moves an item, in a test window (2026-12-28T03:57:03Z)
 - Tests run: full suite: 62 passed, 0 failed (2026-12-28T03:57:04Z)
+- Complete: P2 (2026-12-28T03:57:06Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T03:57:06Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
