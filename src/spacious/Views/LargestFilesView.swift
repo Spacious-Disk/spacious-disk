@@ -6,6 +6,7 @@ struct LargestFilesView: View {
     let model: ScanModel
     let requestTrash: ([(url: URL, size: Int64)]) -> Void
     @State private var selection = Set<LargeFile.ID>()
+    @State private var preview: URL?
 
     private var maxSize: Int64 { model.largestFiles.first?.size ?? 1 }
 
@@ -49,6 +50,10 @@ struct LargestFilesView: View {
             .contextMenu(forSelectionType: LargeFile.ID.self) { ids in
                 let picked = files(for: ids)
                 if !picked.isEmpty {
+                    Button("Quick Look", systemImage: "eye") {
+                        selection = ids
+                        preview = picked.first?.url
+                    }
                     Button("Show in Finder", systemImage: "folder") { model.reveal(picked.map(\.url)) }
                     Divider()
                     Button("Move to Trash", systemImage: "trash", role: .destructive) {
@@ -59,6 +64,7 @@ struct LargestFilesView: View {
                 model.reveal(files(for: ids).map(\.url))
             }
             .onDeleteCommand { requestTrash(files(for: selection).map { (url: $0.url, size: $0.size) }) }
+            .quickLook($preview, items: files(for: selection).map(\.url))
             .scrollContentBackground(.hidden)
             .clipShape(.rect(cornerRadius: 18))
             .glassCard()
