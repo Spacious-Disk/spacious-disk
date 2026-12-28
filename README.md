@@ -78,7 +78,7 @@ The [architecture page](docs/architecture.md) explains the parts of the app. The
 
 ## Known limitations
 
-- The scan may count a hard-linked file more than once.
+- A hard-linked file adds its size once. If you move that name to the Trash, the total drops until the next scan, although the other names keep the space.
 - The results leave out Time Machine local snapshots and purgeable space.
 - The app has no sandbox, so the Mac App Store would not accept it.
 

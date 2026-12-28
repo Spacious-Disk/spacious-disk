@@ -77,3 +77,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-28T03:11:31Z)
+- GREEN: U1 (2026-12-28T03:13:51Z)
+- Done: U1 (code, inline, none, 2026-12-28T03:13:51Z)
+- RED: U2 (docs, 2026-12-28T03:13:52Z)
+- GREEN: U2 (docs, 2026-12-28T03:13:56Z)
+- Done: U2 (docs, inline, none, 2026-12-28T03:13:56Z)
+- Tests run: REQ-001: 3 tests pass, one of them with 200 names in parallel branches (2026-12-28T03:13:56Z)
+- Tests run: REQ-002: the total matches du, and the scan is 8.6% slower at the median (2026-12-28T03:13:57Z)
+- Tests run: full suite: 45 passed, 0 failed (2026-12-28T03:13:57Z)
