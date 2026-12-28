@@ -29,3 +29,11 @@ jobs:
 
       - name: Test
         run: swift test
+
+      - name: Build the app bundle
+        run: ./scripts/make-app.sh
+
+      - name: Check the signature and the icon
+        run: |
+          codesign --verify --strict "build/Spacious Disk.app"
+          test -s "build/Spacious Disk.app/Contents/Resources/AppIcon.icns"
