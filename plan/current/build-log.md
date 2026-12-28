@@ -105,3 +105,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Tests run: full suite: 33 passed, 0 failed. The earlier count of 34 included a render check that stays out of the repository (2026-12-28T02:50:04Z)
+- Rework: REQ-001 (U1): the reviewer saw one failed error cast, so the scan now compares the error domain and code (2026-12-28T02:52:31Z)
+- Docs edit pass: 1 cycle, 4 files changed, prose-check exit 0 (2026-12-28T02:52:31Z)

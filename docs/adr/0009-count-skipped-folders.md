@@ -19,9 +19,9 @@ The scan treated a folder that it could not read as empty. The user had no way t
 ## Decision
 
 - `DiskScanner` counts each folder that exists and refuses a read. `ScanProgress` holds the count.
-- `ScanModel` copies the count when a scan ends, so it always matches the results on screen.
+- `ScanModel` copies the count when a scan ends. A stopped scan keeps the old results and their count.
 - The results show one notice with a button for the Full Disk Access settings.
-- The notice says that some folders stay closed, because Full Disk Access doesn't open them all.
+- The notice says that some folders can stay closed, because Full Disk Access doesn't open them all.
 
 ## Alternatives Considered
 
@@ -43,6 +43,7 @@ The scan treated a folder that it could not read as empty. The user had no way t
 
 **Negative:**
 - The notice takes some room above the results.
+- A move to the Trash doesn't change the count. The next full scan corrects it.
 
 **Risks:**
 - macOS could change the address of the settings page. The button would then open System Settings at another page.

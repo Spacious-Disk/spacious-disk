@@ -301,7 +301,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Choose **Show in Finder**. Finder selects the file.
 - [ ] Move a test file to the Trash. The app asks first, the file reaches the Trash, and the chart and the list update.
 - [ ] Select an item and press `⌘⌫`. The app asks to move it to the Trash.
-- [ ] Without Full Disk Access, scan Home. A notice shows how many folders the scan skipped, and its button opens the right settings page.
+- [ ] Without Full Disk Access, scan Home. A notice shows how many folders the scan skipped. Its button opens the Full Disk Access settings.
 - [ ] With Full Disk Access, scan Macintosh HD. The total is close to the used space in Finder.
 - [ ] Watch Activity Monitor during that scan. The memory use stays reasonable.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
