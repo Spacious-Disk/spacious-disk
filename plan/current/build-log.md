@@ -68,9 +68,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T04:11:59Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-28T04:13:14Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `75` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -86,3 +86,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: 4 new cases pass, and the real views show no movement with the rule on (2026-12-28T04:13:13Z)
 - Tests run: REQ-002: 16 pictures of each still view match (2026-12-28T04:13:13Z)
 - Tests run: full suite: 63 passed, 0 failed (2026-12-28T04:13:13Z)
+- Complete: P2 (2026-12-28T04:13:14Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T04:13:14Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
