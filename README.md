@@ -64,7 +64,7 @@ src/spacious/
 └── Views/                   Content, sidebar, welcome, scanning, results, chart, rows, table
 ```
 
-[HANDOFF.md](HANDOFF.md) describes the design and the architecture.
+The [architecture page](docs/architecture.md) explains the parts of the app. The [handoff notes](HANDOFF.md) describe the design.
 
 ## Known limitations
 

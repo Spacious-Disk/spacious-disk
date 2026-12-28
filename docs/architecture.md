@@ -1,0 +1,55 @@
+# Architecture
+
+Spacious Disk is one macOS app with one component, `src/spacious`. Its manifest is `src/spacious/component.yml`.
+
+## Parts
+
+| Part | Files | Job |
+|------|-------|-----|
+| App entry | `SpaciousApp.swift` | Opens the main window and the settings, and applies the appearance |
+| Model | `FileNode.swift`, `DiskScanner.swift`, `ScanModel.swift` | Scans, holds the results, and moves items to the Trash |
+| Settings | `AppSettings.swift`, `SettingsView.swift` | Names the preferences and shows them |
+| Theme | `Palette.swift` | Holds the colours and the Liquid Glass fallback |
+| Views | `ContentView.swift` and the files beside it | Show the sidebar, the scan, and the results |
+
+Each window has one `SessionStore`. The store keeps one `ScanModel` for each `Location`, so a switch in the sidebar keeps the results.
+
+## Scan flow
+
+```mermaid
+flowchart LR
+    V[Views] -->|start| M[ScanModel]
+    M -->|detached task| S[DiskScanner]
+    S -->|adds counts| P[ScanProgress]
+    M -->|reads every 120 ms| P
+    S -->|returns| T[FileNode tree and LargeFile list]
+    T --> M
+    M --> V
+```
+
+1. `ScanModel` reads `ScanOptions` from the preferences and starts `DiskScanner` off the main actor.
+2. `DiskScanner` reads the root and its direct subfolders in parallel. It reads deeper folders one after another within each branch.
+3. The scan measures allocated size. It skips symbolic links and mounted volumes.
+4. Each folder keeps its largest children, up to `childLimit`. One aggregate entry stands for the rest, which limits memory use.
+5. The scan also keeps a list of the largest files, up to `largestFilesLimit`.
+
+The scan skips a folder that it can't read and shows no message.
+
+## Trash flow
+
+1. `ResultsView` asks the user to confirm, unless the user turned off `confirmTrash`.
+2. `ScanModel` calls `trashItem`. The app has no other way to remove a file.
+3. `applyRemoval` lowers the folder sizes and drops the item from the tree.
+4. If macOS refuses a move, the app lists the item and the error.
+
+## Data ownership
+
+| Data | Owner | Where it lives |
+|------|-------|----------------|
+| Preferences | `src/spacious` | `UserDefaults`, as `src/spacious/docs/data-contract.md` describes |
+| Scan results | `src/spacious` | Memory only |
+| Files on disk | The user | The app reads them and moves them to the Trash on request |
+
+## External dependencies
+
+The app uses Apple frameworks only, such as `SwiftUI`, `Charts`, and `AppKit`. It has no third-party package and calls no network service.
