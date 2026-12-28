@@ -48,18 +48,44 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
     }
 
     /// Updates sizes after `path` (size `bytes`) has been moved to the Trash.
-    /// Walks down from this node, subtracting from every ancestor, and drops
-    /// the node itself if it is still present in the tree.
-    func applyRemoval(ofPath path: String, bytes: Int64) {
-        size = max(0, size - bytes)
-        guard let index = children.firstIndex(where: { $0.contains(path: path) }) else { return }
-        let child = children[index]
-        if child.url.path == path {
-            children.remove(at: index)
-            itemCount = max(0, itemCount - max(1, child.itemCount))
+    /// Walks down from this node to the item, drops it, and lowers the size and
+    /// item count of every folder above it. If the item sits in an aggregate
+    /// entry, that entry shrinks instead. Returns the number of items removed,
+    /// or nil for no change.
+    ///
+    /// The path must come from this scan and still be in it. A folder with an
+    /// aggregate entry can't tell an unknown path from a folded one. The root's
+    /// own path can't confirm it either, because macOS lists children under the
+    /// resolved path of a link such as /var or /tmp.
+    @discardableResult
+    func applyRemoval(ofPath path: String, bytes: Int64) -> Int? {
+        guard isDirectory, path != url.path else { return nil }
+        let removed: Int
+        if let index = children.firstIndex(where: { $0.contains(path: path) }) {
+            let child = children[index]
+            if child.url.path == path {
+                children.remove(at: index)
+                removed = child.itemCount
+            } else {
+                guard let count = child.applyRemoval(ofPath: path, bytes: bytes) else { return nil }
+                removed = count
+                // The child shrank, so its rank may change. The aggregate stays last.
+                children.sort { a, b in
+                    a.isAggregate != b.isAggregate ? b.isAggregate : a.size > b.size
+                }
+            }
+        } else if let index = children.firstIndex(where: \.isAggregate) {
+            let aggregate = children[index]
+            removed = 1
+            aggregate.size = max(0, aggregate.size - bytes)
+            aggregate.itemCount -= removed
+            if aggregate.itemCount <= 0 { children.remove(at: index) }
         } else {
-            child.applyRemoval(ofPath: path, bytes: bytes)
+            return nil
         }
+        size = max(0, size - bytes)
+        itemCount = max(0, itemCount - removed)
+        return removed
     }
 
     func contains(path: String) -> Bool {

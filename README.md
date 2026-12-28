@@ -21,6 +21,10 @@ If the build reports a missing `SwiftUIMacros` plugin, your Mac uses the Command
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 ```
 
+## Test
+
+To run the unit tests, run `swift test`. The tests build their own temporary folders and never touch your files. CI runs them on macOS for each pull request.
+
 ## Grant access to protected folders
 
 macOS protects folders such as Mail and Safari. To scan them:
