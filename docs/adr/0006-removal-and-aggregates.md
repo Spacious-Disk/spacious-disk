@@ -1,7 +1,7 @@
 ---
 title: "ADR 0006: Lower the aggregate entry when a removal hits a hidden item"
 summary: "A removal changes the aggregate entry of the deepest folder that holds the path."
-status: "proposed"
+status: "accepted"
 component: "spacious"
 version: "0.3.0"
 ---

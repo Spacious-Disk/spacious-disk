@@ -10,6 +10,8 @@
 | [ADR-0002](adr/0002-name-and-open-source.md) | Name the app Spacious Disk and release it under MIT | accepted |
 | [ADR-0003](adr/0003-bundle-id-and-names.md) | Set the bundle ID and keep the target name | accepted |
 | [ADR-0004](adr/0004-component-manifest.md) | Describe the app as one component that sets the version | accepted |
+| [ADR-0005](adr/0005-unit-test-setup.md) | Test with Swift Testing and a macOS CI job | accepted |
+| [ADR-0006](adr/0006-removal-and-aggregates.md) | Lower the aggregate entry when a removal hits a hidden item | accepted |
 
 ## Status key
 

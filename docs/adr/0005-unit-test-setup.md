@@ -1,7 +1,7 @@
 ---
 title: "ADR 0005: Test with Swift Testing and a macOS CI job"
 summary: "Unit tests use Swift Testing beside the component, and a separate workflow runs them."
-status: "proposed"
+status: "accepted"
 component: "spacious"
 version: "0.3.0"
 ---

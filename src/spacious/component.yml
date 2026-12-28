@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "spacious"
 name: "Spacious Disk"
-feature: "0000002-component-docs"
-version: "0.2.0"
+feature: "0000003-scanner-unit-tests"
+version: "0.3.0"
 status: "active"
 # The pack has no desktop type. ADR-0004 explains this choice.
 type: "microfrontend"
@@ -32,7 +32,7 @@ stack:
   componentLibrary: "swift-charts"
   database: "none"
   orm: "none"
-  testing: "none"
+  testing: "swift-testing"
   iac: "none"
   cloud: "none"
   compute: "none"
@@ -67,7 +67,6 @@ scope:
     - "Developer ID signing and notarisation"
     - "A Mac App Store build, because the app has no sandbox"
   deferred:
-    - "Unit tests, in feature 0000003"
     - "An app icon and entitlements, in feature 0000005"
 
 risk:
@@ -82,8 +81,8 @@ quality:
     integration: 0
     e2e: 0
   techDebt:
-    - "FileNode.applyRemoval lowers the item count of the direct parent only"
-    - "FileNode.applyRemoval lowers folder sizes even when the tree doesn't hold the path"
+    - "The name of an aggregate entry keeps its first number after a removal"
+    - "A removed bundle inside an aggregate entry counts as one item, although the scan counted its files"
     - "ScanModel never sets its failed phase, and the scan counts an unreadable folder as empty without a message"
   quirks:
     - "swift build needs the Xcode toolchain, because the Command Line Tools lack the SwiftUI macros"
@@ -97,7 +96,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-28T00:07:29Z"
-  updatedAt: "2026-12-28T00:07:29Z"
+  updatedAt: "2026-12-28T01:35:46Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-orchestrator"
