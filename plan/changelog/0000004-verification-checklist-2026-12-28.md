@@ -2,7 +2,7 @@
 
 **Feature:** Pass the verification checklist
 **Version:** 0.4.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#4](https://github.com/Spacious-Disk/spacious-disk/pull/4). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
