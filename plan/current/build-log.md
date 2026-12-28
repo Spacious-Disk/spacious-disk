@@ -96,6 +96,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T02:57:56Z` |
+| End | `2026-12-28T03:00:20Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `144` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Rework: REQ-002 (U2): the reviewer found that a row outside the top eight never lit up. The hover state now holds the path of the item (2026-12-28T02:59:33Z)
+- Docs edit pass: 1 cycle, 2 files changed, prose-check exit 0 (2026-12-28T02:59:33Z)
+- Clean clone: swift test passes 38 of 38, and the bundle matches 15 of 15 facts (2026-12-28T03:00:20Z)
+- Complete: P3 (2026-12-28T03:00:20Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T03:00:20Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -105,5 +124,3 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- Rework: REQ-002 (U2): the reviewer found that a row outside the top eight never lit up. The hover state now holds the path of the item (2026-12-28T02:59:33Z)
-- Docs edit pass: 1 cycle, 2 files changed, prose-check exit 0 (2026-12-28T02:59:33Z)
