@@ -67,6 +67,8 @@ final class ScanModel {
     private(set) var scannedFiles = 0
     private(set) var scannedBytes: Int64 = 0
     private(set) var currentPath = ""
+    /// Folders that refused a read in the scan that produced `root`.
+    private(set) var skippedFolders = 0
     private(set) var startedAt: Date?
     private(set) var duration: TimeInterval = 0
     var mode: ResultsMode = .folders
@@ -127,6 +129,7 @@ final class ScanModel {
             self.pollTask?.cancel()
             self.duration = Date.now.timeIntervalSince(self.startedAt ?? .now)
             withAnimation(.smooth(duration: 0.45)) {
+                self.skippedFolders = progress.snapshot.skipped
                 self.root = result.node
                 self.current = result.node
                 self.largestFiles = result.largest

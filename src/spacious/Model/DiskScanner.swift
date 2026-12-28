@@ -6,6 +6,7 @@ final class ScanProgress: @unchecked Sendable {
     private var files = 0
     private var bytes: Int64 = 0
     private var current = ""
+    private var skipped = 0
 
     func record(files: Int, bytes: Int64, current: String) {
         lock.lock(); defer { lock.unlock() }
@@ -14,9 +15,15 @@ final class ScanProgress: @unchecked Sendable {
         self.current = current
     }
 
-    var snapshot: (files: Int, bytes: Int64, current: String) {
+    /// Counts one folder that refused a read.
+    func recordSkippedFolder() {
         lock.lock(); defer { lock.unlock() }
-        return (files, bytes, current)
+        skipped += 1
+    }
+
+    var snapshot: (files: Int, bytes: Int64, current: String, skipped: Int) {
+        lock.lock(); defer { lock.unlock() }
+        return (files, bytes, current, skipped)
     }
 }
 
@@ -28,6 +35,7 @@ final class ScanProgress: @unchecked Sendable {
 /// - Never crosses into other mounted volumes (skips /System/Volumes/*,
 ///   /Volumes/*, /dev) so a scan of "/" isn't double counted.
 /// - Symbolic links are skipped. Hard links may be counted more than once.
+/// - A folder that refuses a read has size 0, and `ScanProgress` counts it.
 struct DiskScanner: Sendable {
     let options: ScanOptions
     let progress: ScanProgress
@@ -104,9 +112,15 @@ struct DiskScanner: Sendable {
     private func contents(of url: URL) -> [(URL, URLResourceValues?)] {
         var opts: FileManager.DirectoryEnumerationOptions = []
         if !options.includeHidden { opts.insert(.skipsHiddenFiles) }
-        let urls = (try? FileManager.default.contentsOfDirectory(
-            at: url, includingPropertiesForKeys: Self.keys, options: opts)) ?? []
-        return urls.map { ($0, try? $0.resourceValues(forKeys: Self.keySet)) }
+        do {
+            return try FileManager.default.contentsOfDirectory(
+                at: url, includingPropertiesForKeys: Self.keys, options: opts)
+                .map { ($0, try? $0.resourceValues(forKeys: Self.keySet)) }
+        } catch {
+            // A folder that vanished during the scan holds nothing to count.
+            if (error as? CocoaError)?.code != .fileReadNoSuchFile { progress.recordSkippedFolder() }
+            return []
+        }
     }
 
     private func fileEntry(_ url: URL, values v: URLResourceValues?) -> Partial {
