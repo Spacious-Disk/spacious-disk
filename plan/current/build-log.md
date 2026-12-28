@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2026-12-28T02:47:45Z)
+- Track: light (one counter in the scan and one notice in the results) (2026-12-28T02:47:45Z)
+- Baseline: swift test passes 29 of 29 in CI on this tree (2026-12-28T02:47:46Z)
+- Version: 0.6.0 (minor bump from 0.5.0) (2026-12-28T02:47:46Z)
+- Backlog pickup: none for this feature (2026-12-28T02:47:46Z)
+- P0 exchange (expected behaviour): Q: what does the user see? / A: a notice above the results with the number of folders and a button that opens the Full Disk Access settings (2026-12-28T02:47:46Z)
+- P0 exchange (edge case): Q: what counts as skipped? / A: a folder that exists but refuses a read. A folder that vanishes during the scan does not count (2026-12-28T02:47:47Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests scan temporary folders with locked permissions (2026-12-28T02:47:47Z)
+- P0 exchange (version bump): Q: which version? / A: 0.6.0 (2026-12-28T02:47:47Z)
+- Design confirmed: agent (2026-12-28T02:47:48Z)
