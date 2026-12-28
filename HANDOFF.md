@@ -147,6 +147,7 @@ Muted, desaturated hues. Each colour has a lighter dark-mode version so contrast
 ### Surfaces
 
 - `glassCard()`: `.glassEffect(.regular, in: .rect(cornerRadius:))` on macOS 26; `.regularMaterial` plus a hairline border on macOS 15
+- The detail view accepts any height, so its content can't stretch the window. In a short window, the chart card scrolls.
 - `prominentButton()`: `.glassProminent` on macOS 26; `.borderedProminent` on macOS 15
 
 ### Animations
@@ -317,6 +318,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] With Full Disk Access, scan Macintosh HD. The total is close to the used space in Finder.
 - [ ] Watch Activity Monitor during that scan. The memory use stays reasonable.
 - [ ] Turn on Reduce Motion in System Settings while the app runs. Nothing slides, grows, or spins, and a scan still shows its progress.
+- [ ] Scan Home without Full Disk Access. The sidebar, the chart, and the list with its scrollbar all stay in the window, also at the smallest size.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---
