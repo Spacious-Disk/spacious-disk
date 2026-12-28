@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T02:19:55Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-28T02:21:18Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `83` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -47,3 +47,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (acceptance check): Q: what are the speed targets? / A: 100,000 files in under 10 s and under 500 MB (2026-12-28T02:20:27Z)
 - P0 exchange (version bump): Q: which version? / A: 0.4.0 (2026-12-28T02:20:27Z)
 - Design confirmed: agent (2026-12-28T02:20:28Z)
+- Complete: P0 (2026-12-28T02:21:18Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T02:21:18Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-28T02:21:27Z)
