@@ -13,6 +13,7 @@ None.
 | File | Requirement |
 |------|------------|
 | [req-001-dedup.md](requirements/req-001-dedup.md) | The scan counts each hard-linked file once |
+| [req-002-accuracy.md](requirements/req-002-accuracy.md) | The total matches the disk, and the scan stays fast |
 
 ## Non-Functional Requirements
 

@@ -62,6 +62,7 @@ None
 | Requirement | Best-fit Skill | Rationale |
 |-------------|----------------|-----------|
 | REQ-001 - dedup | ravintio-orchestrator | The light run covers it |
+| REQ-002 - accuracy | ravintio-orchestrator | The light run covers it |
 
 ## Repo Instructions
 None

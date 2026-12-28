@@ -11,6 +11,7 @@ version: "0.9.0"
 | Activity | Step | Story | Requirement |
 |----------|------|-------|-------------|
 | Trust the totals | See a linked file counted once | US-001 | REQ-001 |
+| Trust the totals | Compare the total with the disk | US-001 | REQ-002 |
 
 ## Gaps
 
