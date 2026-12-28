@@ -4,12 +4,12 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-28T04:22:20Z
+**Achieved:** 2026-12-28T05:53:34Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-Spacious Disk builds, scans a folder or disk, and ranks the largest folders and files. All twelve roadmap features are on `main`. In a clean clone, 63 of 63 tests pass and `make-app.sh` builds the app. The human still has 18 checks to do, including the launch from Finder.
+Spacious Disk builds, scans a folder or disk, and ranks the largest folders and files. All 14 roadmap features are on `main`. The human reported two faults after the first report, and features 13 and 14 fix them. In a clean clone, 73 of 73 tests pass and `make-app.sh` builds the app. The human still has 19 checks to do, including the launch from Finder.
 
 ## Shipped features
 
@@ -27,6 +27,8 @@ Spacious Disk builds, scans a folder or disk, and ranks the largest folders and 
 | 10 | 0000010-smart-suggestions | Suggest large items that people often remove | [#10](https://github.com/Spacious-Disk/spacious-disk/pull/10) | 0.10.0 |
 | 11 | 0000011-menu-commands | Add File and View menu commands | [#11](https://github.com/Spacious-Disk/spacious-disk/pull/11) | 0.11.0 |
 | 12 | 0000012-reduce-motion | Stop all motion while Reduce Motion is on | [#12](https://github.com/Spacious-Disk/spacious-disk/pull/12) | 0.12.0 |
+| 13 | 0000015-results-scrollbars | Keep the results inside the window | [#14](https://github.com/Spacious-Disk/spacious-disk/pull/14) | 0.13.0 |
+| 14 | 0000016-disk-total | Account for all the used space on a disk | [#15](https://github.com/Spacious-Disk/spacious-disk/pull/15) | 0.14.0 |
 
 ## Decisions
 
@@ -47,6 +49,8 @@ Spacious Disk builds, scans a folder or disk, and ranks the largest folders and 
 | ADR-0013 | Suggest items from five known places | agent |
 | ADR-0014 | Drive the front window from the menu bar | agent |
 | ADR-0015 | Stop all motion with one rule per window | agent |
+| ADR-0016 | Stop the detail view from setting the window height | agent |
+| ADR-0017 | Start a disk scan from the used space | agent |
 
 ## Stops
 
@@ -78,9 +82,10 @@ The agent marked none of these as passed. `HANDOFF.md` section 8 holds the same 
 - Select an item and press `⌘⌫`. The app asks to move it to the Trash.
 - Open the File and View menus before, during, and after a scan. The right commands are on, and each shortcut works.
 - Without Full Disk Access, scan Home. A notice shows how many folders the scan skipped. Its button opens the Full Disk Access settings.
-- With Full Disk Access, scan Macintosh HD. The total is close to the used space in Finder.
+- Scan Macintosh HD. The total matches Used in the sidebar, and the Unknown item shrinks after the app gets Full Disk Access.
 - Watch Activity Monitor during that scan. The memory use stays reasonable.
 - Turn on Reduce Motion in System Settings while the app runs. Nothing slides, grows, or spins, and a scan still shows its progress.
+- Scan Home without Full Disk Access. The sidebar, the chart, and the list with its scrollbar all stay in the window, also at the smallest size.
 - Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ### Gaps in the evidence
@@ -89,6 +94,8 @@ The agent marked none of these as passed. `HANDOFF.md` section 8 holds the same 
 - 0000010-smart-suggestions: nobody has measured how long the search for suggestions takes.
 - 0000011-menu-commands: nobody has pressed `⌘⌫`, `⌘O`, or `⌘R` in the app itself. The Mac had a locked screen, so the checks used a test window with a simulated focus.
 - 0000012-reduce-motion: nobody has changed the system setting while the app runs.
+- 0000015-results-scrollbars: nobody has repeated the Home scan that showed the fault. The agent repeated it in a test window.
+- 0000016-disk-total: nobody has scanned the startup disk with this version, or seen the text of the new gauge.
 - Dark mode: the offscreen pictures draw text on glass in black, so they prove nothing about it.
 
 ### Work for the human
