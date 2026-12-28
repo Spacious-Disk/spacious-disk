@@ -17,7 +17,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 3 | 0000003-scanner-unit-tests | Test the scanner and removal | `swift test` covers `DiskScanner` and `FileNode.applyRemoval` on temporary folders | shipped | [#3](https://github.com/Spacious-Disk/spacious-disk/pull/3) |
 | 4 | 0000004-verification-checklist | Pass the verification checklist | Each section 8 check passes with evidence, or the report lists it as open for the human | shipped | [#4](https://github.com/Spacious-Disk/spacious-disk/pull/4) |
 | 5 | 0000005-app-project-and-icon | Add the app project and icon | The bundle has an icon, entitlements, and a proper bundle ID | shipped | [#5](https://github.com/Spacious-Disk/spacious-disk/pull/5) |
-| 6 | 0000006-skipped-folder-count | Count skipped folders | The results show how many folders the scan could not read, and how to grant access | planned | - |
+| 6 | 0000006-skipped-folder-count | Count skipped folders | The results show how many folders the scan could not read, and how to grant access | active | - |
 | 7 | 0000007-chart-hover-selection | Select chart segments on hover | Hovering over a segment highlights its row | planned | - |
 | 8 | 0000008-quick-look | Preview files with Quick Look | The spacebar previews the selected file | planned | - |
 | 9 | 0000009-hard-link-dedup | Count hard links once | Totals count each hard-linked file once | planned | - |
@@ -40,3 +40,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-28T02:38:25Z: 0000004-verification-checklist set to shipped (PR 4 squashed into main).
 - 2026-12-28T02:38:25Z: 0000005-app-project-and-icon set to active (first planned row).
 - 2026-12-28T02:46:47Z: 0000005-app-project-and-icon set to shipped (PR 5 squashed into main).
+- 2026-12-28T02:46:48Z: 0000006-skipped-folder-count set to active (first planned row).
