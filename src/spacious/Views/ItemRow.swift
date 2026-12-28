@@ -10,11 +10,25 @@ struct ItemRow: View {
     @State private var appeared = false
 
     private var fraction: Double { node.fraction(of: total) }
-    private var tint: Color { node.isAggregate ? Palette.other : Palette.color(for: node.name) }
+    private var tint: Color {
+        if node.isUnknown { return Palette.unknown }
+        return node.isAggregate ? Palette.other : Palette.color(for: node.name)
+    }
+    private var help: String {
+        if node.isUnknown {
+            return "Used space that the scan can't identify. It can hold protected folders, "
+                + "snapshots, system data, and items moved to the Trash since the scan."
+        }
+        return node.isAggregate ? "Too small to list individually" : node.url.path
+    }
+    private var symbol: String? {
+        if node.isUnknown { return "questionmark.circle" }
+        return node.isAggregate ? "square.stack.3d.up" : nil
+    }
 
     var body: some View {
         HStack(spacing: 12) {
-            FileIcon(url: node.url, isAggregate: node.isAggregate)
+            FileIcon(url: node.url, symbol: symbol)
                 .frame(width: 26, height: 26)
 
             VStack(alignment: .leading, spacing: 5) {
@@ -22,7 +36,7 @@ struct ItemRow: View {
                     Text(node.name)
                         .lineLimit(1)
                         .truncationMode(.middle)
-                        .foregroundStyle(node.isAggregate ? .secondary : .primary)
+                        .foregroundStyle(node.isItem ? .primary : .secondary)
                     if node.canOpen {
                         Image(systemName: "chevron.right")
                             .font(.caption2.weight(.semibold))
@@ -57,7 +71,7 @@ struct ItemRow: View {
         }
         .animation(.smooth(duration: 0.15), value: isHovered)
         .contentShape(.rect)
-        .help(node.isAggregate ? "Too small to list individually" : node.url.path)
+        .help(help)
         .onAppear {
             // Gentle stagger for the first screenful only.
             let delay = rank < 20 ? Double(rank) * 0.025 : 0
@@ -69,13 +83,14 @@ struct ItemRow: View {
 /// Finder icon for a path, cached so long lists scroll smoothly.
 struct FileIcon: View {
     let url: URL
-    var isAggregate = false
+    /// Stands in for the icon of an entry that isn't a file.
+    var symbol: String?
 
     private static let cache = NSCache<NSString, NSImage>()
 
     var body: some View {
-        if isAggregate {
-            Image(systemName: "square.stack.3d.up")
+        if let symbol {
+            Image(systemName: symbol)
                 .font(.system(size: 16))
                 .foregroundStyle(.secondary)
         } else {

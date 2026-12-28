@@ -16,7 +16,7 @@ struct ResultsView: View {
             .labelsHidden()
             .frame(width: 380)
 
-            SkippedFoldersNotice(count: model.skippedFolders)
+            SkippedFoldersNotice(count: model.skippedFolders, isDisk: model.disk != nil)
 
             Group {
                 switch model.mode {
@@ -168,13 +168,15 @@ struct FolderBrowser: View {
     }
 
     private func nodes(for ids: Set<FileNode.ID>) -> [FileNode] {
-        folder.children.filter { ids.contains($0.id) && !$0.isAggregate }
+        folder.children.filter { ids.contains($0.id) && $0.isItem }
     }
 }
 
 struct Breadcrumbs: View {
     let model: ScanModel
     let folder: FileNode
+
+    private var isDisk: Bool { model.disk != nil && folder.parent == nil }
 
     var body: some View {
         HStack(spacing: 10) {
@@ -201,11 +203,11 @@ struct Breadcrumbs: View {
             Spacer(minLength: 12)
 
             VStack(alignment: .trailing, spacing: 1) {
-                Text(folder.size.bytes)
+                Text(isDisk ? "\(folder.size.bytes) used" : folder.size.bytes)
                     .font(.title3.weight(.semibold))
                     .monospacedDigit()
                     .contentTransition(.numericText(value: Double(folder.size)))
-                Text("\(folder.itemCount.formatted()) items")
+                Text(isDisk ? "\((model.disk?.available ?? 0).bytes) available" : "\(folder.itemCount.formatted()) items")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

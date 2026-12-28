@@ -36,12 +36,15 @@ struct FullDiskAccessNotice: View {
 /// Says how many folders the scan couldn't read. Shows nothing for a count of 0.
 struct SkippedFoldersNotice: View {
     let count: Int
+    /// A disk scan counts the space of these folders in its Unknown item.
+    let isDisk: Bool
 
     var body: some View {
         if let title = Self.title(for: count) {
             FullDiskAccessNotice(
                 title: title,
-                detail: "The totals leave them out. Allow Full Disk Access, open the app again, and rescan. "
+                detail: (isDisk ? "Unknown includes this space. " : "The totals leave them out. ")
+                    + "Allow Full Disk Access, open the app again, and rescan. "
                     + "Folders that belong to the system or to another user can stay closed.")
         }
     }
