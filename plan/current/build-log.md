@@ -35,3 +35,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2026-12-28T03:03:56Z)
+- Track: light (one view modifier that both result views use) (2026-12-28T03:03:56Z)
+- Baseline: swift test passes 38 of 38 in CI on this tree (2026-12-28T03:03:56Z)
+- Version: 0.8.0 (minor bump from 0.7.0) (2026-12-28T03:03:57Z)
+- Backlog pickup: none for this feature (2026-12-28T03:03:57Z)
+- P0 exchange (expected behaviour): Q: what does the user see? / A: the spacebar opens the Quick Look panel for the selected items, and a second press closes it (2026-12-28T03:03:57Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests check which item the panel shows, and the agent opens the panel on a temporary file (2026-12-28T03:03:58Z)
+- P0 exchange (version bump): Q: which version? / A: 0.8.0 (2026-12-28T03:03:58Z)
+- Design confirmed: agent (2026-12-28T03:03:59Z)
