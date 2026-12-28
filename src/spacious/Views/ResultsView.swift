@@ -16,6 +16,8 @@ struct ResultsView: View {
             .labelsHidden()
             .frame(width: 260)
 
+            SkippedFoldersNotice(count: model.skippedFolders)
+
             Group {
                 switch model.mode {
                 case .folders:

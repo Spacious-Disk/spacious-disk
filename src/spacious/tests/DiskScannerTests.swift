@@ -158,14 +158,45 @@ struct DiskScannerTests {
         let temp = try TempFolder()
         try temp.file("open.bin")
         try temp.file("locked/secret.bin", kilobytes: 64)
-        let locked = temp.url.appendingPathComponent("locked").path
-        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: locked)
-        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: locked) }
 
-        let root = await scan(temp).node
+        let root = try await temp.withLocked(["locked"]) { await scan(temp).node }
 
         #expect(root.children.map(\.name) == ["open.bin", "locked"])
         #expect(root.children.last?.size == 0)
         #expect(root.itemCount == 1)
+    }
+
+    // MARK: Skipped folders
+
+    private func skipped(in temp: TempFolder) async -> Int {
+        let progress = ScanProgress()
+        let options = ScanOptions(includeHidden: true, packagesAsFiles: true, childLimit: 100, largestFilesLimit: 10)
+        _ = await DiskScanner(options: options, progress: progress).scan(root: temp.url)
+        return progress.snapshot.skipped
+    }
+
+    @Test("Skipped: counts locked folders at every depth and inside bundles")
+    func countsLockedFolders() async throws {
+        let temp = try TempFolder()
+        try temp.file("top/a.bin")
+        try temp.file("one/two/three/deep/b.bin")
+        try temp.file("Demo.app/Contents/c.bin")
+
+        let count = try await temp.withLocked(["top", "one/two/three/deep", "Demo.app/Contents"]) {
+            await skipped(in: temp)
+        }
+
+        #expect(count == 3)
+    }
+
+    @Test("Skipped: a readable folder, an empty folder, and a missing folder count as 0")
+    func countsNothing() async throws {
+        let temp = try TempFolder()
+        try temp.file("a/b.bin")
+        try temp.folder("empty")
+        #expect(await skipped(in: temp) == 0)
+
+        try FileManager.default.removeItem(at: temp.url)
+        #expect(await skipped(in: temp) == 0)
     }
 }

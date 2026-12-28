@@ -34,7 +34,7 @@ flowchart LR
 4. Each folder keeps its largest children, up to `childLimit`. One aggregate entry stands for the rest, which limits memory use.
 5. The scan also keeps a list of the largest files, up to `largestFilesLimit`.
 
-If the scan can't read a folder, it counts the folder as empty and shows no message.
+If a folder refuses a read, the scan gives it size 0 and adds one to the count in `ScanProgress`. `ScanModel` keeps the count with the results. If the count is above 0, the results show a notice. Its button opens the Full Disk Access settings.
 
 ## Trash flow
 
