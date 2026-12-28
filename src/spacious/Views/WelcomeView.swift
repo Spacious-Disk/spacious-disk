@@ -41,7 +41,9 @@ struct WelcomeView: View {
             .opacity(appeared ? 1 : 0)
 
             if location == .startupDisk {
-                FullDiskAccessHint()
+                FullDiskAccessNotice(title: "For a complete picture, allow Full Disk Access.",
+                                     detail: "Without it, protected folders such as Mail and Safari data are skipped.")
+                    .frame(maxWidth: 520)
                     .padding(.top, 8)
                     .opacity(appeared ? 1 : 0)
             }
@@ -51,31 +53,5 @@ struct WelcomeView: View {
         .onAppear {
             withAnimation(.spring(duration: 0.6, bounce: 0.25)) { appeared = true }
         }
-    }
-}
-
-struct FullDiskAccessHint: View {
-    var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "lock.shield")
-                .font(.title3)
-                .foregroundStyle(Palette.accent)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("For a complete picture, allow Full Disk Access.")
-                    .font(.callout.weight(.medium))
-                Text("Without it, protected folders such as Mail and Safari data are skipped.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            Button("Open Settings") {
-                if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
-                    NSWorkspace.shared.open(url)
-                }
-            }
-            .controlSize(.small)
-        }
-        .padding(14)
-        .frame(maxWidth: 520)
-        .glassCard(cornerRadius: 14)
     }
 }

@@ -186,4 +186,34 @@ struct ScanModelTests {
         #expect(root.size == size)
         #expect(model.largestFiles.count == 3)
     }
+
+    // MARK: Skipped folders
+
+    @Test("Skipped: the count belongs to the results on screen")
+    func skippedCount() async throws {
+        let temp = try sample()
+        try temp.file("locked/secret.bin")
+        let model = model(for: temp)
+        try await temp.withLocked(["locked"]) {
+            model.start()
+            try await finish(model)
+        }
+        #expect(model.skippedFolders == 1)
+
+        // A stopped scan keeps the old results, so it keeps their count.
+        model.start()
+        model.cancel()
+        #expect(model.skippedFolders == 1)
+
+        model.start()
+        try await finish(model)
+        #expect(model.skippedFolders == 0)
+    }
+
+    @Test("Skipped: the notice text", arguments: [
+        (0, nil), (1, "1 folder couldn't be read"), (3, "3 folders couldn't be read"),
+    ] as [(Int, String?)])
+    func skippedText(count: Int, text: String?) {
+        #expect(SkippedFoldersNotice.title(for: count) == text)
+    }
 }
