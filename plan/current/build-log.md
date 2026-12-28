@@ -76,3 +76,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-28T03:04:11Z)
+- P0 exchange (edge case): Q: what if the selection changes? / A: the open panel follows the selection, and it closes when the user selects nothing (2026-12-28T03:05:25Z)
+- GREEN: U1 (2026-12-28T03:06:20Z)
+- Done: U1 (code, inline, none, 2026-12-28T03:06:21Z)
+- RED: U2 (docs, 2026-12-28T03:06:21Z)
+- GREEN: U2 (docs, 2026-12-28T03:07:05Z)
+- Done: U2 (docs, inline, none, 2026-12-28T03:07:06Z)
+- Tests run: REQ-001: 2 new tests pass, and the real panel opens, follows, and closes in both views (2026-12-28T03:07:06Z)
+- Tests run: REQ-002: both menus hold the item (2026-12-28T03:07:06Z)
+- Tests run: full suite: 40 passed, 0 failed (2026-12-28T03:07:06Z)
