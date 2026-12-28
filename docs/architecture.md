@@ -40,6 +40,8 @@ If a folder refuses a read, the scan gives it size 0 and adds one to the count i
 
 `ChartSlices` holds the segments of the ring chart. It also finds the segment under a point, because Swift Charts offers only click selection on macOS. `FolderBrowser` keeps one hover state for the chart, the legend, and the list. The item under the pointer wins over the selected row.
 
+`QuickLook.swift` opens the system preview for the selected items when the user presses the spacebar.
+
 ## Trash flow
 
 1. `ResultsView` asks the user to confirm, unless the user turned off `confirmTrash`.
@@ -57,4 +59,4 @@ If a folder refuses a read, the scan gives it size 0 and adds one to the count i
 
 ## External dependencies
 
-The app uses Apple frameworks only, such as `SwiftUI`, `Charts`, and `AppKit`. It has no third-party package and calls no network service.
+The app uses Apple frameworks only, such as `SwiftUI`, `Charts`, `QuickLook`, and `AppKit`. It has no third-party package and calls no network service.

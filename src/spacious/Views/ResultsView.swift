@@ -77,6 +77,7 @@ struct FolderBrowser: View {
     @State private var selection = Set<FileNode.ID>()
     /// The item under the pointer, as a path or as `ChartSlices.otherID`.
     @State private var hovered: String?
+    @State private var preview: URL?
 
     var body: some View {
         VStack(spacing: 14) {
@@ -120,6 +121,10 @@ struct FolderBrowser: View {
                 Button("Open", systemImage: "arrow.right.circle") { model.open(node) }
             }
             if !picked.isEmpty {
+                Button("Quick Look", systemImage: "eye") {
+                    selection = ids
+                    preview = picked.first?.url
+                }
                 Button("Show in Finder", systemImage: "folder") { model.reveal(picked.map(\.url)) }
                 Divider()
                 Button("Move to Trash", systemImage: "trash", role: .destructive) {
@@ -134,6 +139,7 @@ struct FolderBrowser: View {
         .onDeleteCommand {
             requestTrash(nodes(for: selection).map { (url: $0.url, size: $0.size) })
         }
+        .quickLook($preview, items: nodes(for: selection).map(\.url))
         .listStyle(.inset)
         .scrollContentBackground(.hidden)
         .alternatingRowBackgrounds(.disabled)

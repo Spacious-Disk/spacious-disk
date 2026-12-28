@@ -221,6 +221,7 @@ flowchart LR
 | `Views/ScanningView.swift` | Progress ring and live counters |
 | `Views/ResultsView.swift` | Mode picker, Trash confirmation and error alert, `FolderBrowser`, `Breadcrumbs` |
 | `Views/UsageChart.swift` | Swift Charts `SectorMark` ring, centre label, legend |
+| `Views/QuickLook.swift` | The spacebar and the Quick Look panel for both result views |
 | `Views/ChartSlices.swift` | The segments of the ring, and the segment under the pointer |
 | `Views/ItemRow.swift` | Ranked row with animated bar; `FileIcon` with an `NSCache` |
 | `Views/LargestFilesView.swift` | `Table` of the largest files, summary bar |
@@ -265,7 +266,7 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 2. **Done in 0.5.0:** `.xcodeproj` for an asset catalogue, app icon, entitlements and a proper bundle ID
 3. **Done in 0.6.0:** a count of skipped folders, with a notice about Full Disk Access
 4. **Done in 0.7.0:** hover on the chart, linked to row highlighting
-5. **Quick Look** (spacebar) for selected files
+5. **Done in 0.8.0:** Quick Look with the spacebar
 6. **Hard-link de-duplication** using inode and device IDs (`fileResourceIdentifierKey`)
 7. **Smart suggestions panel:** caches, old Downloads, Xcode DerivedData, iOS backups, large `node_modules`
 8. **Menu commands** (File › Scan Folder…, View › Folders / Largest Files) using `FocusedValue`
@@ -299,6 +300,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Scan Home. The progress moves, and **Stop** works.
 - [ ] Open a folder and go back. The animation and the breadcrumbs match the direction.
 - [ ] Point at a chart segment, a legend entry, and a row. Each one highlights the matching item. One click on a segment selects its row, and a double-click opens the folder.
+- [ ] Select a file and press the spacebar. Quick Look opens, follows the selection, and closes on the next press.
 - [ ] Choose **Show in Finder**. Finder selects the file.
 - [ ] Move a test file to the Trash. The app asks first, the file reaches the Trash, and the chart and the list update.
 - [ ] Select an item and press `⌘⌫`. The app asks to move it to the Trash.
