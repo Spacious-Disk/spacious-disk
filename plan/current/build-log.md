@@ -54,9 +54,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T02:21:18Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-28T02:23:40Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `142` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -76,3 +76,36 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 (docs, inline, none, 2026-12-28T02:23:11Z)
 - Tests run: REQ-001: 9 model tests passed (2026-12-28T02:23:11Z)
 - Tests run: full suite: 29 passed, 0 failed (2026-12-28T02:23:12Z)
+- Complete: P1 (2026-12-28T02:23:40Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T02:23:40Z` |
+| End | `2026-12-28T02:23:41Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Marker note: the agent opened P2 late. The P1 block holds the P2 markers and most of the P2 time (2026-12-28T02:23:40Z)
+- Complete: P2 (2026-12-28T02:23:41Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T02:23:41Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
