@@ -2,7 +2,7 @@
 
 **Feature:** Count the folders that a scan can't read
 **Version:** 0.6.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#6](https://github.com/Spacious-Disk/spacious-disk/pull/6). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
