@@ -7,5 +7,6 @@ A manifest with `mode: starter` reports breaches as warnings. Rewrite the doc, t
 ## Docs
 
 - `docs/adr/`: one file per decision. Its manifest is `adr.yml`.
+- `docs/architecture.md`: the parts of the app and how data moves. Its manifest is `architecture.md.yml`.
 - `docs/about.md`: the product version. Its manifest is `about.md.yml`.
 - `docs/decisions-index.md`: the list of decision records. Its manifest is `decisions-index.md.yml`.

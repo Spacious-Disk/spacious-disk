@@ -1,0 +1,21 @@
+doc: docs/architecture.md
+type: explanation
+scope: The page explains the parts of the app and how data moves between them.
+out_of_scope:
+  - "Preference keys and defaults belong in src/spacious/docs/data-contract.md."
+  - "Build steps belong in README.md."
+  - "The reasons for a decision belong in docs/adr/."
+sections:
+  - "Parts"
+  - "Scan flow"
+  - "Trash flow"
+  - "Data ownership"
+  - "External dependencies"
+limits:
+  words: 600
+  list_items: 8
+owner: ravintio-implement
+update_when:
+  - "src/spacious/Model/**"
+  - "src/spacious/SpaciousApp.swift"
+  - "src/spacious/component.yml"

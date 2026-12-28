@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "1 backlog entries across 1 themes."
+summary: "2 backlog entries across 2 themes."
 ---
 # Backlog index
 
@@ -11,3 +11,9 @@ summary: "1 backlog entries across 1 themes."
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
 | 0000013 | trash-shortcut | medium | open | 2026-12-27 |
+
+## scanner
+
+| Id | Entry | Priority | Status | Filed |
+|----|-------|----------|--------|-------|
+| 0000014 | removal-counts | high | open | 2026-12-28 |

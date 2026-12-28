@@ -33,7 +33,7 @@ macOS protects folders such as Mail and Safari. To scan them:
 - The sidebar lists common locations, Macintosh HD, and any folder you choose with ⌘O.
 - A gauge shows how full the startup disk is.
 - The scan measures allocated size, which is the space a file uses on disk. It shows live progress, and ⌘. stops it.
-- The **Folders** view shows a ring chart of the top eight items and a ranked list. Double-click a folder to open it, and press ⌘↑ to go up one level.
+- The **Folders** view shows a ranked list and a ring chart of the top eight items. Double-click a folder to open it, and press ⌘↑ to go up one level.
 - The **Largest Files** view lists the biggest files anywhere in the scan.
 - Right-click an item to show it in Finder or move it to the Trash. After a move, the sizes update in place.
 - Each window keeps the results for each location until you close it.
@@ -42,7 +42,7 @@ macOS protects folders such as Mail and Safari. To scan them:
 
 Press ⌘, to open the settings:
 
-- **Appearance** follows the system by default. You can also choose Light or Dark.
+- **Appearance** follows the system by default. You can also choose **Light** or **Dark**.
 - You can turn off the question before a move to the Trash.
 - The scan includes hidden files by default, because the hidden `~/Library` folder often takes up a lot of space.
 - The scan treats apps and bundles as single items by default, as Finder does.
@@ -64,7 +64,7 @@ src/spacious/
 └── Views/                   Content, sidebar, welcome, scanning, results, chart, rows, table
 ```
 
-[HANDOFF.md](HANDOFF.md) describes the design and the architecture.
+The [architecture page](docs/architecture.md) explains the parts of the app. The [handoff notes](HANDOFF.md) describe the design.
 
 ## Known limitations
 

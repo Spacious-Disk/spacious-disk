@@ -1,0 +1,105 @@
+# RAVINTIO Component Manifest
+id: "spacious"
+name: "Spacious Disk"
+feature: "0000002-component-docs"
+version: "0.2.0"
+status: "active"
+# The pack has no desktop type. ADR-0004 explains this choice.
+type: "microfrontend"
+domain: "disk-usage"
+summary: "Shows which folders and files use the most disk space."
+systemContext: "A stand-alone macOS app. It reads the local file system, stores its preferences in UserDefaults, and calls no network service."
+
+responsibilities:
+  - "Scan a folder or disk and measure allocated size"
+  - "Rank folders and files, biggest first"
+  - "Show live progress and stop a scan on request"
+  - "Move items to the Trash when the user asks"
+  - "Store the user's preferences"
+
+exceptions:
+  - "Never deletes a file outright"
+  - "Never changes a file other than to move it to the Trash"
+  - "Never saves scan results to disk"
+  - "Never sends data over a network"
+
+stack:
+  language: "swift"
+  runtime: "macos-15"
+  framework: "swiftui"
+  frontend: "swiftui"
+  styling: "none"
+  componentLibrary: "swift-charts"
+  database: "none"
+  orm: "none"
+  testing: "none"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: "none"
+  inputs:
+    - name: "scan-location"
+      type: "event"
+      description: "The user picks a sidebar location or a folder"
+  outputs:
+    - name: "move-to-trash"
+      type: "event"
+      description: "The app asks macOS to move the chosen items to the Trash"
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: true
+  dataContract: "src/spacious/docs/data-contract.md"
+  tables:
+    - "UserDefaults preferences"
+  schemaVersion: "0.1.0"
+  migrationPath: "src/spacious/docs/migrations/"
+
+scope:
+  inScope:
+    - "Every Swift source file under src/spacious"
+  outOfScope:
+    - "Developer ID signing and notarisation"
+    - "A Mac App Store build, because the app has no sandbox"
+  deferred:
+    - "Unit tests, in feature 0000003"
+    - "An app icon and entitlements, in feature 0000005"
+
+risk:
+  level: "low"
+  items:
+    - "The app has no sandbox, so it can read and trash any file that the user can"
+    - "The bundle has an ad-hoc signature, so macOS can't verify its author"
+
+quality:
+  testCoverage:
+    unit: 0
+    integration: 0
+    e2e: 0
+  techDebt:
+    - "FileNode.applyRemoval lowers the item count of the direct parent only"
+    - "FileNode.applyRemoval lowers folder sizes even when the tree doesn't hold the path"
+    - "ScanModel never sets its failed phase, and the scan counts an unreadable folder as empty without a message"
+  quirks:
+    - "swift build needs the Xcode toolchain, because the Command Line Tools lack the SwiftUI macros"
+    - "The scan can count a hard-linked file more than once"
+    - "The scan skips symbolic links and mounted volumes"
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "retrofit"
+  domainKnowledgePath: "docs"
+
+metadata:
+  createdAt: "2026-12-28T00:07:29Z"
+  updatedAt: "2026-12-28T00:07:29Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-orchestrator"
+  tool: "claude-code"
+  model: "claude-opus-5-6"
