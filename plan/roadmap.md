@@ -24,7 +24,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 10 | 0000010-smart-suggestions | Suggest space to free | A panel lists caches, old downloads, and other common large items | shipped | [#10](https://github.com/Spacious-Disk/spacious-disk/pull/10) |
 | 11 | 0000011-menu-commands | Add menu commands | The File and View menus drive scanning and view switching | shipped | [#11](https://github.com/Spacious-Disk/spacious-disk/pull/11) |
 | 12 | 0000012-reduce-motion | Support Reduce Motion | The app drops staggered and push animations when the system asks | shipped | [#12](https://github.com/Spacious-Disk/spacious-disk/pull/12) |
-| 13 | 0000015-results-scrollbars | Keep the results inside the window | The sidebar, the chart, and each list with its scrollbar stay visible | planned | |
+| 13 | 0000015-results-scrollbars | Keep the results inside the window | The sidebar, the chart, and each list with its scrollbar stay visible | active | |
 | 14 | 0000016-disk-total | Account for the whole disk | A disk scan shows Used and Available, and an item for the space it can't identify | planned | |
 
 ## Change log
@@ -57,3 +57,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-28T04:11:06Z: 0000012-reduce-motion set to active (first planned row).
 - 2026-12-28T04:21:23Z: 0000012-reduce-motion set to shipped (PR 12 squashed into main).
 - 2026-12-28T05:26:44Z: 0000015-results-scrollbars and 0000016-disk-total added (the human asked for every backlog entry).
+- 2026-12-28T05:27:29Z: 0000015-results-scrollbars set to active (first planned row).
