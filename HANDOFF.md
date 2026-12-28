@@ -255,7 +255,7 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 
 ### Known limitations
 
-- Hard-linked files may be counted more than once
+- The first name of a hard-linked file carries its size, and the other names show 0. The scan reads folders in parallel, so that name can change between scans.
 - Purgeable space and Time Machine local snapshots aren't shown
 - Not sandboxed, so not ready for the Mac App Store (would need security-scoped bookmarks)
 - The scan counts folders it can't read but doesn't list them. The `.failed` phase exists but is never set.
@@ -267,7 +267,7 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 3. **Done in 0.6.0:** a count of skipped folders, with a notice about Full Disk Access
 4. **Done in 0.7.0:** hover on the chart, linked to row highlighting
 5. **Done in 0.8.0:** Quick Look with the spacebar
-6. **Hard-link de-duplication** using inode and device IDs (`fileResourceIdentifierKey`)
+6. **Done in 0.9.0:** one count for each hard-linked file
 7. **Smart suggestions panel:** caches, old Downloads, Xcode DerivedData, iOS backups, large `node_modules`
 8. **Menu commands** (File › Scan Folder…, View › Folders / Largest Files) using `FocusedValue`
 9. **Reduce Motion support:** check `accessibilityReduceMotion` and drop the staggered and push animations

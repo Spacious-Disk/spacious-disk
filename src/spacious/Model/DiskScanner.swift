@@ -27,6 +27,27 @@ final class ScanProgress: @unchecked Sendable {
     }
 }
 
+/// Remembers the files with more than one name (hard links) that a scan has met.
+/// The scan reads folders in parallel, so a lock guards the set.
+private final class HardLinks: @unchecked Sendable {
+    /// A file number is unique on one volume only. A scan of "/" covers two.
+    private struct FileID: Hashable {
+        let device: dev_t
+        let number: ino_t
+    }
+
+    private let lock = NSLock()
+    private var seen = Set<FileID>()
+
+    /// True if the scan already met this file under another name.
+    func isRepeat(_ url: URL) -> Bool {
+        var info = stat()
+        guard lstat(url.path, &info) == 0 else { return false }
+        lock.lock(); defer { lock.unlock() }
+        return !seen.insert(FileID(device: info.st_dev, number: info.st_ino)).inserted
+    }
+}
+
 /// Walks a directory tree measuring *allocated* size (what the disk actually
 /// uses, so sparse and APFS-compressed files are reported honestly).
 ///
@@ -34,23 +55,34 @@ final class ScanProgress: @unchecked Sendable {
 ///   synchronous to avoid task overhead on millions of small folders.
 /// - Never crosses into other mounted volumes (skips /System/Volumes/*,
 ///   /Volumes/*, /dev) so a scan of "/" isn't double counted.
-/// - Symbolic links are skipped. Hard links may be counted more than once.
+/// - Symbolic links are skipped.
+/// - The first name of a hard-linked file carries its size. Other names have size 0.
 /// - A folder that refuses a read has size 0, and `ScanProgress` counts it.
 struct DiskScanner: Sendable {
     let options: ScanOptions
     let progress: ScanProgress
+    private var hardLinks = HardLinks()
+
+    init(options: ScanOptions, progress: ScanProgress) {
+        self.options = options
+        self.progress = progress
+    }
 
     typealias Partial = (node: FileNode, largest: [LargeFile])
 
     private static let keys: [URLResourceKey] = [
         .isDirectoryKey, .isSymbolicLinkKey, .isPackageKey, .isVolumeKey,
         .totalFileAllocatedSizeKey, .fileAllocatedSizeKey, .contentModificationDateKey,
+        .linkCountKey,
     ]
     private static let keySet = Set(keys)
 
     func scan(root: URL) async -> Partial {
         let values = try? root.resourceValues(forKeys: Self.keySet)
-        return await scanDirectoryAsync(root, values: values, depth: 0)
+        // Each scan starts with an empty register, so a second scan counts afresh.
+        var scanner = self
+        scanner.hardLinks = HardLinks()
+        return await scanner.scanDirectoryAsync(root, values: values, depth: 0)
     }
 
     // MARK: - Directory walking
@@ -126,10 +158,11 @@ struct DiskScanner: Sendable {
     }
 
     private func fileEntry(_ url: URL, values v: URLResourceValues?) -> Partial {
-        let size = Int64(v?.totalFileAllocatedSize ?? v?.fileAllocatedSize ?? 0)
+        let isRepeat = (v?.linkCount ?? 1) > 1 && hardLinks.isRepeat(url)
+        let size = isRepeat ? 0 : Int64(v?.totalFileAllocatedSize ?? v?.fileAllocatedSize ?? 0)
         let node = FileNode(url: url, isDirectory: false, modified: v?.contentModificationDate,
                             size: size, itemCount: 1)
-        return (node, [LargeFile(url: url, size: size, modified: v?.contentModificationDate, isPackage: false)])
+        return (node, isRepeat ? [] : [LargeFile(url: url, size: size, modified: v?.contentModificationDate, isPackage: false)])
     }
 
     /// Bundles such as .app or .photoslibrary are measured fully but shown as

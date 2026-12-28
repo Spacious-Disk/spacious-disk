@@ -30,7 +30,7 @@ flowchart LR
 
 1. `ScanModel` reads `ScanOptions` from the preferences and starts `DiskScanner` off the main actor.
 2. `DiskScanner` reads folders in parallel down to two levels below the root. Below that level, each branch reads its folders one after another.
-3. The scan measures allocated size. It skips symbolic links and mounted volumes.
+3. The scan measures allocated size. It skips symbolic links and mounted volumes, and it counts each hard-linked file once.
 4. Each folder keeps its largest children, up to `childLimit`. One aggregate entry stands for the rest, which limits memory use.
 5. The scan also keeps a list of the largest files, up to `largestFilesLimit`.
 

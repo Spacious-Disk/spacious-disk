@@ -19,8 +19,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 5 | 0000005-app-project-and-icon | Add the app project and icon | The bundle has an icon, entitlements, and a proper bundle ID | shipped | [#5](https://github.com/Spacious-Disk/spacious-disk/pull/5) |
 | 6 | 0000006-skipped-folder-count | Count skipped folders | The results show how many folders the scan could not read, and how to grant access | shipped | [#6](https://github.com/Spacious-Disk/spacious-disk/pull/6) |
 | 7 | 0000007-chart-hover-selection | Select chart segments on hover | Hovering over a segment highlights its row | shipped | [#7](https://github.com/Spacious-Disk/spacious-disk/pull/7) |
-| 8 | 0000008-quick-look | Preview files with Quick Look | The spacebar previews the selected file | active | - |
-| 9 | 0000009-hard-link-dedup | Count hard links once | Totals count each hard-linked file once | planned | - |
+| 8 | 0000008-quick-look | Preview files with Quick Look | The spacebar previews the selected file | shipped | [#8](https://github.com/Spacious-Disk/spacious-disk/pull/8) |
+| 9 | 0000009-hard-link-dedup | Count hard links once | Totals count each hard-linked file once | active | - |
 | 10 | 0000010-smart-suggestions | Suggest space to free | A panel lists caches, old downloads, and other common large items | planned | - |
 | 11 | 0000011-menu-commands | Add menu commands | The File and View menus drive scanning and view switching | planned | - |
 | 12 | 0000012-reduce-motion | Support Reduce Motion | The app drops staggered and push animations when the system asks | planned | - |
@@ -45,3 +45,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-28T02:55:32Z: 0000007-chart-hover-selection set to active (first planned row).
 - 2026-12-28T03:03:53Z: 0000007-chart-hover-selection set to shipped (PR 7 squashed into main).
 - 2026-12-28T03:03:54Z: 0000008-quick-look set to active (first planned row).
+- 2026-12-28T03:10:38Z: 0000008-quick-look set to shipped (PR 8 squashed into main).
+- 2026-12-28T03:10:39Z: 0000009-hard-link-dedup set to active (first planned row).
