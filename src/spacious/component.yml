@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "spacious"
 name: "Spacious Disk"
-feature: "0000004-verification-checklist"
-version: "0.4.0"
+feature: "0000005-app-project-and-icon"
+version: "0.5.0"
 status: "active"
 # The pack has no desktop type. ADR-0004 explains this choice.
 type: "microfrontend"
@@ -66,8 +66,7 @@ scope:
   outOfScope:
     - "Developer ID signing and notarisation"
     - "A Mac App Store build, because the app has no sandbox"
-  deferred:
-    - "An app icon and entitlements, in feature 0000005"
+  deferred: []
 
 risk:
   level: "low"

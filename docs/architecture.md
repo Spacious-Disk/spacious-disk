@@ -6,6 +6,7 @@ Spacious Disk is one macOS app with one component, `src/spacious`. Its manifest 
 
 | Part | Files | Job |
 |------|-------|-----|
+| Bundle | `src/spacious/App` | Holds the icon and the entitlements for `SpaciousDisk.xcodeproj` |
 | App entry | `SpaciousApp.swift` | Opens the main window and the settings, and applies the appearance |
 | Model | `FileNode.swift`, `DiskScanner.swift`, `ScanModel.swift` | Scans, holds the results, and moves items to the Trash |
 | Settings | `AppSettings.swift`, `SettingsView.swift` | Names the preferences and shows them |

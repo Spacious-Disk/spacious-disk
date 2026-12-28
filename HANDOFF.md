@@ -22,7 +22,7 @@ Spacious Disk is a native macOS disk-usage analyser written in SwiftUI. It scans
 |---|---|---|
 | UI framework | SwiftUI + Swift Charts | Native look, built-in animations, Liquid Glass |
 | Target OS | macOS 26 Tahoe, minimum macOS 15 | Liquid Glass on 26, material fallback on 15 |
-| Project format | Swift Package (`Package.swift`) | Can be written by hand without an `.xcodeproj`; Xcode opens it directly |
+| Project format | Xcode project for the app, Swift Package for the tests | The project gives the bundle its icon and entitlements. See ADR-0008. |
 | Language mode | Swift 6 tools, **Swift 5 language mode** | Avoids strict-concurrency errors on the first build |
 | Sandbox | None | Needs to read arbitrary folders; not App Store ready |
 | Size measure | Allocated size (`totalFileAllocatedSize`) | Matches the space actually used on disk (sparse and compressed files) |
@@ -65,7 +65,7 @@ swift run -c release
 ./scripts/make-app.sh          # creates "build/Spacious Disk.app"
 ```
 
-Or in Xcode: open `Package.swift`, choose the **Spacious** scheme and **My Mac**, then press ⌘R.
+Or in Xcode: open `SpaciousDisk.xcodeproj`, choose the **Spacious Disk** scheme and **My Mac**, then press ⌘R.
 
 ### Permissions
 
@@ -221,7 +221,10 @@ flowchart LR
 | `Views/UsageChart.swift` | Swift Charts `SectorMark` ring, centre label, legend |
 | `Views/ItemRow.swift` | Ranked row with animated bar; `FileIcon` with an `NSCache` |
 | `Views/LargestFilesView.swift` | `Table` of the largest files, summary bar |
-| `scripts/make-app.sh` | Release build → `.app` bundle with `Info.plist` → ad-hoc `codesign` |
+| `SpaciousDisk.xcodeproj` | Builds the app bundle, with the icon, the entitlements, and an ad-hoc signature |
+| `App/` | Asset catalogue and entitlements |
+| `scripts/make-app.sh` | Release build of the Xcode project, with the version from `component.yml` |
+| `scripts/make-icon.swift` | Draws the app icon in every size |
 
 ---
 
@@ -252,7 +255,6 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 - Hard-linked files may be counted more than once
 - Purgeable space and Time Machine local snapshots aren't shown
 - Not sandboxed, so not ready for the Mac App Store (would need security-scoped bookmarks)
-- No app icon or asset catalogue
 - Scan errors (permission denied) are silently skipped; the `.failed` phase exists but is never set
 - `chartAngleSelection` needs a click on macOS, not hover
 
@@ -289,6 +291,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 
 ### Open for a person
 
+- [ ] Look at the app icon in Finder and the Dock.
 - [ ] Double-click the app in Finder. The Dock icon and the menu bar appear, and the window takes the focus.
 - [ ] In **Settings**, choose each appearance. Every window changes at once, and **Automatic** follows the system.
 - [ ] Quit and open the app again. The appearance stays.
