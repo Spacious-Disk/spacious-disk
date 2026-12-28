@@ -215,7 +215,8 @@ flowchart LR
 | `Theme/Palette.swift` | Adaptive colours, `Backdrop`, `glassCard()`, `prominentButton()`, `Int64.bytes` |
 | `Views/ContentView.swift` | Split view, toolbar, folder picker, `DetailView` phase switch |
 | `Views/SidebarView.swift` | Locations list, Scan Folder button, `VolumeGauge` |
-| `Views/WelcomeView.swift` | Welcome screen, `FullDiskAccessHint` |
+| `Views/WelcomeView.swift` | Welcome screen |
+| `Views/AccessNotice.swift` | `FullDiskAccessNotice` and `SkippedFoldersNotice` |
 | `Views/ScanningView.swift` | Progress ring and live counters |
 | `Views/ResultsView.swift` | Mode picker, Trash confirmation and error alert, `FolderBrowser`, `Breadcrumbs` |
 | `Views/UsageChart.swift` | Swift Charts `SectorMark` ring, centre label, legend |
@@ -255,14 +256,14 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 - Hard-linked files may be counted more than once
 - Purgeable space and Time Machine local snapshots aren't shown
 - Not sandboxed, so not ready for the Mac App Store (would need security-scoped bookmarks)
-- Scan errors (permission denied) are silently skipped; the `.failed` phase exists but is never set
+- The scan counts folders it can't read but doesn't list them. The `.failed` phase exists but is never set.
 - `chartAngleSelection` needs a click on macOS, not hover
 
 ### Suggested refinements (priority order)
 
 1. **Get it compiling** and fix any runtime layout issues in both themes
 2. **Done in 0.5.0:** `.xcodeproj` for an asset catalogue, app icon, entitlements and a proper bundle ID
-3. **Count skipped folders** (permission denied) and show "N folders couldn't be read, grant Full Disk Access"
+3. **Done in 0.6.0:** a count of skipped folders, with a notice about Full Disk Access
 4. **Hover selection** on the chart (`onContinuousHover` plus angle maths) linked to row highlighting
 5. **Quick Look** (spacebar) for selected files
 6. **Hard-link de-duplication** using inode and device IDs (`fileResourceIdentifierKey`)
@@ -300,6 +301,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Choose **Show in Finder**. Finder selects the file.
 - [ ] Move a test file to the Trash. The app asks first, the file reaches the Trash, and the chart and the list update.
 - [ ] Select an item and press `⌘⌫`. The app asks to move it to the Trash.
+- [ ] Without Full Disk Access, scan Home. A notice shows how many folders the scan skipped, and its button opens the right settings page.
 - [ ] With Full Disk Access, scan Macintosh HD. The total is close to the used space in Finder.
 - [ ] Watch Activity Monitor during that scan. The memory use stays reasonable.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.

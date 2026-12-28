@@ -77,3 +77,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-28T02:48:14Z)
+- GREEN: U1 (2026-12-28T02:48:56Z)
+- Done: U1 (code, inline, none, 2026-12-28T02:48:57Z)
+- RED: U2 (2026-12-28T02:49:29Z)
+- RED: U3 (docs, 2026-12-28T02:49:29Z)
+- GREEN: U2 (2026-12-28T02:49:30Z)
+- Done: U2 (code, inline, none, 2026-12-28T02:49:30Z)
+- GREEN: U3 (docs, 2026-12-28T02:49:30Z)
+- Done: U3 (docs, inline, none, 2026-12-28T02:49:30Z)
+- Tests run: REQ-001: 3 new tests pass (2026-12-28T02:49:31Z)
+- Tests run: REQ-002: the text test passes, and the agent rendered the notice (2026-12-28T02:49:31Z)
+- Tests run: full suite: 34 passed, 0 failed (2026-12-28T02:49:31Z)
