@@ -35,3 +35,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- P0 finding: the email setting reads as private, and the squash commit 0b478e5 has the no-reply author address (2026-12-28T02:20:25Z)
+- Adoption mode: standard-iterative (plan/_archive holds three features) (2026-12-28T02:20:25Z)
+- Track: light (tests for ScanModel, one benchmark, and checklist evidence) (2026-12-28T02:20:25Z)
+- Baseline: swift test passes 20 of 20 in a clean clone and in CI on this tree (2026-12-28T02:20:25Z)
+- Version: 0.4.0 (minor bump from 0.3.0) (2026-12-28T02:20:26Z)
+- Backlog pickup: 0000013-trash-shortcut moves to 0000011, because a key test needs a real key press from the human (2026-12-28T02:20:26Z)
+- P0 exchange (expected behaviour): Q: what can the agent prove? / A: the model behind each check, a launch, and a large scan of a temporary folder (2026-12-28T02:20:26Z)
+- P0 exchange (limits): Q: who scans Home and Macintosh HD? / A: the human, because the north star keeps tests to temporary folders (2026-12-28T02:20:26Z)
+- P0 exchange (Trash): Q: how does a test cover a move? / A: a test passes its own move function to ScanModel, so no file reaches the real Trash (2026-12-28T02:20:27Z)
+- P0 exchange (acceptance check): Q: what are the speed targets? / A: 100,000 files in under 10 s and under 500 MB (2026-12-28T02:20:27Z)
+- P0 exchange (version bump): Q: which version? / A: 0.4.0 (2026-12-28T02:20:27Z)
+- Design confirmed: agent (2026-12-28T02:20:28Z)
