@@ -71,9 +71,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-28T01:33:30Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-28T01:35:49Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `139` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -88,3 +88,29 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-28T01:35:19Z)
 - Done: U2 (code, inline, none, 2026-12-28T01:35:20Z)
 - Rework: REQ-002 (U2): the first fix rejected each path, because a temporary root and its children use different forms of the same path (2026-12-28T01:35:20Z)
+- RED: U3 (config, 2026-12-28T01:35:21Z)
+- RED: U4 (docs, 2026-12-28T01:35:22Z)
+- GREEN: U3 (config, 2026-12-28T01:35:46Z)
+- Done: U3 (config, inline, none, 2026-12-28T01:35:46Z)
+- GREEN: U4 (docs, 2026-12-28T01:35:47Z)
+- Done: U4 (docs, inline, none, 2026-12-28T01:35:47Z)
+- Marker note: U3 has no local check. The pull request run is its first proof (2026-12-28T01:35:47Z)
+- Tests run: REQ-001: 11 scanner tests passed (2026-12-28T01:35:47Z)
+- Tests run: REQ-002: 8 removal tests passed (2026-12-28T01:35:48Z)
+- Tests run: full suite: 19 passed, 0 failed (2026-12-28T01:35:48Z)
+- Complete: P2 (2026-12-28T01:35:49Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-28T01:35:49Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
