@@ -110,3 +110,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Docs edit pass: 1 cycle, 3 files changed, prose-check exit 0 (2026-12-28T02:24:43Z)
+- Rework: REQ-001 (U1): the reviewer found that a cancelled poll shows old counts, and that two tests checked too little. No test covers the poll fix, because its timing varies (2026-12-28T02:25:28Z)
+- Clean clone: swift test passes 29 of 29, and make-app.sh exits 0 with no warnings (2026-12-28T02:25:28Z)
+- Baseline check: every earlier test still passes (2026-12-28T02:25:28Z)
