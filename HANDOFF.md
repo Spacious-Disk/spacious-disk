@@ -206,7 +206,7 @@ flowchart LR
    - Each folder keeps only its largest `childLimit` children; the rest are merged into one `"N smaller items"` aggregate node. The merge runs during the scan, and the files in one folder share its URL, which keeps memory use low on whole-disk scans (ADR-0019)
    - The largest-files list is merged and trimmed to `largestFilesLimit` at each level
 4. While the scan runs, a polling task reads `ScanProgress.snapshot` every 120 ms and animates the counters. The percentage compares the found space with Used, or with the scan before (ADR-0024).
-5. Trash: `FileManager.trashItem`, then `FileNode.applyRemoval(ofPath:bytes:)` walks down from the root, subtracting the size from each ancestor and removing the node. The largest-files list is filtered by path prefix.
+5. Trash: `FileManager.trashItem`, then `FileNode.applyRemoval(ofPath:bytes:)` walks down from the root, subtracting the size from each ancestor and removing the node. The largest-files list is filtered by path prefix. If the scan covers `~/.Trash`, that folder grows by the same size. When the app becomes active, `refreshTrash()` measures it again (ADR-0025).
 
 ### File map
 
@@ -223,7 +223,7 @@ flowchart LR
 | `Views/ContentView.swift` | Split view, toolbar, folder picker, `DetailView` phase switch |
 | `Views/SidebarView.swift` | Locations list, Scan Folder button, `VolumeGauge` |
 | `Views/WelcomeView.swift` | Welcome screen |
-| `Views/AccessNotice.swift` | `FullDiskAccessNotice`, `SkippedFoldersNotice`, and the list of skipped folders |
+| `Views/AccessNotice.swift` | `FullDiskAccessNotice`, `SkippedFoldersNotice`, the list of skipped folders, and `TrashNotice` |
 | `Views/ScanningView.swift` | Progress ring and live counters |
 | `Views/ResultsView.swift` | Mode picker, Trash confirmation and error alert, `FolderBrowser`, `Breadcrumbs` |
 | `Views/UsageChart.swift` | Swift Charts `SectorMark` ring, centre label, legend |
@@ -326,6 +326,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Scan the startup disk and choose **Show Folders** in the notice. The list shows both groups, and **Show in Finder** works from a right-click.
 - [ ] Scan the startup disk, and then choose **Home**. The results appear at once, and the subtitle names the disk scan. A move to the Trash changes both.
 - [ ] Scan the startup disk. The ring fills up, and the percentage grows from 0. A first scan of a folder shows a spinning ring instead.
+- [ ] Move a test file to the Trash. A notice shows the size of the Trash, and **Open Trash** opens it in Finder. Empty the Trash and return to the app, and the notice goes away.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---
