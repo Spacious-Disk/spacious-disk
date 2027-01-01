@@ -26,11 +26,53 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T11:46:24Z` |
+| End | `2027-01-01T11:46:31Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `7` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-01T11:46:26Z)
+- Track: light (one change to how the scanner keeps its results) (2027-01-01T11:46:27Z)
+- Baseline: swift test passes 76 of 76 in CI on this tree (2027-01-01T11:46:27Z)
+- Version: 0.16.0 (minor bump from 0.15.0) (2027-01-01T11:46:27Z)
+- Backlog pickup: none for this feature (2027-01-01T11:46:27Z)
+- P0 exchange (expected behaviour): Q: what changes for the user? / A: Nothing in the results. The app uses less memory (2027-01-01T11:46:28Z)
+- P0 exchange (edge case): Q: what if a file name holds a percent sign or an accent? / A: The path still leads to the same file (2027-01-01T11:46:28Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: a test limits the memory for each kept item, and a real scan of Home and Macintosh HD shows the peak (2027-01-01T11:46:28Z)
+- P0 exchange (version bump): Q: which version? / A: 0.16.0 (2027-01-01T11:46:28Z)
+- Design confirmed: agent (2027-01-01T11:46:30Z)
+- Complete: P0 (2027-01-01T11:46:31Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T11:46:31Z` |
+| End | `2027-01-01T11:46:35Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `4` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2027-01-01T11:46:35Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T11:46:35Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
