@@ -91,12 +91,49 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T14:16:47Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-01T14:17:42Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `55` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 1 cycle, inline, 3 files changed, prose-check exit 0 (2027-01-01T14:17:24Z)
+- Clean clone: swift test passes 84 of 84, and the bundle matches 15 of 15 facts (2027-01-01T14:17:41Z)
+- Complete: P3 (2027-01-01T14:17:42Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T14:17:42Z` |
+| End | `2027-01-01T14:17:46Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `4` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Self-corrections: 2 (a pattern and a test that did not compile) (2027-01-01T14:17:46Z)
+- Complete: P4 (2027-01-01T14:17:46Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `2` |
+| Total wall clock (s) | `144` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `2` |
+| Phases skipped | `none` |
