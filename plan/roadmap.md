@@ -35,7 +35,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 21 | 0000023-scan-progress | Show how far a scan is | A disk scan shows an approximate percentage | shipped | [#26](https://github.com/Spacious-Disk/spacious-disk/pull/26) |
 | 22 | 0000024-trash-size | Show what the Trash holds | The results show the size of the Trash and open it in Finder | shipped | [#27](https://github.com/Spacious-Disk/spacious-disk/pull/27) |
 | 23 | 0000025-external-disks | List external disks | The sidebar lists each connected disk | shipped | [#28](https://github.com/Spacious-Disk/spacious-disk/pull/28) |
-| 24 | 0000026-file-filter | Filter the largest files | The user finds large files by name, kind, and age | active | - |
+| 24 | 0000026-file-filter | Filter the largest files | The user finds large files by name, kind, and age | shipped | [#29](https://github.com/Spacious-Disk/spacious-disk/pull/29) |
 | 25 | 0000027-saved-scans | Remember the last scan | Results survive a restart, and a new scan shows what changed | planned | - |
 
 ## Change log
@@ -95,3 +95,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-01T22:13:13Z: 0000025-external-disks set to active (first planned row).
 - 2027-01-01T22:24:51Z: 0000025-external-disks set to shipped (PR 28 squashed into main).
 - 2027-01-01T22:24:53Z: 0000026-file-filter set to active (first planned row).
+- 2027-01-01T22:36:06Z: 0000026-file-filter set to shipped (PR 29 squashed into main).
