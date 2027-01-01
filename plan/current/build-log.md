@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-01T22:13:15Z)
+- Track: light (more rows in a list that exists) (2027-01-01T22:13:15Z)
+- Baseline: swift test passes 108 of 108 in CI on this tree (2027-01-01T22:13:16Z)
+- Version: 0.23.0 (minor bump from 0.22.0) (2027-01-01T22:13:16Z)
+- Backlog pickup: none for this feature (2027-01-01T22:13:16Z)
+- P0 exchange (expected behaviour): Q: which disks does the sidebar list? / A: Each connected disk that the user can change, below the startup disk (2027-01-01T22:13:16Z)
+- P0 exchange (edge case): Q: what if the user removes a disk? / A: Its row goes away, its scan stops, and the app goes back to the startup disk (2027-01-01T22:13:17Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests give the rule a set of made-up disks (2027-01-01T22:13:17Z)
+- P0 exchange (version bump): Q: which version? / A: 0.23.0 (2027-01-01T22:13:17Z)
+- Design confirmed: agent (2027-01-01T22:13:18Z)
