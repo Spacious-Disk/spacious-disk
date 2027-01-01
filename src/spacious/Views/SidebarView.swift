@@ -3,6 +3,7 @@ import Combine
 
 struct SidebarView: View {
     @Binding var selection: Location?
+    let disks: [Location]
     let customLocations: [Location]
     let chooseFolder: () -> Void
 
@@ -13,6 +14,9 @@ struct SidebarView: View {
             Section("Disks") {
                 Label(Location.startupDisk.title, systemImage: Location.startupDisk.symbol)
                     .tag(Location.startupDisk)
+                ForEach(disks) { disk in
+                    Label(disk.title, systemImage: disk.symbol).tag(disk)
+                }
             }
             Section("Locations") {
                 ForEach(Location.standard) { location in
@@ -43,12 +47,19 @@ struct SidebarView: View {
             .padding(12)
         }
         .onReceive(Timer.publish(every: 30, on: .main, in: .common).autoconnect()) { _ in
-            withAnimation(.smooth) { volume = VolumeInfo.startupDisk() }
+            updateGauge()
         }
+        .onChange(of: selection) { updateGauge() }
+    }
+
+    /// The gauge follows a selected disk. For a folder, it shows the startup disk.
+    private func updateGauge() {
+        let selected = selection.flatMap { VolumeInfo(at: $0.url) }
+        withAnimation(.smooth) { volume = selected ?? VolumeInfo.startupDisk() }
     }
 }
 
-/// Compact startup-disk capacity bar shown at the foot of the sidebar.
+/// Compact capacity bar of one disk, shown at the foot of the sidebar.
 struct VolumeGauge: View {
     let volume: VolumeInfo
     @State private var shown = false

@@ -44,7 +44,7 @@ enum Location: Hashable, Identifiable {
         case .desktop: "menubar.dock.rectangle"
         case .applications: "square.grid.3x3"
         case .startupDisk: "internaldrive"
-        case .custom: "folder"
+        case .custom(let url): url.deletingLastPathComponent().path == "/Volumes" ? "externaldrive" : "folder"
         }
     }
 }
@@ -380,6 +380,11 @@ final class SessionStore {
         let newestFirst = sessions.values.sorted { ($0.scannedAt ?? .distantPast) > ($1.scannedAt ?? .distantPast) }
         for other in newestFirst where model.adopt(from: other) { break }
         return model
+    }
+
+    /// Stops and drops the scan of a disk that went away. Another disk can take its name.
+    func forget(_ location: Location) {
+        sessions.removeValue(forKey: location)?.cancel()
     }
 
     private func add(_ location: Location) -> ScanModel {
