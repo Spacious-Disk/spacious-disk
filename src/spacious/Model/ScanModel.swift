@@ -95,6 +95,14 @@ final class ScanModel {
     /// Tell the other locations about a finished scan, and about an item that left a tree.
     @ObservationIgnored var onFinish: (() -> Void)?
     @ObservationIgnored var onRemoval: ((String, FileNode) -> Void)?
+    @ObservationIgnored var onTrashChange: ((FileNode, FileNode) -> Void)?
+
+    /// The Trash of the startup disk. Only tests replace it.
+    let trash: URL
+    /// What the user moved to the Trash from here, if the scan doesn't cover the Trash.
+    private var looseTrash: Int64 = 0
+    /// True once the user has moved an item to the Trash from this location.
+    private(set) var hasMoved = false
 
     /// Sends one item to the Trash. Only tests replace it (ADR-0007).
     @ObservationIgnored private let moveItem: (URL) throws -> Void
@@ -102,11 +110,13 @@ final class ScanModel {
     @ObservationIgnored private let readDisk: (URL) -> VolumeInfo?
 
     init(location: Location,
+         trash: URL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".Trash"),
          moveItem: @escaping (URL) throws -> Void = {
              try FileManager.default.trashItem(at: $0, resultingItemURL: nil)
          },
          readDisk: @escaping (URL) -> VolumeInfo? = { VolumeInfo(at: $0) }) {
         self.location = location
+        self.trash = trash
         self.moveItem = moveItem
         self.readDisk = readDisk
     }
@@ -275,7 +285,8 @@ final class ScanModel {
                 withAnimation(.smooth) {
                     // The tree can belong to a wider scan, so start at its top.
                     let top = root?.lineage.first
-                    top?.applyRemoval(ofPath: path, bytes: item.size)
+                    let count = top?.applyRemoval(ofPath: path, bytes: item.size)
+                    addToTrash(path, bytes: item.size, items: count ?? 0)
                     dropFromLists(path)
                     if let top { onRemoval?(path, top) }
                 }
@@ -285,6 +296,59 @@ final class ScanModel {
         }
         refreshDisk()
         return failures
+    }
+
+    // MARK: Size of the Trash (ADR-0025)
+
+    /// The Trash in the tree, if the scan could read it.
+    private var trashNode: FileNode? {
+        guard let node = root?.lineage.first?.node(at: trash.path), node.isDirectory,
+              !skippedTrash else { return nil }
+        return node
+    }
+    private var skippedTrash: Bool { skippedList.contains { $0.path == trash.path } }
+
+    /// True if the scan covers the Trash. Otherwise, the app knows only what the user moved.
+    var knowsTrash: Bool { trashNode != nil }
+    var trashSize: Int64 { trashNode?.size ?? looseTrash }
+
+    /// A disk other than the startup disk has a Trash of its own.
+    private func addToTrash(_ path: String, bytes: Int64, items: Int) {
+        guard !path.hasPrefix("/Volumes/"), !path.hasPrefix(trash.path + "/") else { return }
+        hasMoved = true
+        if let trashNode { trashNode.grow(by: bytes, items: items) } else { looseTrash += bytes }
+    }
+
+    /// Measures the Trash again, because the user empties it in Finder.
+    func refreshTrash() async {
+        guard !isScanning, trashSize > 0 else { return }
+        let url = trash
+        let progress = ScanProgress()
+        let scanner = DiskScanner(options: .current, progress: progress)
+        let newer = await Task.detached { await scanner.scan(root: url).node }.value
+        let isClosed = progress.skippedList.contains { $0.path == url.path }
+        guard !isClosed, !isScanning else { return }
+        guard let node = trashNode else {
+            looseTrash = min(looseTrash, newer.size)
+            return
+        }
+        guard node.size != newer.size || node.itemCount != newer.itemCount else { return }
+        withAnimation(.smooth) {
+            node.replaceContents(with: newer)
+            let top = node.lineage[0]
+            followTrash(node, in: top)
+            onTrashChange?(node, top)
+        }
+    }
+
+    /// Drops what left the Trash, in each location that shows the same tree.
+    func followTrash(_ node: FileNode, in top: FileNode) {
+        guard let root, root.lineage.first === top else { return }
+        let prefix = node.url.path + "/"
+        let gone = largestFiles.map(\.url.path).filter { $0.hasPrefix(prefix) && node.node(at: $0) == nil }
+        largestFiles.removeAll { gone.contains($0.url.path) }
+        if let current, current.url.path.hasPrefix(prefix) { self.current = root.node(at: node.url.path) ?? root }
+        refreshDisk()
     }
 
     /// The Trash still takes up space, so Used stays until the user empties it.
@@ -328,6 +392,10 @@ final class SessionStore {
         model.onRemoval = { [weak self, weak model] path, top in
             guard let self else { return }
             for other in self.sessions.values where other !== model { other.followRemoval(of: path, in: top) }
+        }
+        model.onTrashChange = { [weak self, weak model] node, top in
+            guard let self else { return }
+            for other in self.sessions.values where other !== model { other.followTrash(node, in: top) }
         }
         return model
     }
