@@ -77,8 +77,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- GREEN: U1 (2027-01-01T10:22:48Z)
-- GREEN: U2 (docs, 2027-01-01T10:22:49Z)
 - Tests run: swift test, 76 of 76 pass (2027-01-01T10:22:49Z)
 - Complete: P2 (2027-01-01T10:22:51Z)
 
@@ -102,7 +100,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U2 (docs, 2027-01-01T10:24:12Z)
 - GREEN: U2 (docs, 2027-01-01T10:24:14Z)
 - Done: U2 (docs, inline, none, 2027-01-01T10:24:14Z)
-- Note: the P2 block misses the RED marks. The agent ran the failing and passing tests again in P3 and marked them here (2027-01-01T10:24:14Z)
+- Note: P2 logged GREEN marks for U1 and U2 with no RED marks. The agent removed them, ran the failing and passing tests again in P3, and marked both units here (2027-01-01T10:24:14Z)
 - Docs edit pass: 1 cycle, inline, 2 files changed, prose-check exit 0 (2027-01-01T10:24:14Z)
 - Clean clone: swift test passes 76 of 76, and the bundle matches 15 of 15 facts (2027-01-01T10:24:20Z)
 - Complete: P3 (2027-01-01T10:24:20Z)
