@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-01T22:24:55Z)
+- Track: light (a filter on a list that exists) (2027-01-01T22:24:55Z)
+- Baseline: swift test passes 111 of 111 in CI on this tree (2027-01-01T22:24:55Z)
+- Version: 0.24.0 (minor bump from 0.23.0) (2027-01-01T22:24:56Z)
+- Backlog pickup: none for this feature (2027-01-01T22:24:56Z)
+- P0 exchange (expected behaviour): Q: what can the user filter by? / A: Name or folder, kind of file, and time since the last change (2027-01-01T22:24:56Z)
+- P0 exchange (edge case): Q: what if a selected file does not match the filter? / A: It leaves the selection, so a move to the Trash never touches it (2027-01-01T22:24:56Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests check each rule with made-up files (2027-01-01T22:24:57Z)
+- P0 exchange (version bump): Q: which version? / A: 0.24.0 (2027-01-01T22:24:57Z)
+- Design confirmed: agent (2027-01-01T22:24:58Z)
