@@ -4,12 +4,12 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2027-01-01T12:09:26Z
+**Achieved:** 2027-01-01T14:25:16Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-Spacious Disk builds, scans a folder or disk, and ranks the largest folders and files. All 16 roadmap features are on `main`. The human reported three faults after the first report, and features 13 to 15 fix them. Feature 16 lowers the memory use of a scan. In a clean clone, 79 of 79 tests pass and `make-app.sh` builds the app. The human still has 19 checks to do, including the launch from Finder.
+Spacious Disk builds, scans a folder or disk, and ranks the largest folders and files. All 17 roadmap features are on `main`. The human reported three faults after the first report, and features 13 to 15 fix them. Feature 16 lowers the memory use of a scan, and feature 17 names the space of the macOS volumes. In a clean clone, 84 of 84 tests pass and `make-app.sh` builds the app. The human still has 19 checks to do, including the launch from Finder.
 
 ## Shipped features
 
@@ -31,6 +31,7 @@ Spacious Disk builds, scans a folder or disk, and ranks the largest folders and 
 | 14 | 0000016-disk-total | Account for all the used space on a disk | [#15](https://github.com/Spacious-Disk/spacious-disk/pull/15) | 0.14.0 |
 | 15 | 0000017-root-alias | Count the startup disk once | [#17](https://github.com/Spacious-Disk/spacious-disk/pull/17) | 0.15.0 |
 | 16 | 0000018-scan-memory | Lower the memory use of large scans | [#19](https://github.com/Spacious-Disk/spacious-disk/pull/19) | 0.16.0 |
+| 17 | 0000019-system-volumes | Show the macOS system volumes in a disk scan | [#21](https://github.com/Spacious-Disk/spacious-disk/pull/21) | 0.17.0 |
 
 ## Decisions
 
@@ -55,6 +56,7 @@ Spacious Disk builds, scans a folder or disk, and ranks the largest folders and 
 | ADR-0017 | Start a disk scan from the used space | agent |
 | ADR-0018 | Skip the second name of the startup disk | agent |
 | ADR-0019 | Share one folder URL between the files in it | agent |
+| ADR-0020 | Show the macOS system volumes as one item | agent |
 
 ## Stops
 
@@ -86,7 +88,7 @@ The agent marked none of these as passed. `HANDOFF.md` section 8 holds the same 
 - Select an item and press `⌘⌫`. The app asks to move it to the Trash.
 - Open the File and View menus before, during, and after a scan. The right commands are on, and each shortcut works.
 - Without Full Disk Access, scan Home. A notice shows how many folders the scan skipped. Its button opens the Full Disk Access settings.
-- Scan Macintosh HD. The total matches Used in the sidebar, and the Unknown item shrinks after the app gets Full Disk Access.
+- Scan Macintosh HD. The total matches Used in the sidebar, and "No permission or unidentified" shrinks after the app gets Full Disk Access.
 - Watch Activity Monitor during that scan. The memory use stays reasonable.
 - Turn on Reduce Motion in System Settings while the app runs. Nothing slides, grows, or spins, and a scan still shows its progress.
 - Scan Home without Full Disk Access. The sidebar, the chart, and the list with its scrollbar all stay in the window, also at the smallest size.
@@ -101,6 +103,7 @@ The agent marked none of these as passed. `HANDOFF.md` section 8 holds the same 
 - 0000015-results-scrollbars: nobody has repeated the Home scan that showed the fault. The agent repeated it in a test window.
 - 0000017-root-alias: the agent scanned Macintosh HD in a test window, and the total matched Used. Nobody has repeated that scan in the app itself.
 - 0000018-scan-memory: a command-line program measured the scanner. Macintosh HD peaked at 734 MB, and the old code at 4,596 MB. Nobody has measured the app itself.
+- 0000019-system-volumes: nobody has looked at the two special items in the app. The sizes of the volumes match `diskutil` on one Mac.
 - Dark mode: the offscreen pictures draw text on glass in black, so they prove nothing about it.
 
 ### Work for the human
