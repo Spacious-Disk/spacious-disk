@@ -13,7 +13,7 @@ Spacious Disk is one macOS app with one component, `src/spacious`. Its manifest 
 | Theme | `Palette.swift`, `Motion.swift` | Holds the colours, the Liquid Glass fallback, and the Reduce Motion rule |
 | Views | `ContentView.swift` and the files beside it | Show the sidebar, the scan, and the results |
 
-Each window has a `SessionStore`, which keeps one `ScanModel` for each `Location`. The view for the results accepts any height, so its content can't stretch the window (ADR-0016).
+Each window has a `SessionStore`, which keeps one `ScanModel` for each `Location`. It opens on the startup disk. The results accept any height, so they can't stretch the window (ADR-0016).
 
 ## Scan flow
 

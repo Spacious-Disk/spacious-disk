@@ -29,6 +29,14 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 15 | 0000017-root-alias | Count the startup disk once | A scan of Macintosh HD skips the second name of the disk, so the total matches Used | shipped | [#17](https://github.com/Spacious-Disk/spacious-disk/pull/17) |
 | 16 | 0000018-scan-memory | Lower the memory use of large scans | A scan of Macintosh HD uses less than half the memory it used before | shipped | [#19](https://github.com/Spacious-Disk/spacious-disk/pull/19) |
 | 17 | 0000019-system-volumes | Name the space of the macOS volumes | A scan of Macintosh HD shows the macOS system volumes apart from the space it can't identify | shipped | [#21](https://github.com/Spacious-Disk/spacious-disk/pull/21) |
+| 18 | 0000020-disk-first | Start on the startup disk | The app opens on the startup disk, and the sidebar lists it first | active | - |
+| 19 | 0000021-skipped-folders | List the skipped folders | The results name the folders that the scan could not read | planned | - |
+| 20 | 0000022-reuse-scan | Reuse a disk scan for its folders | After a disk scan, Home and the other locations show results at once | planned | - |
+| 21 | 0000023-scan-progress | Show how far a scan is | A disk scan shows an approximate percentage | planned | - |
+| 22 | 0000024-trash-size | Show what the Trash holds | The results show the size of the Trash and open it in Finder | planned | - |
+| 23 | 0000025-external-disks | List external disks | The sidebar lists each connected disk | planned | - |
+| 24 | 0000026-file-filter | Filter the largest files | The user finds large files by name, kind, and age | planned | - |
+| 25 | 0000027-saved-scans | Remember the last scan | Results survive a restart, and a new scan shows what changed | planned | - |
 
 ## Change log
 
@@ -73,3 +81,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-01T14:15:21Z: 0000019-system-volumes added (the human asked what Unknown holds and approved the change).
 - 2027-01-01T14:15:22Z: 0000019-system-volumes set to active (first planned row).
 - 2027-01-01T14:25:14Z: 0000019-system-volumes set to shipped (PR 21 squashed into main).
+- 2027-01-01T21:36:12Z: 0000020 to 0000027 added (the human approved eight improvements).
+- 2027-01-01T21:36:14Z: 0000020-disk-first set to active (first planned row).

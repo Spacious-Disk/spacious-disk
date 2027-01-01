@@ -10,14 +10,14 @@ struct SidebarView: View {
 
     var body: some View {
         List(selection: $selection) {
+            Section("Disks") {
+                Label(Location.startupDisk.title, systemImage: Location.startupDisk.symbol)
+                    .tag(Location.startupDisk)
+            }
             Section("Locations") {
                 ForEach(Location.standard) { location in
                     Label(location.title, systemImage: location.symbol).tag(location)
                 }
-            }
-            Section("Disks") {
-                Label(Location.startupDisk.title, systemImage: Location.startupDisk.symbol)
-                    .tag(Location.startupDisk)
             }
             if !customLocations.isEmpty {
                 Section("Folders") {

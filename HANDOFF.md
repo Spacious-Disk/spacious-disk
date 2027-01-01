@@ -80,9 +80,9 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 
 ### Main window
 
-- **Sidebar:** Home, Downloads, Documents, Desktop, Applications, Macintosh HD, plus any folder chosen with ⌘O (listed under *Folders*)
+- **Sidebar:** the startup disk, Home, Downloads, Documents, Desktop, Applications, plus any folder chosen with ⌘O (listed under *Folders*). A new window selects the startup disk
 - **Disk gauge:** startup-disk bar with Used and Available at the foot of the sidebar, refreshed every 30 seconds
-- **Welcome screen:** shown for each location until it is scanned. It has a large "Scan" button and, for Macintosh HD, a Full Disk Access hint with a button that opens System Settings.
+- **Welcome screen:** shown for each location until it is scanned. It has a large "Scan" button and, for the startup disk, a Full Disk Access hint with a button that opens System Settings.
 - **Scanning screen:** spinning ring, live byte and file counts, current path, Stop button
 - **Results are kept per location**, so switching sidebar items doesn't lose a scan
 
@@ -322,6 +322,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Watch Activity Monitor during that scan. The memory use stays reasonable.
 - [ ] Turn on Reduce Motion in System Settings while the app runs. Nothing slides, grows, or spins, and a scan still shows its progress.
 - [ ] Scan Home without Full Disk Access. The sidebar, the chart, and the list with its scrollbar all stay in the window, also at the smallest size.
+- [ ] Open a new window. The startup disk comes first in the sidebar, has its Finder name, and waits for a click on **Scan**.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---

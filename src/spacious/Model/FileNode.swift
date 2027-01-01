@@ -44,7 +44,7 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
          children: [FileNode] = []) {
         self.base = url
         self.sharesBase = sharesBase
-        self.name = name ?? (url.path == "/" ? "Macintosh HD" : url.lastPathComponent)
+        self.name = name ?? (url.path == "/" ? VolumeInfo.startupName : url.lastPathComponent)
         self.isDirectory = isDirectory
         self.isPackage = isPackage
         self.isAggregate = isAggregate
