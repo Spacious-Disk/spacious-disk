@@ -55,6 +55,7 @@ private final class HardLinks: @unchecked Sendable {
 ///   synchronous to avoid task overhead on millions of small folders.
 /// - Never crosses into other mounted volumes (skips /System/Volumes/*,
 ///   /Volumes/*, /dev) so a scan of "/" isn't double counted.
+/// - A second name of the top folder is skipped, so a scan of "/" leaves out /.nofollow.
 /// - Symbolic links are skipped.
 /// - The first name of a hard-linked file carries its size. Other names have size 0.
 /// - A folder that refuses a read has size 0, and `ScanProgress` counts it.
@@ -77,6 +78,14 @@ struct DiskScanner: Sendable {
     ]
     private static let keySet = Set(keys)
 
+    /// True if both paths lead to one folder. macOS lists the whole startup disk again as
+    /// /.nofollow, and only the file number tells (ADR-0018).
+    static func isSameFolder(_ a: URL, _ b: URL) -> Bool {
+        var first = stat(), second = stat()
+        guard lstat(a.path, &first) == 0, lstat(b.path, &second) == 0 else { return false }
+        return first.st_dev == second.st_dev && first.st_ino == second.st_ino
+    }
+
     func scan(root: URL) async -> Partial {
         let values = try? root.resourceValues(forKeys: Self.keySet)
         // Each scan starts with an empty register, so a second scan counts afresh.
@@ -98,6 +107,7 @@ struct DiskScanner: Sendable {
             case .skip: continue
             case .file: leaves.append(fileEntry(child, values: v))
             case .package: leaves.append(packageEntry(child, values: v))
+            case .folder where depth == 0 && Self.isSameFolder(child, url): continue
             case .folder: folders.append((child, v))
             }
         }
