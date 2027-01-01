@@ -1,16 +1,16 @@
 import SwiftUI
 import AppKit
 
-/// Asks for Full Disk Access and opens the settings page that grants it.
-struct FullDiskAccessNotice: View {
+/// A card with a symbol, two lines of text, and the buttons that help.
+struct NoticeCard<Actions: View>: View {
+    let symbol: String
     let title: String
     let detail: String
-    /// Opens the list of skipped folders. The start screen has none.
-    var showFolders: (() -> Void)?
+    @ViewBuilder let actions: Actions
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: "lock.shield")
+            Image(systemName: symbol)
                 .font(.title3)
                 .foregroundStyle(Palette.accent)
                 .accessibilityHidden(true)
@@ -23,19 +23,51 @@ struct FullDiskAccessNotice: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 12)
+            actions.controlSize(.small)
+        }
+        .padding(14)
+        .glassCard(cornerRadius: 14)
+    }
+}
+
+/// Asks for Full Disk Access and opens the settings page that grants it.
+struct FullDiskAccessNotice: View {
+    let title: String
+    let detail: String
+    /// Opens the list of skipped folders. The start screen has none.
+    var showFolders: (() -> Void)?
+
+    var body: some View {
+        NoticeCard(symbol: "lock.shield", title: title, detail: detail) {
             if let showFolders {
                 Button("Show Folders", action: showFolders)
-                    .controlSize(.small)
             }
             Button("Open Settings") {
                 if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
                     NSWorkspace.shared.open(url)
                 }
             }
-            .controlSize(.small)
         }
-        .padding(14)
-        .glassCard(cornerRadius: 14)
+    }
+}
+
+/// Says what the Trash holds. Only Finder empties it (ADR-0025).
+struct TrashNotice: View {
+    let model: ScanModel
+
+    /// A small Trash matters only right after a move.
+    static func isVisible(_ model: ScanModel) -> Bool {
+        model.trashSize > 0
+            && (model.hasMoved || (model.mode == .suggestions && model.trashSize >= Suggestions.minimumSize))
+    }
+
+    var body: some View {
+        NoticeCard(symbol: "trash",
+                   title: model.knowsTrash ? "The Trash holds \(model.trashSize.bytes)"
+                                           : "You moved \(model.trashSize.bytes) to the Trash",
+                   detail: "To make the space available, open the Trash and empty it in Finder.") {
+            Button("Open Trash") { NSWorkspace.shared.open(model.trash) }
+        }
     }
 }
 

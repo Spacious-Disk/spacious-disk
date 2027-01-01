@@ -121,6 +121,22 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
         children.reduce(Int64(0)) { $0 + ($1.isUnknown || $1.isSystemVolumes ? 0 : $1.size) }
     }
 
+    /// Changes the size and the item count of this item and of every folder above it.
+    func grow(by bytes: Int64, items: Int) {
+        for node in lineage {
+            node.size = max(0, node.size + bytes)
+            node.itemCount = max(0, node.itemCount + items)
+        }
+        for folder in lineage.dropLast() { folder.rankChildren() }
+    }
+
+    /// Takes over the contents of a newer scan of the same folder.
+    func replaceContents(with newer: FileNode) {
+        children = newer.children
+        for child in children { child.parent = self }
+        grow(by: newer.size - size, items: newer.itemCount - itemCount)
+    }
+
     /// Makes the children of a disk add up to `used`. One item holds the macOS volumes,
     /// and another holds the rest of the gap. If the found files add up to more than
     /// `used`, there is no gap to show.

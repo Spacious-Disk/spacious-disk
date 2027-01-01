@@ -19,6 +19,9 @@ struct ResultsView: View {
             SkippedFoldersNotice(count: model.skippedFolders, folders: model.skippedList,
                                  hasUnknown: model.root?.children.contains(where: \.isUnknown) ?? false,
                                  reveal: { model.reveal([$0]) })
+            if TrashNotice.isVisible(model) {
+                TrashNotice(model: model).transition(.opacity)
+            }
 
             Group {
                 switch model.mode {
@@ -41,6 +44,9 @@ struct ResultsView: View {
             }
         }
         .padding(18)
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            Task { await model.refreshTrash() }
+        }
         .confirmationDialog(trashTitle, isPresented: $showTrashConfirm) {
             Button("Move to Trash", role: .destructive) { performTrash() }
             Button("Cancel", role: .cancel) { pendingTrash = [] }
