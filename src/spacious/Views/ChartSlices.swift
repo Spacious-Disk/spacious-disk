@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// The segments of the ring chart for one folder: its eight biggest items, the
-/// Unknown item of a disk, and one grey segment for everything else. Swift Charts selects by click only on
-/// macOS, so this type also finds the segment under the pointer.
+/// The segments of the ring chart for one folder: its eight biggest items, the two
+/// special items of a disk, and one grey segment for everything else. Swift Charts
+/// selects by click only on macOS, so this type also finds the segment under the pointer.
 struct ChartSlices {
     struct Slice: Identifiable {
         let id: String
@@ -22,14 +22,13 @@ struct ChartSlices {
 
     init(folder: FileNode) {
         let visible = folder.children.filter { $0.isItem && $0.size > 0 }.prefix(8)
-        let unknown = folder.children.first(where: \.isUnknown)
         var slices = visible.map {
             Slice(id: $0.url.path, name: $0.name, size: $0.size,
                   color: Palette.color(for: $0.name), node: $0)
         }
-        if let unknown {
-            slices.append(Slice(id: unknown.url.path, name: unknown.name, size: unknown.size,
-                                color: Palette.unknown, node: unknown))
+        for node in folder.children where node.isSystemVolumes || node.isUnknown {
+            slices.append(Slice(id: node.url.path, name: node.name, size: node.size,
+                                color: node.isUnknown ? Palette.unknown : Palette.systemVolumes, node: node))
         }
         let shown = Set(slices.map(\.id))
         let rest = folder.size - slices.reduce(Int64(0)) { $0 + $1.size }

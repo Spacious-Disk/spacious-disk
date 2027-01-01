@@ -206,7 +206,7 @@ final class ScanModel {
     }
 
     private func accountForDisk(in root: FileNode) {
-        if let disk { root.account(forUsed: disk.used) }
+        if let disk { root.account(forUsed: disk.used, systemVolumes: disk.systemVolumes) }
     }
 }
 
@@ -229,6 +229,8 @@ struct VolumeInfo {
     let name: String
     let total: Int64
     let available: Int64
+    /// Space on the hidden macOS volumes of the startup disk. Used includes it.
+    var systemVolumes: Int64 = 0
     var used: Int64 { total - available }
     var fraction: Double { total > 0 ? Double(used) / Double(total) : 0 }
 
@@ -246,5 +248,58 @@ extension VolumeInfo {
             let available = v.volumeAvailableCapacity else { return nil }
         self.init(name: v.volumeLocalizedName ?? "Macintosh HD",
                   total: Int64(total), available: Int64(available))
+        if url.path == "/" {
+            systemVolumes = Self.systemVolumes(in: Self.mounts()).reduce(0) { $0 + Self.spaceUsed(at: $1) }
+        }
+    }
+}
+
+// MARK: - macOS volumes on the startup disk (ADR-0020)
+
+extension VolumeInfo {
+    struct Mount {
+        let device: String
+        let path: String
+
+        /// The disk and volume of a device, so "/dev/disk3s1s1" gives "disk3" and "disk3s1".
+        var parts: (disk: String, volume: String)? {
+            guard let match = device.firstMatch(of: #/^/dev/(disk\d+)(s\d+)/#) else { return nil }
+            return (String(match.1), String(match.1 + match.2))
+        }
+    }
+
+    /// The paths of the macOS volumes that share the startup disk, each volume once. The
+    /// scan covers the startup volume and its data volume, so this list leaves them out.
+    static func systemVolumes(in mounts: [Mount]) -> [String] {
+        guard let startup = mounts.first(where: { $0.path == "/" })?.parts else { return [] }
+        var seen: Set<String> = [startup.volume]
+        if let data = mounts.first(where: { $0.path == "/System/Volumes/Data" })?.parts { seen.insert(data.volume) }
+        return mounts.filter { mount in
+            guard let parts = mount.parts, parts.disk == startup.disk,
+                  mount.path.hasPrefix("/System/Volumes/") || mount.path == "/Volumes/Recovery" else { return false }
+            return seen.insert(parts.volume).inserted
+        }.map(\.path)
+    }
+
+    private static func mounts() -> [Mount] {
+        var list: UnsafeMutablePointer<statfs>?
+        let count = getmntinfo_r_np(&list, MNT_NOWAIT)
+        guard count > 0, let list else { return [] }
+        defer { free(list) }
+        func text<T>(_ field: T) -> String {
+            withUnsafeBytes(of: field) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+        }
+        return (0..<Int(count)).map { Mount(device: text(list[$0].f_mntfromname), path: text(list[$0].f_mntonname)) }
+    }
+
+    /// The space that one volume takes up, or 0 if macOS doesn't say.
+    private static func spaceUsed(at path: String) -> Int64 {
+        var request = attrlist()
+        request.bitmapcount = u_short(ATTR_BIT_MAP_COUNT)
+        request.volattr = attrgroup_t(ATTR_VOL_INFO) | attrgroup_t(ATTR_VOL_SPACEUSED)
+        // The answer holds its own length in 4 bytes, and then the size.
+        var answer = [UInt8](repeating: 0, count: 12)
+        guard getattrlist(path, &request, &answer, answer.count, 0) == 0 else { return 0 }
+        return answer.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: 4, as: Int64.self) }
     }
 }

@@ -12,18 +12,24 @@ struct ItemRow: View {
     private var fraction: Double { node.fraction(of: total) }
     private var tint: Color {
         if node.isUnknown { return Palette.unknown }
+        if node.isSystemVolumes { return Palette.systemVolumes }
         return node.isAggregate ? Palette.other : Palette.color(for: node.name)
     }
     private var help: String {
         if node.isUnknown {
-            return "Used space that the scan can't identify. It can hold protected folders, "
-                + "snapshots, system data, other volumes on the same disk, and items moved "
-                + "to the Trash since the scan."
+            return "Used space that the scan can't identify. It can hold folders of other "
+                + "accounts, protected system folders, snapshots, volumes that you added to "
+                + "this disk, and items moved to the Trash since the scan."
+        }
+        if node.isSystemVolumes {
+            return "Space that macOS keeps on hidden volumes, such as startup files, swap files, "
+                + "updates, and Recovery. A restart can shrink the swap files."
         }
         return node.isAggregate ? "Too small to list individually" : node.url.path
     }
     private var symbol: String? {
         if node.isUnknown { return "questionmark.circle" }
+        if node.isSystemVolumes { return "gearshape" }
         return node.isAggregate ? "square.stack.3d.up" : nil
     }
 

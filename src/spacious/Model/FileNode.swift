@@ -17,6 +17,8 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
     let isAggregate: Bool
     /// Used space on a disk that the scan can't link to a file (ADR-0017).
     let isUnknown: Bool
+    /// Space on the hidden macOS volumes, which share the startup disk (ADR-0020).
+    let isSystemVolumes: Bool
     let modified: Date?
     /// The latest change of this item or of anything inside it, folded items included.
     let lastChange: Date?
@@ -37,7 +39,8 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
     }
 
     init(url: URL, sharesBase: Bool = false, name: String? = nil, isDirectory: Bool, isPackage: Bool = false,
-         isAggregate: Bool = false, isUnknown: Bool = false, modified: Date?, lastChange: Date? = nil, size: Int64, itemCount: Int,
+         isAggregate: Bool = false, isUnknown: Bool = false, isSystemVolumes: Bool = false,
+         modified: Date?, lastChange: Date? = nil, size: Int64, itemCount: Int,
          children: [FileNode] = []) {
         self.base = url
         self.sharesBase = sharesBase
@@ -46,6 +49,7 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
         self.isPackage = isPackage
         self.isAggregate = isAggregate
         self.isUnknown = isUnknown
+        self.isSystemVolumes = isSystemVolumes
         self.modified = modified
         self.lastChange = children.reduce(Self.later(modified, lastChange)) { Self.later($0, $1.lastChange) }
         self.size = size
@@ -60,7 +64,7 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
     }
 
     /// True for a real file or folder, which the user can show, preview, or remove.
-    var isItem: Bool { !isAggregate && !isUnknown }
+    var isItem: Bool { !isAggregate && !isUnknown && !isSystemVolumes }
     var canOpen: Bool { isDirectory && isItem && !children.isEmpty }
 
     /// Ancestors from the scan root down to (and including) this node.
@@ -112,24 +116,36 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
         return removed
     }
 
-    /// Makes the children of a disk add up to `used`. The Unknown item fills the
-    /// gap. If the found files add up to more, there is no gap to show.
-    func account(forUsed used: Int64) {
-        let found = children.reduce(Int64(0)) { $0 + ($1.isUnknown ? 0 : $1.size) }
-        let gap = used - found
-        let unknown = children.first(where: \.isUnknown)
-        if gap <= 0 {
-            children.removeAll(where: \.isUnknown)
-        } else if let unknown {
-            unknown.size = gap
-        } else {
-            let node = FileNode(url: url.appendingPathComponent(".spacious-unknown"), name: "Unknown",
-                                isDirectory: false, isUnknown: true, modified: nil, size: gap, itemCount: 0)
-            node.parent = self
-            children.append(node)
+    /// Makes the children of a disk add up to `used`. One item holds the macOS volumes,
+    /// and another holds the rest of the gap. If the found files add up to more than
+    /// `used`, there is no gap to show.
+    func account(forUsed used: Int64, systemVolumes: Int64 = 0) {
+        let found = children.reduce(Int64(0)) { $0 + ($1.isUnknown || $1.isSystemVolumes ? 0 : $1.size) }
+        let gap = max(0, used - found)
+        let volumes = min(gap, systemVolumes)
+        setSize(volumes, of: \.isSystemVolumes) {
+            FileNode(url: url.appendingPathComponent(".spacious-system-volumes"), name: "macOS system volumes",
+                     isDirectory: false, isSystemVolumes: true, modified: nil, size: volumes, itemCount: 0)
+        }
+        setSize(gap - volumes, of: \.isUnknown) {
+            FileNode(url: url.appendingPathComponent(".spacious-unknown"), name: "No permission or unidentified",
+                     isDirectory: false, isUnknown: true, modified: nil, size: gap - volumes, itemCount: 0)
         }
         size = max(used, found)
         rankChildren()
+    }
+
+    /// Updates the child of one kind, adds it if it is new, or drops it at size 0.
+    private func setSize(_ size: Int64, of kind: (FileNode) -> Bool, make: () -> FileNode) {
+        if size <= 0 {
+            children.removeAll(where: kind)
+        } else if let node = children.first(where: kind) {
+            node.size = size
+        } else {
+            let node = make()
+            node.parent = self
+            children.append(node)
+        }
     }
 
     /// Biggest first, with the aggregate entry last.
