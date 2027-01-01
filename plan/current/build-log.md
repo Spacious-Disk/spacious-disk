@@ -96,3 +96,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2027-01-01T10:24:08Z)
+- GREEN: U1 (2027-01-01T10:24:12Z)
+- Done: U1 (code, inline, none, 2027-01-01T10:24:12Z)
+- RED: U2 (docs, 2027-01-01T10:24:12Z)
+- GREEN: U2 (docs, 2027-01-01T10:24:14Z)
+- Done: U2 (docs, inline, none, 2027-01-01T10:24:14Z)
+- Note: the P2 block misses the RED marks. The agent ran the failing and passing tests again in P3 and marked them here (2027-01-01T10:24:14Z)
+- Docs edit pass: 1 cycle, inline, 2 files changed, prose-check exit 0 (2027-01-01T10:24:14Z)
