@@ -116,11 +116,16 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
         return removed
     }
 
+    /// The size of the files and folders, without the two special items of a disk.
+    var foundSize: Int64 {
+        children.reduce(Int64(0)) { $0 + ($1.isUnknown || $1.isSystemVolumes ? 0 : $1.size) }
+    }
+
     /// Makes the children of a disk add up to `used`. One item holds the macOS volumes,
     /// and another holds the rest of the gap. If the found files add up to more than
     /// `used`, there is no gap to show.
     func account(forUsed used: Int64, systemVolumes: Int64 = 0) {
-        let found = children.reduce(Int64(0)) { $0 + ($1.isUnknown || $1.isSystemVolumes ? 0 : $1.size) }
+        let found = foundSize
         let gap = max(0, used - found)
         let volumes = min(gap, systemVolumes)
         setSize(volumes, of: \.isSystemVolumes) {

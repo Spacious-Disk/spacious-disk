@@ -83,7 +83,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 - **Sidebar:** the startup disk, Home, Downloads, Documents, Desktop, Applications, plus any folder chosen with ⌘O (listed under *Folders*). A new window selects the startup disk
 - **Disk gauge:** startup-disk bar with Used and Available at the foot of the sidebar, refreshed every 30 seconds
 - **Welcome screen:** shown for each location until it is scanned. It has a large "Scan" button and, for the startup disk, a Full Disk Access hint with a button that opens System Settings.
-- **Scanning screen:** spinning ring, live byte and file counts, current path, Stop button
+- **Scanning screen:** live byte and file counts, current path, Stop button. The ring fills up with an approximate percentage for a disk or a rescan, and spins for a first folder scan
 - **Results are kept per location**, so switching sidebar items doesn't lose a scan. A location inside a newer finished scan shows its part of that scan, and the subtitle names the source
 
 ### Results
@@ -163,11 +163,11 @@ Muted, desaturated hues. Each colour has a lighter dark-mode version so contrast
 | Phase changes | Opacity and scale between Welcome, Scanning and Results |
 | Folders / Largest Files switch | Asymmetric move and opacity |
 | Welcome icon | `.symbolEffect(.breathe)` |
-| Scanning ring | Linear rotation that repeats forever |
+| Scanning ring | Fills up if the app knows the total. Otherwise, a linear rotation repeats forever |
 | Appearance picker | `matchedGeometryEffect` selection ring with a spring |
 | Disk gauge | Spring fill on appear |
 
-With Reduce Motion on, `followsReduceMotion()` stops all of these at the top of each window. The scanning ring then shows a full circle.
+With Reduce Motion on, `followsReduceMotion()` stops all of these at the top of each window. A scanning ring without a total then shows a full circle.
 
 ---
 
@@ -205,7 +205,7 @@ flowchart LR
    - Bundles are measured in full but kept as one leaf node when *treat as single items* is on
    - Each folder keeps only its largest `childLimit` children; the rest are merged into one `"N smaller items"` aggregate node. The merge runs during the scan, and the files in one folder share its URL, which keeps memory use low on whole-disk scans (ADR-0019)
    - The largest-files list is merged and trimmed to `largestFilesLimit` at each level
-4. While the scan runs, a polling task reads `ScanProgress.snapshot` every 120 ms and animates the counters.
+4. While the scan runs, a polling task reads `ScanProgress.snapshot` every 120 ms and animates the counters. The percentage compares the found space with Used, or with the scan before (ADR-0024).
 5. Trash: `FileManager.trashItem`, then `FileNode.applyRemoval(ofPath:bytes:)` walks down from the root, subtracting the size from each ancestor and removing the node. The largest-files list is filtered by path prefix.
 
 ### File map
@@ -325,6 +325,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Open a new window. The startup disk comes first in the sidebar, has its Finder name, and waits for a click on **Scan**.
 - [ ] Scan the startup disk and choose **Show Folders** in the notice. The list shows both groups, and **Show in Finder** works from a right-click.
 - [ ] Scan the startup disk, and then choose **Home**. The results appear at once, and the subtitle names the disk scan. A move to the Trash changes both.
+- [ ] Scan the startup disk. The ring fills up, and the percentage grows from 0. A first scan of a folder shows a spinning ring instead.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---

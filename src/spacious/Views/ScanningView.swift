@@ -10,7 +10,13 @@ struct ScanningView: View {
             ZStack {
                 Circle()
                     .stroke(.quaternary, lineWidth: 10)
-                if isMotionReduced {
+                if let progress = model.progress {
+                    Circle()
+                        .trim(from: 0, to: max(0.005, progress))
+                        .stroke(Palette.accent, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                        .animation(.smooth, value: progress)
+                } else if isMotionReduced {
                     // A still arc looks stuck, so show a full ring. The counts show progress.
                     Circle()
                         .stroke(Palette.accent.opacity(0.6), lineWidth: 10)
@@ -31,6 +37,12 @@ struct ScanningView: View {
                         .font(.system(size: 30, weight: .semibold, design: .rounded))
                         .monospacedDigit()
                         .contentTransition(.numericText(value: Double(model.scannedBytes)))
+                    if let progress = model.progress {
+                        Text("About \(progress, format: .percent.precision(.fractionLength(0)))")
+                            .font(.callout.weight(.medium))
+                            .monospacedDigit()
+                            .contentTransition(.numericText(value: progress))
+                    }
                     Text("\(model.scannedFiles.formatted()) files")
                         .font(.callout)
                         .foregroundStyle(.secondary)

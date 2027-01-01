@@ -78,7 +78,8 @@ struct DiskTotalTests {
     func diskGone() async throws {
         let temp = try TempFolder()
         try temp.file("one.bin", kilobytes: 64)
-        var answers: [VolumeInfo?] = [Self.disk, nil]
+        // The start and the end of the scan read the disk, and then it goes.
+        var answers: [VolumeInfo?] = [Self.disk, Self.disk, nil]
         let model = ScanModel(location: .custom(temp.url), moveItem: { _ in },
                               readDisk: { _ in answers.removeFirst() })
         model.start()
