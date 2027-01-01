@@ -4,12 +4,12 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2027-01-01T10:27:51Z
+**Achieved:** 2027-01-01T12:09:26Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-Spacious Disk builds, scans a folder or disk, and ranks the largest folders and files. All 15 roadmap features are on `main`. The human reported three faults after the first report, and features 13 to 15 fix them. In a clean clone, 76 of 76 tests pass and `make-app.sh` builds the app. The human still has 19 checks to do, including the launch from Finder.
+Spacious Disk builds, scans a folder or disk, and ranks the largest folders and files. All 16 roadmap features are on `main`. The human reported three faults after the first report, and features 13 to 15 fix them. Feature 16 lowers the memory use of a scan. In a clean clone, 79 of 79 tests pass and `make-app.sh` builds the app. The human still has 19 checks to do, including the launch from Finder.
 
 ## Shipped features
 
@@ -30,6 +30,7 @@ Spacious Disk builds, scans a folder or disk, and ranks the largest folders and 
 | 13 | 0000015-results-scrollbars | Keep the results inside the window | [#14](https://github.com/Spacious-Disk/spacious-disk/pull/14) | 0.13.0 |
 | 14 | 0000016-disk-total | Account for all the used space on a disk | [#15](https://github.com/Spacious-Disk/spacious-disk/pull/15) | 0.14.0 |
 | 15 | 0000017-root-alias | Count the startup disk once | [#17](https://github.com/Spacious-Disk/spacious-disk/pull/17) | 0.15.0 |
+| 16 | 0000018-scan-memory | Lower the memory use of large scans | [#19](https://github.com/Spacious-Disk/spacious-disk/pull/19) | 0.16.0 |
 
 ## Decisions
 
@@ -53,6 +54,7 @@ Spacious Disk builds, scans a folder or disk, and ranks the largest folders and 
 | ADR-0016 | Stop the detail view from setting the window height | agent |
 | ADR-0017 | Start a disk scan from the used space | agent |
 | ADR-0018 | Skip the second name of the startup disk | agent |
+| ADR-0019 | Share one folder URL between the files in it | agent |
 
 ## Stops
 
@@ -98,7 +100,7 @@ The agent marked none of these as passed. `HANDOFF.md` section 8 holds the same 
 - 0000012-reduce-motion: nobody has changed the system setting while the app runs.
 - 0000015-results-scrollbars: nobody has repeated the Home scan that showed the fault. The agent repeated it in a test window.
 - 0000017-root-alias: the agent scanned Macintosh HD in a test window, and the total matched Used. Nobody has repeated that scan in the app itself.
-- Memory: a scan of Macintosh HD with about 2.4 million items peaks at 1.6 GB to 2.2 GB. During one such scan, macOS wrote several GB of swap files and the disk almost filled up. No feature covers this yet.
+- 0000018-scan-memory: a command-line program measured the scanner. Macintosh HD peaked at 734 MB, and the old code at 4,596 MB. Nobody has measured the app itself.
 - Dark mode: the offscreen pictures draw text on glass in black, so they prove nothing about it.
 
 ### Work for the human
