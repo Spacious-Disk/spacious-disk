@@ -26,7 +26,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 12 | 0000012-reduce-motion | Support Reduce Motion | The app drops staggered and push animations when the system asks | shipped | [#12](https://github.com/Spacious-Disk/spacious-disk/pull/12) |
 | 13 | 0000015-results-scrollbars | Keep the results inside the window | The sidebar, the chart, and each list with its scrollbar stay visible | shipped | [#14](https://github.com/Spacious-Disk/spacious-disk/pull/14) |
 | 14 | 0000016-disk-total | Account for the whole disk | A disk scan shows Used and Available, and an item for the space it can't identify | shipped | [#15](https://github.com/Spacious-Disk/spacious-disk/pull/15) |
-| 15 | 0000017-root-alias | Count the startup disk once | A scan of Macintosh HD skips the second name of the disk, so the total matches Used | active | - |
+| 15 | 0000017-root-alias | Count the startup disk once | A scan of Macintosh HD skips the second name of the disk, so the total matches Used | shipped | [#17](https://github.com/Spacious-Disk/spacious-disk/pull/17) |
 
 ## Change log
 
@@ -64,3 +64,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-28T05:53:33Z: 0000016-disk-total set to shipped (PR 15 squashed into main).
 - 2027-01-01T10:19:09Z: 0000017-root-alias added (the human reported a total above the size of the disk).
 - 2027-01-01T10:19:10Z: 0000017-root-alias set to active (first planned row).
+- 2027-01-01T10:27:50Z: 0000017-root-alias set to shipped (PR 17 squashed into main).
