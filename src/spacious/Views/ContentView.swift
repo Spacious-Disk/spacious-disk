@@ -1,15 +1,18 @@
 import SwiftUI
 import AppKit
+import Combine
 
 struct ContentView: View {
     @State private var store = SessionStore()
     @State private var selection: Location? = .first
+    @State private var disks = Disks.external()
     @State private var customLocations: [Location] = []
     @State private var model: ScanModel?
 
     var body: some View {
         NavigationSplitView {
             SidebarView(selection: $selection,
+                        disks: disks,
                         customLocations: customLocations,
                         chooseFolder: chooseFolder)
                 .navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 300)
@@ -26,6 +29,7 @@ struct ContentView: View {
         }
         .tint(Palette.accent)
         .menuState(model: model, chooseFolder: chooseFolder)
+        .onReceive(diskChanges) { _ in updateDisks() }
         .onChange(of: selection, initial: true) { _, location in
             model = location.map { store.session(for: $0) }
         }
@@ -45,6 +49,23 @@ struct ContentView: View {
         }
     }
 
+    private var diskChanges: some Publisher<Notification, Never> {
+        let center = NSWorkspace.shared.notificationCenter
+        return center.publisher(for: NSWorkspace.didMountNotification)
+            .merge(with: center.publisher(for: NSWorkspace.didUnmountNotification),
+                   center.publisher(for: NSWorkspace.didRenameVolumeNotification))
+            .receive(on: DispatchQueue.main)
+    }
+
+    private func updateDisks() {
+        let now = Disks.external()
+        for gone in disks where !now.contains(gone) {
+            store.forget(gone)
+            if selection == gone { selection = .first }
+        }
+        withAnimation(.smooth) { disks = now }
+    }
+
     private func chooseFolder() {
         let panel = NSOpenPanel()
         panel.canChooseDirectories = true
@@ -53,8 +74,8 @@ struct ContentView: View {
         panel.prompt = "Scan"
         panel.message = "Choose a folder or disk to analyse"
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        let location = Location.custom(url)
-        if !customLocations.contains(location) {
+        let location = Disks.location(for: url, in: disks)
+        if location != .startupDisk, !disks.contains(location), !customLocations.contains(location) {
             withAnimation(.smooth) { customLocations.append(location) }
         }
         selection = location

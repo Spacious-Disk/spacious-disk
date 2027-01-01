@@ -35,8 +35,8 @@ macOS protects folders such as Mail and Safari. To scan them:
 ## Features
 
 - The app opens on your startup disk, so one click scans all of it.
-- The sidebar lists the startup disk, common locations, and any folder you choose with ⌘O.
-- A gauge shows the Used and Available space on the startup disk.
+- The sidebar lists the startup disk, each connected disk that you can change, common locations, and any folder you choose with ⌘O.
+- A gauge shows the Used and Available space on the selected disk. For a folder, it shows the startup disk.
 - A scan of a whole disk accounts for all its Used space. For Macintosh HD, **macOS system volumes** holds the startup, swap, update, and Recovery files. **No permission or unidentified** holds the rest.
 - The scan measures allocated size, which is the space a file uses on disk. It shows live counts, and ⌘. stops it. A disk scan or a rescan also shows roughly how far it is.
 - The **Folders** view shows a ranked list and a ring chart of the top eight items. Double-click a folder to open it, and press ⌘↑ to go up one level.
@@ -68,6 +68,7 @@ src/spacious/
 ├── SpaciousApp.swift        App entry, Settings scene, appearance handling
 ├── Model/
 │   ├── FileNode.swift       Observable tree node and LargeFile
+│   ├── Disks.swift          Connected disks for the sidebar
 │   ├── DiskScanner.swift    Concurrent directory walker
 │   └── ScanModel.swift      Per-location scan state, navigation, Trash
 ├── Settings/
@@ -83,6 +84,8 @@ The [architecture page](docs/architecture.md) explains the parts of the app. The
 
 ## Known limitations
 
+- The notice about the Trash covers the startup disk only. Each external disk has a Trash of its own.
+- The sidebar leaves out network disks and read-only disks. To scan one, press ⌘O.
 - A hard-linked file adds its size once. If you move that name to the Trash, the total of a folder scan drops until the next scan. The other names still use the space.
 - Time Machine local snapshots and protected folders count towards **No permission or unidentified** in a disk scan. A folder scan leaves them out.
 - Volumes can share the space of one disk. **Used** then covers them all. Files on a volume that you added count towards **No permission or unidentified**.

@@ -8,7 +8,7 @@ Spacious Disk is one macOS app with one component, `src/spacious`. Its manifest 
 |------|-------|-----|
 | Bundle | `src/spacious/App` | Holds the icon and the entitlements for `SpaciousDisk.xcodeproj` |
 | App entry | `SpaciousApp.swift` | Opens the main window and the settings, and applies the appearance |
-| Model | `FileNode.swift`, `DiskScanner.swift`, `ScanModel.swift`, `Suggestions.swift` | Scans, holds the results, finds suggestions, and moves items to the Trash |
+| Model | `FileNode.swift`, `DiskScanner.swift`, `Disks.swift`, `ScanModel.swift`, `Suggestions.swift` | Finds disks (ADR-0026), scans, holds the results, finds suggestions, and moves items to the Trash |
 | Settings | `AppSettings.swift`, `SettingsView.swift` | Names the preferences and shows them |
 | Theme | `Palette.swift`, `Motion.swift` | Holds the colours, the Liquid Glass fallback, and the Reduce Motion rule |
 | Views | `ContentView.swift` and the files beside it | Show the sidebar, the scan, and the results |
@@ -43,7 +43,7 @@ If a folder refuses a read, the scan gives it size 0. `ScanProgress` keeps its p
 `ChartSlices` holds the segments of the ring chart. It also finds the segment under the pointer. `FolderBrowser` keeps one hover state for the chart, the legend, and the list.
 The spacebar opens the system preview through `QuickLook.swift`.
 
-`MenuCommands.swift` holds every shortcut. The front window shares its `ScanModel` and its selection with the menus through focused values.
+`MenuCommands.swift` holds every shortcut. The front window shares its `ScanModel` and its selection with the menus.
 
 ## Trash flow
 

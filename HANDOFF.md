@@ -80,8 +80,8 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 
 ### Main window
 
-- **Sidebar:** the startup disk, Home, Downloads, Documents, Desktop, Applications, plus any folder chosen with ⌘O (listed under *Folders*). A new window selects the startup disk
-- **Disk gauge:** startup-disk bar with Used and Available at the foot of the sidebar, refreshed every 30 seconds
+- **Sidebar:** the startup disk, Home, Downloads, Documents, Desktop, Applications, plus any folder chosen with ⌘O (listed under *Folders*). A new window selects the startup disk. Connected local disks that the user can change sit below the startup disk
+- **Disk gauge:** bar with Used and Available at the foot of the sidebar, refreshed every 30 seconds. It shows the selected disk, or the startup disk for a folder
 - **Welcome screen:** shown for each location until it is scanned. It has a large "Scan" button and, for the startup disk, a Full Disk Access hint with a button that opens System Settings.
 - **Scanning screen:** live byte and file counts, current path, Stop button. The ring fills up with an approximate percentage for a disk or a rescan, and spins for a first folder scan
 - **Results are kept per location**, so switching sidebar items doesn't lose a scan. A location inside a newer finished scan shows its part of that scan, and the subtitle names the source
@@ -215,6 +215,7 @@ flowchart LR
 | `Package.swift` | Executable target, macOS 15 minimum, Swift 5 language mode |
 | `SpaciousApp.swift` | `@main`, WindowGroup and Settings scenes, `AppDelegate` (makes the app a normal foreground app when run from SwiftPM), applies the appearance |
 | `Model/FileNode.swift` | `@Observable` tree node (weak `parent`, sorted `children`, `lineage`, `applyRemoval`); `LargeFile` struct |
+| `Model/Disks.swift` | `Disks`, which finds the disks for the sidebar (ADR-0026) |
 | `Model/DiskScanner.swift` | `ScanProgress` (NSLock) and `DiskScanner` |
 | `Model/ScanModel.swift` | `Location` enum, `ResultsMode`, `ScanModel` (phase, progress, navigation, Trash), `SessionStore`, `VolumeInfo` |
 | `Settings/AppSettings.swift` | `SettingsKey`, `Appearance` (with `apply()`), `ScanOptions` |
@@ -327,6 +328,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Scan the startup disk, and then choose **Home**. The results appear at once, and the subtitle names the disk scan. A move to the Trash changes both.
 - [ ] Scan the startup disk. The ring fills up, and the percentage grows from 0. A first scan of a folder shows a spinning ring instead.
 - [ ] Move a test file to the Trash. A notice shows the size of the Trash, and **Open Trash** opens it in Finder. Empty the Trash and return to the app, and the notice goes away.
+- [ ] Connect an external disk. It appears in the sidebar, the gauge follows it, and a scan works. Eject it during a scan, and the app goes back to the startup disk.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---
