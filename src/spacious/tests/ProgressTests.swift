@@ -20,7 +20,7 @@ struct ProgressTests {
         #expect(model.expectedBytes == 500_000)
         #expect(model.progress == 0)
         try await finish(model)
-        #expect(model.progress == nil, "A finished scan has no progress")
+        #expect(model.progress == 1, "The ring ends full while the screen fades out")
     }
 
     @Test("A rescan expects what the scan before it found")
@@ -35,6 +35,7 @@ struct ProgressTests {
         model.start()
         #expect(model.expectedBytes == found, "The unidentified space is no part of a scan")
         model.cancel()
+        #expect(model.progress == nil, "A stop shows no full ring")
     }
 
     @Test("A first folder scan has no percentage")

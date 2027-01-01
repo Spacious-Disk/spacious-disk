@@ -134,8 +134,12 @@ final class ScanModel {
 
     var isScanning: Bool { phase == .scanning }
 
-    /// How far the running scan is, from 0 to 0.99, or nil if the app can't tell.
-    var progress: Double? { isScanning ? Self.share(of: scannedBytes, expected: expectedBytes) : nil }
+    /// How far the scan is, or nil if the app can't tell. A running scan stops at 0.99. A
+    /// finished one is at 1, because the scan screen still fades out then (ADR-0029).
+    var progress: Double? {
+        let share = Self.share(of: scannedBytes, expected: expectedBytes)
+        return isScanning ? share : share.map { _ in 1 }
+    }
 
     static func share(of found: Int64, expected: Int64?) -> Double? {
         guard let expected, expected > 0 else { return nil }
@@ -210,6 +214,7 @@ final class ScanModel {
         scanTask?.cancel(); pollTask?.cancel()
         scanTask = nil; pollTask = nil
         if phase == .scanning {
+            expectedBytes = nil
             withAnimation(.smooth) { phase = root == nil ? .idle : .finished }
         }
     }
