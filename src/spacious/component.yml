@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "spacious"
 name: "Spacious Disk"
-feature: "0000018-scan-memory"
-version: "0.16.0"
+feature: "0000019-system-volumes"
+version: "0.17.0"
 status: "active"
 # The pack has no desktop type. ADR-0004 explains this choice.
 type: "microfrontend"

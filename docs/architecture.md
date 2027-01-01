@@ -34,7 +34,7 @@ flowchart LR
 4. Each folder keeps its largest children, up to `childLimit`. During the scan, it folds the rest into one aggregate entry. Files share the URL of their folder (ADR-0019).
 5. The scan also keeps a list of the largest files, up to `largestFilesLimit`.
 6. `Suggestions` searches the finished tree for five kinds of large item. ADR-0013 lists the rules.
-7. For a whole disk, `ScanModel` sets the total to Used. An Unknown item fills the gap (ADR-0017).
+7. For a whole disk, `ScanModel` sets the total to Used. One item holds the macOS volumes, and another fills the gap (ADR-0017, ADR-0020).
 
 If a folder refuses a read, the scan gives it size 0 and adds one to the count in `ScanProgress`. If the count is above 0, the results show a notice.
 
@@ -49,7 +49,7 @@ The spacebar opens the system preview through `QuickLook.swift`.
 ## Trash flow
 
 1. `ResultsView` asks the user to confirm, unless the user turned off `confirmTrash`.
-2. `ScanModel` calls `trashItem`. The app has no other way to remove a file. Tests replace this call, so no test file reaches the real Trash.
+2. `ScanModel` calls `trashItem`. The app removes files no other way. Tests replace this call and leave the real Trash alone.
 3. `applyRemoval` drops the item from the tree. If an aggregate entry holds the item, that entry shrinks instead. Each folder above the item loses its size and count, and the app ranks the folders again.
 4. If macOS refuses a move, the app lists the item and the error.
 
