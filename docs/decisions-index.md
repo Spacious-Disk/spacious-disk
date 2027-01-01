@@ -26,6 +26,7 @@
 | [ADR-0018](adr/0018-root-alias.md) | Skip the second name of the startup disk | accepted |
 | [ADR-0019](adr/0019-scan-memory.md) | Share one folder URL between the files in it | accepted |
 | [ADR-0020](adr/0020-system-volumes.md) | Show the macOS system volumes as one item | accepted |
+| [ADR-0021](adr/0021-disk-first.md) | Open on the startup disk | accepted |
 
 ## Status key
 
