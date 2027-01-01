@@ -17,6 +17,7 @@ As a Mac user with a nearly full disk, I scan the whole disk without the app tak
 ## Functional Requirements
 - The scan frees the temporary objects of each folder as soon as it has read the folder.
 - The files in one folder share the URL of that folder.
+- A folder folds its smallest items while the scan still reads it.
 - The results stay the same.
 
 ## Acceptance Criteria

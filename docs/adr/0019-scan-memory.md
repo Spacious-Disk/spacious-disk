@@ -14,12 +14,13 @@ version: "0.16.0"
 
 ## Context
 
-A scan keeps up to 250 items for each folder, so a large disk leaves more than a million records. Each record held the URL that `FileManager` returned. That URL holds every value the scan read from it. A scan of Home used about 1.7 KB for each record.
+A scan keeps up to 250 items for each folder, so a large disk leaves more than a million records. Each record held the URL that `FileManager` returned. That URL holds every value the scan read from it. A scan of Home used about 1.7 KB for each record. One temporary folder held 36,000 folders, and the scan kept the full tree of each one until the end.
 
 ## Decision
 
 - The scan reads each folder inside an autorelease pool. It copies the name, size, and date, and then lets go of the URLs.
 - A file or a package holds the URL of its folder and builds its own URL on request. A folder keeps its own URL.
+- A folder folds its smallest items while the scan still reads it. Before, it kept every full tree until the end and then chose the largest items.
 - `FileNode` keeps its `UUID`. A memory address can come back for a new item, and an old selection could then point at the wrong file.
 
 ## Alternatives Considered
@@ -39,7 +40,7 @@ A scan keeps up to 250 items for each folder, so a large disk leaves more than a
 ## Consequences
 
 **Positive:**
-- A scan of Home peaks at about a third of the memory it used before.
+- A scan of Home peaks at 425 MB instead of 1,653 MB.
 
 **Negative:**
 - The app builds the URL of a file each time something asks for it.

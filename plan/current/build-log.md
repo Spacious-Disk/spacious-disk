@@ -78,3 +78,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - RED: U1 (2027-01-01T11:46:57Z)
+- RED: U2 (docs, 2027-01-01T12:01:08Z)
+- GREEN: U1 (2027-01-01T12:04:44Z)
+- Done: U1 (code, inline, none, 2027-01-01T12:04:44Z)
+- GREEN: U2 (docs, 2027-01-01T12:04:44Z)
+- Done: U2 (docs, inline, none, 2027-01-01T12:04:44Z)
+- Tests run: swift test, 79 of 79 pass (2027-01-01T12:04:45Z)

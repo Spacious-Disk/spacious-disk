@@ -202,7 +202,7 @@ flowchart LR
    - Depths 0–1 run in parallel through a `TaskGroup`; deeper levels are synchronous and recursive
    - Skips symbolic links and **any mount point** (`isVolume`), so a scan of `/` doesn't re-enter `/System/Volumes/*`, `/Volumes/*` or `/dev`. It also skips `/.nofollow`, the second name of the startup disk
    - Bundles are measured in full but kept as one leaf node when *treat as single items* is on
-   - Each folder keeps only its largest `childLimit` children; the rest are merged into one `"N smaller items"` aggregate node, which keeps memory use bounded on whole-disk scans
+   - Each folder keeps only its largest `childLimit` children; the rest are merged into one `"N smaller items"` aggregate node. The merge runs during the scan, and the files in one folder share its URL, which keeps memory use low on whole-disk scans (ADR-0019)
    - The largest-files list is merged and trimmed to `largestFilesLimit` at each level
 4. While the scan runs, a polling task reads `ScanProgress.snapshot` every 120 ms and animates the counters.
 5. Trash: `FileManager.trashItem`, then `FileNode.applyRemoval(ofPath:bytes:)` walks down from the root, subtracting the size from each ancestor and removing the node. The largest-files list is filtered by path prefix.
