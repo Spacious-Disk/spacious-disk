@@ -4,12 +4,12 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2027-01-01T14:25:16Z
+**Achieved:** 2027-01-01T23:03:37Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-Spacious Disk builds, scans a folder or disk, and ranks the largest folders and files. All 17 roadmap features are on `main`. The human reported three faults after the first report, and features 13 to 15 fix them. Feature 16 lowers the memory use of a scan, and feature 17 names the space of the macOS volumes. In a clean clone, 84 of 84 tests pass and `make-app.sh` builds the app. The human still has 19 checks to do, including the launch from Finder.
+Spacious Disk builds, scans a folder or disk, and ranks the largest folders and files. All 26 roadmap features are on `main`. The human reported three faults after the first report, and features 13 to 15 fix them. Feature 16 lowers the memory use of a scan, and feature 17 names the space of the macOS volumes. The human approved eight improvements on January 1, 2027, and features 18 to 25 add them. Feature 26 fixes a flaw in feature 21. In a clean clone, 127 of 127 tests pass and `make-app.sh` builds the app. The human still has 28 checks to do, including the launch from Finder.
 
 ## Shipped features
 
@@ -32,6 +32,15 @@ Spacious Disk builds, scans a folder or disk, and ranks the largest folders and 
 | 15 | 0000017-root-alias | Count the startup disk once | [#17](https://github.com/Spacious-Disk/spacious-disk/pull/17) | 0.15.0 |
 | 16 | 0000018-scan-memory | Lower the memory use of large scans | [#19](https://github.com/Spacious-Disk/spacious-disk/pull/19) | 0.16.0 |
 | 17 | 0000019-system-volumes | Show the macOS system volumes in a disk scan | [#21](https://github.com/Spacious-Disk/spacious-disk/pull/21) | 0.17.0 |
+| 18 | 0000020-disk-first | Open on the startup disk | [#23](https://github.com/Spacious-Disk/spacious-disk/pull/23) | 0.18.0 |
+| 19 | 0000021-skipped-folders | List the skipped folders | [#24](https://github.com/Spacious-Disk/spacious-disk/pull/24) | 0.19.0 |
+| 20 | 0000022-reuse-scan | Reuse a disk scan for its folders | [#25](https://github.com/Spacious-Disk/spacious-disk/pull/25) | 0.20.0 |
+| 21 | 0000023-scan-progress | Show how far a scan is | [#26](https://github.com/Spacious-Disk/spacious-disk/pull/26) | 0.21.0 |
+| 22 | 0000024-trash-size | Show what the Trash holds | [#27](https://github.com/Spacious-Disk/spacious-disk/pull/27) | 0.22.0 |
+| 23 | 0000025-external-disks | List external disks | [#28](https://github.com/Spacious-Disk/spacious-disk/pull/28) | 0.23.0 |
+| 24 | 0000026-file-filter | Filter the largest files | [#29](https://github.com/Spacious-Disk/spacious-disk/pull/29) | 0.24.0 |
+| 25 | 0000027-saved-scans | Remember the last scan | [#30](https://github.com/Spacious-Disk/spacious-disk/pull/30) | 0.25.0 |
+| 26 | 0000028-progress-finish | Finish the progress ring | [#31](https://github.com/Spacious-Disk/spacious-disk/pull/31) | 0.26.0 |
 
 ## Decisions
 
@@ -57,6 +66,15 @@ Spacious Disk builds, scans a folder or disk, and ranks the largest folders and 
 | ADR-0018 | Skip the second name of the startup disk | agent |
 | ADR-0019 | Share one folder URL between the files in it | agent |
 | ADR-0020 | Show the macOS system volumes as one item | agent |
+| ADR-0021 | Open on the startup disk | agent |
+| ADR-0022 | Name the skipped folders in two groups | agent |
+| ADR-0023 | Share one tree between locations | agent |
+| ADR-0024 | Estimate the progress from the used space | agent |
+| ADR-0025 | Show the Trash but never empty it | agent |
+| ADR-0026 | List local disks that the user can change | agent |
+| ADR-0027 | Filter only the files that the scan kept | agent |
+| ADR-0028 | Save the last scan of each location | agent |
+| ADR-0029 | Show a full ring when the scan ends | agent |
 
 ## Stops
 
@@ -92,6 +110,15 @@ The agent marked none of these as passed. `HANDOFF.md` section 8 holds the same 
 - Watch Activity Monitor during that scan. The memory use stays reasonable.
 - Turn on Reduce Motion in System Settings while the app runs. Nothing slides, grows, or spins, and a scan still shows its progress.
 - Scan Home without Full Disk Access. The sidebar, the chart, and the list with its scrollbar all stay in the window, also at the smallest size.
+- Open a new window. The startup disk comes first in the sidebar, has its Finder name, and waits for a click on **Scan**.
+- Scan the startup disk and choose **Show Folders** in the notice. The list shows both groups, and **Show in Finder** works from a right-click.
+- Scan the startup disk, and then choose **Home**. The results appear at once, and the subtitle names the disk scan. A move to the Trash changes both.
+- Scan the startup disk. The ring fills up, and the percentage grows from 0. A first scan of a folder shows a spinning ring instead.
+- Move a test file to the Trash. A notice shows the size of the Trash, and **Open Trash** opens it in Finder. Empty the Trash and return to the app, and the notice goes away.
+- Connect an external disk. It appears in the sidebar, the gauge follows it, and a scan works. Eject it during a scan, and the app goes back to the startup disk.
+- Open **Largest Files** and set each part of the filter. The count and the table follow, and a hidden file leaves the selection. While you type, `⌘⌫` clears the text.
+- Scan the startup disk, quit, and open the app again. The results come back with their date. A second scan shows arrows beside the items that changed.
+- In **Settings**, turn off **Remember the last scan**. The saved scans move to the Trash.
 - Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ### Gaps in the evidence
@@ -104,6 +131,9 @@ The agent marked none of these as passed. `HANDOFF.md` section 8 holds the same 
 - 0000017-root-alias: the agent scanned Macintosh HD in a test window, and the total matched Used. Nobody has repeated that scan in the app itself.
 - 0000018-scan-memory: a command-line program measured the scanner. Macintosh HD peaked at 734 MB, and the old code at 4,596 MB. Nobody has measured the app itself.
 - 0000019-system-volumes: nobody has looked at the two special items in the app. The sizes of the volumes match `diskutil` on one Mac.
+- 0000020 to 0000028: nobody has used the new parts in the app. The agent saw offscreen pictures of the results, the filter, the setting, the list of skipped folders, and the progress ring.
+- 0000025-external-disks: a mounted test image stood in for a disk. Nobody has connected or ejected a real one.
+- 0000027-saved-scans: a command-line program saved and loaded a scan of the startup disk. The file took 4 MB, and the load took 0.2 s. Nobody has restarted the app itself.
 - Dark mode: the offscreen pictures draw text on glass in black, so they prove nothing about it.
 
 ### Work for the human
