@@ -7,7 +7,10 @@ import Observation
 @Observable
 final class FileNode: Identifiable, Hashable, @unchecked Sendable {
     let id = UUID()
-    let url: URL
+    /// The item's own URL, or the URL of its folder. A URL for each file took most of the
+    /// memory of a scan, so the files in one folder share one (ADR-0019).
+    private let base: URL
+    private let sharesBase: Bool
     let name: String
     let isDirectory: Bool
     let isPackage: Bool
@@ -22,10 +25,22 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
     var children: [FileNode]
     @ObservationIgnored weak var parent: FileNode?
 
-    init(url: URL, name: String? = nil, isDirectory: Bool, isPackage: Bool = false,
+    var url: URL {
+        sharesBase ? base.appendingPathComponent(name, isDirectory: isPackage) : base
+    }
+
+    /// A file or a package, which the scan names by its folder.
+    convenience init(in folder: URL, name: String, isPackage: Bool = false, modified: Date?,
+                     lastChange: Date? = nil, size: Int64, itemCount: Int) {
+        self.init(url: folder, sharesBase: true, name: name, isDirectory: false, isPackage: isPackage,
+                  modified: modified, lastChange: lastChange, size: size, itemCount: itemCount)
+    }
+
+    init(url: URL, sharesBase: Bool = false, name: String? = nil, isDirectory: Bool, isPackage: Bool = false,
          isAggregate: Bool = false, isUnknown: Bool = false, modified: Date?, lastChange: Date? = nil, size: Int64, itemCount: Int,
          children: [FileNode] = []) {
-        self.url = url
+        self.base = url
+        self.sharesBase = sharesBase
         self.name = name ?? (url.path == "/" ? "Macintosh HD" : url.lastPathComponent)
         self.isDirectory = isDirectory
         self.isPackage = isPackage
@@ -67,9 +82,7 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
     /// or nil for no change.
     ///
     /// The path must come from this scan and still be in it. A folder with an
-    /// aggregate entry can't tell an unknown path from a folded one. The root's
-    /// own path can't confirm it either, because macOS lists children under the
-    /// resolved path of a link such as /var or /tmp.
+    /// aggregate entry can't tell an unknown path from a folded one.
     @discardableResult
     func applyRemoval(ofPath path: String, bytes: Int64) -> Int? {
         guard isDirectory, path != url.path else { return nil }

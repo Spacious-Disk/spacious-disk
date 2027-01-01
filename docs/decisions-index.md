@@ -24,6 +24,7 @@
 | [ADR-0016](adr/0016-results-layout.md) | Stop the detail view from setting the window height | accepted |
 | [ADR-0017](adr/0017-disk-total.md) | Start a disk scan from the used space | accepted |
 | [ADR-0018](adr/0018-root-alias.md) | Skip the second name of the startup disk | accepted |
+| [ADR-0019](adr/0019-scan-memory.md) | Share one folder URL between the files in it | accepted |
 
 ## Status key
 

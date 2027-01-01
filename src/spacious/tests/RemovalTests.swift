@@ -141,7 +141,6 @@ struct RemovalTests {
         try temp.file("a/kept.bin")
         let root = await scan(temp).node
         let size = root.size
-        // Children carry the resolved path of the temporary folder.
         let base = try child("a", of: root).url.deletingLastPathComponent().path
 
         root.applyRemoval(ofPath: base + "/" + path, bytes: 1024)
