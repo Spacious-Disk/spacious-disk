@@ -8,6 +8,7 @@ enum SettingsKey {
     static let childLimit = "childLimit"
     static let largestFilesLimit = "largestFilesLimit"
     static let confirmTrash = "confirmTrash"
+    static let keepResults = "keepResults"
 }
 
 enum Appearance: String, CaseIterable, Identifiable {

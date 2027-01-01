@@ -90,6 +90,8 @@ struct FolderBrowser: View {
     /// The item under the pointer, as a path or as `ChartSlices.otherID`.
     @State private var hovered: String?
     @State private var preview: URL?
+    /// The growth of each item since the scan before this one.
+    @State private var changes: [FileNode.ID: Int64] = [:]
 
     var body: some View {
         VStack(spacing: 14) {
@@ -108,6 +110,7 @@ struct FolderBrowser: View {
                     .glassCard()
             }
         }
+        .onChange(of: folder.size, initial: true) { changes = model.changes(in: folder) }
     }
 
     private var chart: some View {
@@ -128,7 +131,8 @@ struct FolderBrowser: View {
     private var list: some View {
         List(selection: $selection) {
             ForEach(Array(folder.children.enumerated()), id: \.element.id) { index, node in
-                ItemRow(node: node, total: folder.size, rank: index, isHovered: hovered == node.url.path)
+                ItemRow(node: node, total: folder.size, rank: index, isHovered: hovered == node.url.path,
+                        change: changes[node.id], previousDate: model.previous?.date)
                     .onHover { inside in
                         let path = node.url.path
                         if inside { hovered = path } else if hovered == path { hovered = nil }

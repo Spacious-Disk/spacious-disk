@@ -7,6 +7,9 @@ struct ItemRow: View {
     let rank: Int
     /// True while the pointer is on this row or on its chart segment.
     var isHovered = false
+    /// How much the item grew or shrank since the scan on `previousDate`.
+    var change: Int64?
+    var previousDate: Date?
     @State private var appeared = false
 
     private var fraction: Double { node.fraction(of: total) }
@@ -26,6 +29,10 @@ struct ItemRow: View {
                 + "updates, and Recovery. A restart can shrink the swap files."
         }
         return node.isAggregate ? "Too small to list individually" : node.url.path
+    }
+    private func changeHelp(_ change: Int64) -> String {
+        let date = previousDate?.formatted(date: .abbreviated, time: .shortened) ?? ""
+        return "\(abs(change).bytes) \(change > 0 ? "more" : "less") than in the scan on \(date)"
     }
     private var symbol: String? {
         if node.isUnknown { return "questionmark.circle" }
@@ -50,6 +57,14 @@ struct ItemRow: View {
                             .foregroundStyle(.tertiary)
                     }
                     Spacer(minLength: 8)
+                    if let change {
+                        Label(abs(change).bytes, systemImage: change > 0 ? "arrow.up" : "arrow.down")
+                            .labelStyle(ChangeLabelStyle())
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(change > 0 ? Palette.accent : .secondary)
+                            .monospacedDigit()
+                            .help(changeHelp(change))
+                    }
                     Text(fraction, format: .percent.precision(.fractionLength(0)))
                         .font(.caption)
                         .foregroundStyle(.tertiary)
@@ -83,6 +98,16 @@ struct ItemRow: View {
             // Gentle stagger for the first screenful only.
             let delay = rank < 20 ? Double(rank) * 0.025 : 0
             withAnimation(.spring(duration: 0.7, bounce: 0.12).delay(delay)) { appeared = true }
+        }
+    }
+}
+
+/// Keeps the arrow close to the number.
+private struct ChangeLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 2) {
+            configuration.icon.imageScale(.small)
+            configuration.title
         }
     }
 }

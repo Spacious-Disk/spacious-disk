@@ -14,6 +14,8 @@ struct SettingsView: View {
 struct GeneralSettings: View {
     @AppStorage(SettingsKey.appearance) private var appearance: Appearance = .system
     @AppStorage(SettingsKey.confirmTrash) private var confirmTrash = true
+    @AppStorage(SettingsKey.keepResults) private var keepResults = true
+    @State private var discardError: String?
     @Namespace private var ring
 
     var body: some View {
@@ -39,6 +41,23 @@ struct GeneralSettings: View {
 
             Section {
                 Toggle("Ask before moving items to the Trash", isOn: $confirmTrash)
+            }
+
+            Section {
+                Toggle(isOn: $keepResults) {
+                    Text("Remember the last scan")
+                    Text("Keeps the names and sizes of large items in a private file on this Mac. If you turn this off, the saved scans move to the Trash.")
+                }
+                if let discardError {
+                    Text("The saved scans couldn't be moved: \(discardError)")
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                }
+            }
+            .onChange(of: keepResults) { _, isOn in
+                discardError = nil
+                guard !isOn else { return }
+                do { try ScanStore.standard.discard() } catch { discardError = error.localizedDescription }
             }
         }
         .formStyle(.grouped)
