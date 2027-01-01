@@ -13,6 +13,7 @@ None.
 | File | Requirement |
 |------|------------|
 | [req-001-trash-notice.md](requirements/req-001-trash-notice.md) | The results show the size of the Trash and open it in Finder |
+| [req-002-trash-refresh.md](requirements/req-002-trash-refresh.md) | The size follows what the user does in Finder |
 
 ## Non-Functional Requirements
 

@@ -61,6 +61,7 @@ None
 | Requirement | Best-fit Skill | Rationale |
 |-------------|----------------|-----------|
 | REQ-001 - trash-notice | ravintio-orchestrator | The light run covers it |
+| REQ-002 - trash-refresh | ravintio-orchestrator | The light run covers it |
 
 ## Repo Instructions
 None
