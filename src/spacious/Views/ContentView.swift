@@ -93,6 +93,9 @@ struct DetailView: View {
         switch model.phase {
         case .finished:
             guard let root = model.root else { return "" }
+            if let source = model.source {
+                return "\(root.size.bytes) · \(root.itemCount.formatted()) items · from the scan of \(source.title)"
+            }
             return "\(root.size.bytes) · \(root.itemCount.formatted()) items · scanned in \(model.duration.formatted(.number.precision(.fractionLength(1))))s"
         case .scanning: return "Scanning…"
         default: return model.location.url.path

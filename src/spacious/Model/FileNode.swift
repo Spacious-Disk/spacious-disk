@@ -162,6 +162,37 @@ final class FileNode: Identifiable, Hashable, @unchecked Sendable {
         return path.hasPrefix(mine.hasSuffix("/") ? mine : mine + "/")
     }
 
+    /// The item at `path`, if this tree still holds it.
+    func node(at path: String) -> FileNode? {
+        var current = self
+        while current.url.path != path {
+            guard let next = current.children.first(where: { $0.contains(path: path) }) else { return nil }
+            current = next
+        }
+        return current
+    }
+
+    /// The biggest files and packages in this tree. A folder is never smaller than its
+    /// items, so the search leaves out each folder that can't hold one of them.
+    func largestFiles(limit: Int) -> [LargeFile] {
+        var found: [FileNode] = []
+        var floor: Int64 = 0
+        func trim() { found = Array(found.sorted { $0.size > $1.size }.prefix(limit)) }
+
+        var pending = [self]
+        while let folder = pending.popLast() {
+            for child in folder.children where child.isItem && child.size > floor {
+                if child.isDirectory { pending.append(child) } else { found.append(child) }
+            }
+            if found.count > 2 * limit + 100 {
+                trim()
+                floor = found.last?.size ?? 0
+            }
+        }
+        trim()
+        return found.map { LargeFile(url: $0.url, size: $0.size, modified: $0.modified, isPackage: $0.isPackage) }
+    }
+
     static func == (lhs: FileNode, rhs: FileNode) -> Bool { lhs.id == rhs.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 }

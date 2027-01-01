@@ -178,20 +178,22 @@ struct Breadcrumbs: View {
     let model: ScanModel
     let folder: FileNode
 
-    private var isDisk: Bool { model.disk != nil && folder.parent == nil }
+    private var isTop: Bool { folder.id == model.root?.id }
+    private var isDisk: Bool { model.disk != nil && isTop }
 
     var body: some View {
+        let lineage = model.lineage(of: folder)
         HStack(spacing: 10) {
             Button { model.goUp() } label: {
                 Image(systemName: "chevron.left")
             }
-            .disabled(folder.parent == nil)
+            .disabled(isTop)
             .help("Enclosing folder (⌘↑)")
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 4) {
-                    ForEach(folder.lineage) { node in
-                        if node.id != folder.lineage.first?.id {
+                    ForEach(lineage) { node in
+                        if node.id != lineage.first?.id {
                             Image(systemName: "chevron.compact.right").foregroundStyle(.tertiary)
                         }
                         Button(node.name) { if node.id != folder.id { model.open(node) } }

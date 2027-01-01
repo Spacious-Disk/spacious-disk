@@ -25,7 +25,7 @@ enum Suggestions {
         exists: (URL) -> Bool = { FileManager.default.fileExists(atPath: $0.path) }
     ) -> [Group] {
         func large(in folder: String) -> [FileNode] {
-            (node(at: home.path + folder, under: root)?.children ?? [])
+            (root.node(at: home.path + folder)?.children ?? [])
                 .filter { $0.isItem && $0.size >= minimumSize }
         }
 
@@ -78,7 +78,7 @@ enum Suggestions {
         guard !(root.url.path + "/").hasPrefix(library + "/"),
               !root.url.pathComponents.contains(where: { $0.hasPrefix(".") || $0.hasSuffix(".app") }) else { return [] }
         var found: [FileNode] = []
-        var pending = [node(at: home.path, under: root) ?? root]
+        var pending = [root.node(at: home.path) ?? root]
         while let folder = pending.popLast() {
             for child in folder.children where child.isDirectory && child.size >= minimumSize {
                 let path = child.url.path
@@ -94,15 +94,5 @@ enum Suggestions {
             }
         }
         return found.sorted { $0.size > $1.size }
-    }
-
-    /// The folder at `path`, if the scan covers it.
-    private static func node(at path: String, under root: FileNode) -> FileNode? {
-        var current = root
-        while current.url.path != path {
-            guard let next = current.children.first(where: { $0.contains(path: path) }) else { return nil }
-            current = next
-        }
-        return current
     }
 }

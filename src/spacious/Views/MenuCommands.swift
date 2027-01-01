@@ -9,7 +9,7 @@ struct MenuState {
     var canScan: Bool { model.map { !$0.isScanning } ?? false }
     var canStop: Bool { model?.isScanning ?? false }
     var canSwitchView: Bool { model?.phase == .finished }
-    var canGoUp: Bool { canSwitchView && model?.mode == .folders && model?.current?.parent != nil }
+    var canGoUp: Bool { canSwitchView && model?.mode == .folders && model?.canGoUp == true }
 }
 
 /// What the front window shares with the menu bar.
