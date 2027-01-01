@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "spacious"
 name: "Spacious Disk"
-feature: "0000016-disk-total"
-version: "0.14.0"
+feature: "0000017-root-alias"
+version: "0.15.0"
 status: "active"
 # The pack has no desktop type. ADR-0004 explains this choice.
 type: "microfrontend"
@@ -88,7 +88,7 @@ quality:
   quirks:
     - "swift build needs the Xcode toolchain, because the Command Line Tools lack the SwiftUI macros"
     - "The first name of a hard-linked file carries its size, and each other name has size 0"
-    - "The scan skips symbolic links and mounted volumes"
+    - "The scan skips symbolic links, mounted volumes, and the second name of the startup disk"
 
 pipeline:
   templateVersion: "1.0.0"
