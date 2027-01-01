@@ -26,12 +26,56 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T22:58:31Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-01T22:58:38Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `7` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-01T22:58:33Z)
+- Track: light (one rule in the model) (2027-01-01T22:58:34Z)
+- Baseline: swift test passes 127 of 127 in CI on this tree (2027-01-01T22:58:34Z)
+- Version: 0.26.0 (minor bump from 0.25.0) (2027-01-01T22:58:34Z)
+- Backlog pickup: none for this feature (2027-01-01T22:58:34Z)
+- P0 exchange (expected behaviour): Q: what does the ring do at the end? / A: It fills up and fades out with the screen (2027-01-01T22:58:35Z)
+- P0 exchange (edge case): Q: what if the user stops the scan? / A: The screen goes back as before, without a full ring (2027-01-01T22:58:35Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: a test checks the share before, during, and after a scan (2027-01-01T22:58:35Z)
+- P0 exchange (version bump): Q: which version? / A: 0.26.0 (2027-01-01T22:58:36Z)
+- Design confirmed: agent (2027-01-01T22:58:37Z)
+- Complete: P0 (2027-01-01T22:58:38Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T22:58:38Z` |
+| End | `2027-01-01T22:58:42Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `4` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2027-01-01T22:58:42Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T22:58:42Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2027-01-01T22:58:51Z)
+- RED: U2 (docs, 2027-01-01T22:58:51Z)
