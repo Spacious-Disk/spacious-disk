@@ -1,7 +1,7 @@
 import Foundation
 
 /// One folder that the scan could not read.
-struct SkippedFolder: Identifiable, Hashable, Sendable {
+struct SkippedFolder: Identifiable, Hashable, Codable, Sendable {
     let path: String
     /// True if the privacy rules of macOS closed the folder. Full Disk Access opens most of
     /// these. Any other folder belongs to the system or to another user (ADR-0022).
@@ -172,7 +172,7 @@ struct DiskScanner: Sendable {
             trimLarge()
             var children = kept
             if folded.count > 0 {
-                children.append(FileNode(url: url.appendingPathComponent(".spacious-aggregate"),
+                children.append(FileNode(url: url.appendingPathComponent(".spacious-aggregate", isDirectory: false),
                                          name: "\(folded.count.formatted()) smaller items",
                                          isDirectory: false, isAggregate: true, modified: nil,
                                          lastChange: folded.lastChange,

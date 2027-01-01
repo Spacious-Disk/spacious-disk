@@ -84,6 +84,10 @@ final class ScanModel {
     private(set) var scannedAt: Date?
     /// The location whose scan gave these results, if it isn't this one (ADR-0023).
     private(set) var source: Location?
+    /// True if these results come from a file and not from a scan since the app opened.
+    private(set) var isRestored = false
+    /// The scan before this one, without its small items (ADR-0028).
+    private(set) var previous: (root: FileNode, date: Date)?
     private(set) var duration: TimeInterval = 0
     var mode: ResultsMode = .folders
     /// Direction of the last navigation, used to pick the push transition edge.
@@ -96,6 +100,11 @@ final class ScanModel {
     @ObservationIgnored var onFinish: (() -> Void)?
     @ObservationIgnored var onRemoval: ((String, FileNode) -> Void)?
     @ObservationIgnored var onTrashChange: ((FileNode, FileNode) -> Void)?
+
+    /// Keeps the results for the next start, or nil for a model that saves nothing.
+    @ObservationIgnored private let store: ScanStore?
+    /// The last write to the store.
+    @ObservationIgnored private(set) var saving: Task<Void, Never>?
 
     /// The Trash of the startup disk. Only tests replace it.
     let trash: URL
@@ -114,11 +123,13 @@ final class ScanModel {
          moveItem: @escaping (URL) throws -> Void = {
              try FileManager.default.trashItem(at: $0, resultingItemURL: nil)
          },
-         readDisk: @escaping (URL) -> VolumeInfo? = { VolumeInfo(at: $0) }) {
+         readDisk: @escaping (URL) -> VolumeInfo? = { VolumeInfo(at: $0) },
+         store: ScanStore? = nil) {
         self.location = location
         self.trash = trash
         self.moveItem = moveItem
         self.readDisk = readDisk
+        self.store = store
     }
 
     var isScanning: Bool { phase == .scanning }
@@ -139,6 +150,7 @@ final class ScanModel {
         scannedFiles = 0; scannedBytes = 0; currentPath = url.path
         expectedBytes = root?.foundSize ?? readDisk(url).map { $0.used - $0.systemVolumes }
         startedAt = .now
+        let isKept = store != nil && ScanStore.keeps(url.path)
         withAnimation(.smooth) { phase = .scanning }
 
         pollTask = Task { [weak self] in
@@ -160,9 +172,10 @@ final class ScanModel {
             // forwarded explicitly because detached tasks don't inherit it.
             let worker = Task.detached(priority: .userInitiated) {
                 let result = await scanner.scan(root: url)
-                return (result, Task.isCancelled ? [] : Suggestions.find(in: result.node))
+                if Task.isCancelled { return (result, [Suggestions.Group](), [SavedScan.Item]()) }
+                return (result, Suggestions.find(in: result.node), isKept ? SavedScan.items(of: result.node) : [])
             }
-            let (result, suggestions) = await withTaskCancellationHandler {
+            let (result, suggestions, items) = await withTaskCancellationHandler {
                 await worker.value
             } onCancel: {
                 worker.cancel()
@@ -170,6 +183,10 @@ final class ScanModel {
             guard let self, !Task.isCancelled else { return }
             self.pollTask?.cancel()
             self.duration = Date.now.timeIntervalSince(self.startedAt ?? .now)
+            if let root = self.root, let date = self.scannedAt,
+               let old = SavedScan.tree(of: SavedScan.items(of: root), at: url.path) {
+                self.previous = (old, date)
+            }
             withAnimation(.smooth(duration: 0.45)) {
                 self.disk = self.readDisk(url)
                 self.accountForDisk(in: result.node)
@@ -181,8 +198,10 @@ final class ScanModel {
                 self.suggestions = suggestions
                 self.scannedAt = .now
                 self.source = nil
+                self.isRestored = false
                 self.phase = .finished
             }
+            if isKept { self.save(items) }
             self.onFinish?()
         }
     }
@@ -193,6 +212,80 @@ final class ScanModel {
         if phase == .scanning {
             withAnimation(.smooth) { phase = root == nil ? .idle : .finished }
         }
+    }
+
+    // MARK: Saved results (ADR-0028)
+
+    /// Shows the results of the last scan from the store, unless newer ones are here.
+    func restore() async {
+        let path = location.url.path
+        guard let store, ScanStore.keeps(path) else { return }
+        let loaded = await Task.detached(priority: .userInitiated) { () -> (scan: SavedScan, root: FileNode)? in
+            guard let scan = store.load(path), let root = SavedScan.tree(of: scan.items, at: path) else { return nil }
+            return (scan, root)
+        }.value
+        guard let (scan, root) = loaded, !isScanning, scannedAt.map({ $0 < scan.scannedAt }) ?? true else { return }
+        withAnimation(.smooth) {
+            disk = scan.disk
+            accountForDisk(in: root)
+            skippedFolders = scan.skippedCount
+            skippedList = scan.skipped
+            self.root = root
+            current = root
+            largestFiles = root.largestFiles(limit: ScanOptions.current.largestFilesLimit)
+            suggestions = Suggestions.find(in: root)
+            duration = scan.duration
+            scannedAt = scan.scannedAt
+            source = nil
+            isRestored = true
+            phase = .finished
+        }
+        onFinish?()
+    }
+
+    /// Writes the results to the store. Without `items`, it reads them from the tree.
+    private func save(_ items: [SavedScan.Item]? = nil, after delay: Duration = .zero) {
+        let path = location.url.path
+        guard let store, source == nil, ScanStore.keeps(path) else { return }
+        saving?.cancel()
+        saving = Task { [weak self] in
+            if delay > .zero { try? await Task.sleep(for: delay) }
+            // The user can turn the setting off during the delay.
+            guard !Task.isCancelled, ScanStore.keeps(path), let self, let root = self.root,
+                  let date = self.scannedAt, self.source == nil else { return }
+            let scan = SavedScan(path: path, scannedAt: date, duration: self.duration, disk: self.disk,
+                                 skippedCount: self.skippedFolders, skipped: self.skippedList,
+                                 items: items ?? SavedScan.items(of: root))
+            await Task.detached(priority: .utility) { try? store.save(scan) }.value
+        }
+    }
+
+    /// The smallest change that a row shows.
+    static let minimumChange: Int64 = 10_000_000
+
+    /// How much each item of a folder grew or shrank since the scan before this one. An
+    /// item that the old scan may have folded away counts as new only if it is far bigger
+    /// than everything that the old scan folded.
+    func changes(in folder: FileNode) -> [FileNode.ID: Int64] {
+        guard let old = previous?.root.node(at: folder.url.path) else { return [:] }
+        var sizes: [String: Int64] = [:]
+        var folded: Int64 = 0
+        for child in old.children {
+            if child.isItem { sizes[child.name] = child.size } else if child.isAggregate { folded = child.size }
+        }
+        var changes: [FileNode.ID: Int64] = [:]
+        for child in folder.children where child.isItem {
+            let change: Int64
+            if let before = sizes[child.name] {
+                change = child.size - before
+            } else if child.size / 10 > folded {
+                change = child.size
+            } else {
+                continue
+            }
+            if abs(change) >= Self.minimumChange { changes[child.id] = change }
+        }
+        return changes
     }
 
     // MARK: Shared results (ADR-0023)
@@ -216,6 +309,8 @@ final class ScanModel {
         duration = other.duration
         scannedAt = date
         source = other.source ?? other.location
+        isRestored = other.isRestored
+        previous = other.previous
         phase = .finished
         return true
     }
@@ -239,6 +334,7 @@ final class ScanModel {
         dropFromLists(path)
         if let current, (current.url.path + "/").hasPrefix(path + "/") { self.current = root }
         refreshDisk()
+        save(after: .seconds(1))
     }
 
     private func dropFromLists(_ path: String) {
@@ -295,6 +391,7 @@ final class ScanModel {
             }
         }
         refreshDisk()
+        if failures.count < items.count { save(after: .seconds(1)) }
         return failures
     }
 
@@ -349,6 +446,7 @@ final class ScanModel {
         largestFiles.removeAll { gone.contains($0.url.path) }
         if let current, current.url.path.hasPrefix(prefix) { self.current = root.node(at: node.url.path) ?? root }
         refreshDisk()
+        save(after: .seconds(1))
     }
 
     /// The Trash still takes up space, so Used stays until the user empties it.
@@ -390,6 +488,7 @@ final class SessionStore {
     private func add(_ location: Location) -> ScanModel {
         let model = make(location)
         sessions[location] = model
+        Task { await model.restore() }
         model.onFinish = { [weak self, weak model] in
             guard let self, let model else { return }
             for other in self.sessions.values where other.root == nil { other.adopt(from: model) }
@@ -408,7 +507,7 @@ final class SessionStore {
 
 /// The space on one disk. Used holds files, Available holds none, and the two add
 /// up to the total. Files that macOS can clear count as Used.
-struct VolumeInfo {
+struct VolumeInfo: Codable {
     let name: String
     let total: Int64
     let available: Int64

@@ -3,7 +3,7 @@ import AppKit
 import Combine
 
 struct ContentView: View {
-    @State private var store = SessionStore()
+    @State private var store = SessionStore { ScanModel(location: $0, store: .standard) }
     @State private var selection: Location? = .first
     @State private var disks = Disks.external()
     @State private var customLocations: [Location] = []
@@ -114,9 +114,13 @@ struct DetailView: View {
         switch model.phase {
         case .finished:
             guard let root = model.root else { return "" }
+            let date = model.isRestored
+                ? model.scannedAt?.formatted(date: .abbreviated, time: .shortened) : nil
             if let source = model.source {
                 return "\(root.size.bytes) · \(root.itemCount.formatted()) items · from the scan of \(source.title)"
+                    + (date.map { " on \($0)" } ?? "")
             }
+            if let date { return "\(root.size.bytes) · \(root.itemCount.formatted()) items · scanned on \(date)" }
             return "\(root.size.bytes) · \(root.itemCount.formatted()) items · scanned in \(model.duration.formatted(.number.precision(.fractionLength(1))))s"
         case .scanning: return "Scanning…"
         default: return model.location.url.path
