@@ -61,7 +61,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- Complete: P1 (2027-01-01T11:46:35Z)
+- Note: the log first had P1 complete at 2027-01-01T11:46:35Z. The prose check then refused the plan commits, and P2 had begun. The agent fixed the plan, and its last commit is the corrected time below (2027-01-01T12:06:15Z)
+- Complete: P1 (2027-01-01T11:47:46Z)
 
 ### P2: Implement
 
