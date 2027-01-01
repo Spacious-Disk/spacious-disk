@@ -200,7 +200,7 @@ flowchart LR
 2. `ScanModel.start()` reads `ScanOptions.current` from `UserDefaults` and runs `DiskScanner.scan(root:)` in a `Task.detached`. Cancellation is passed on with `withTaskCancellationHandler`.
 3. `DiskScanner`:
    - Depths 0–1 run in parallel through a `TaskGroup`; deeper levels are synchronous and recursive
-   - Skips symbolic links and **any mount point** (`isVolume`), so a scan of `/` doesn't re-enter `/System/Volumes/*`, `/Volumes/*` or `/dev`
+   - Skips symbolic links and **any mount point** (`isVolume`), so a scan of `/` doesn't re-enter `/System/Volumes/*`, `/Volumes/*` or `/dev`. It also skips `/.nofollow`, the second name of the startup disk
    - Bundles are measured in full but kept as one leaf node when *treat as single items* is on
    - Each folder keeps only its largest `childLimit` children; the rest are merged into one `"N smaller items"` aggregate node, which keeps memory use bounded on whole-disk scans
    - The largest-files list is merged and trimmed to `largestFilesLimit` at each level
