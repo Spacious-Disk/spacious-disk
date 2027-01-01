@@ -34,7 +34,8 @@ macOS protects folders such as Mail and Safari. To scan them:
 
 ## Features
 
-- The sidebar lists common locations, Macintosh HD, and any folder you choose with ⌘O.
+- The app opens on your startup disk, so one click scans all of it.
+- The sidebar lists the startup disk, common locations, and any folder you choose with ⌘O.
 - A gauge shows the Used and Available space on the startup disk.
 - A scan of a whole disk accounts for all its Used space. For Macintosh HD, **macOS system volumes** holds the startup, swap, update, and Recovery files. **No permission or unidentified** holds the rest.
 - The scan measures allocated size, which is the space a file uses on disk. It shows live progress, and ⌘. stops it.
