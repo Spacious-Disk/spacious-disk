@@ -91,6 +91,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T22:14:39Z` |
+| End | `2027-01-01T22:16:16Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `97` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Docs edit pass: 1 cycle, inline, 3 files changed, prose-check exit 0 (2027-01-01T22:16:12Z)
+- Clean clone: swift test passes 111 of 111, and the bundle matches 15 of 15 facts (2027-01-01T22:16:16Z)
+- Complete: P3 (2027-01-01T22:16:16Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T22:16:16Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
