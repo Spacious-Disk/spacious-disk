@@ -41,7 +41,7 @@ macOS protects folders such as Mail and Safari. To scan them:
 - The scan measures allocated size, which is the space a file uses on disk. It shows live counts, and ⌘. stops it. A disk scan or a rescan also shows roughly how far it is.
 - The **Folders** view shows a ranked list and a ring chart of the top eight items. Double-click a folder to open it, and press ⌘↑ to go up one level.
 - Point at a chart segment to highlight its row, or at a row to highlight its segment. Click a segment to select its row.
-- The **Largest Files** view lists the biggest files anywhere in the scan.
+- The **Largest Files** view lists the biggest files anywhere in the scan. Filter them by name or folder, kind, and time since the last change.
 - The **Suggestions** view groups large items that people often remove, such as caches and old downloads. The app removes nothing by itself.
 - Select an item and press the spacebar to preview it with Quick Look. Press it again to close the preview.
 - Right-click an item to show it in Finder or move it to the Trash. After a move, the sizes update in place. A notice shows what the Trash holds, and **Open Trash** takes you to Finder to empty it.
@@ -70,6 +70,7 @@ src/spacious/
 │   ├── FileNode.swift       Observable tree node and LargeFile
 │   ├── Disks.swift          Connected disks for the sidebar
 │   ├── DiskScanner.swift    Concurrent directory walker
+│   ├── FileFilter.swift     Filter for the largest files
 │   └── ScanModel.swift      Per-location scan state, navigation, Trash
 ├── Settings/
 │   ├── AppSettings.swift    Keys, Appearance, ScanOptions

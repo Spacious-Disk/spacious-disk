@@ -95,6 +95,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
   - Ranked list with icon, name, percentage, size and a proportional bar
   - Double-click a folder to drill in; ⌘↑ or the breadcrumbs to go back
 - **Largest Files view:** a table of the biggest files and bundles anywhere in the scan (name, size bar, modified date, location), with a summary of the top 10 and the current selection
+  - A filter bar narrows the table by name or folder, kind, and age. It covers only the files that the scan kept
 
 ### Actions
 
@@ -217,6 +218,7 @@ flowchart LR
 | `Model/FileNode.swift` | `@Observable` tree node (weak `parent`, sorted `children`, `lineage`, `applyRemoval`); `LargeFile` struct |
 | `Model/Disks.swift` | `Disks`, which finds the disks for the sidebar (ADR-0026) |
 | `Model/DiskScanner.swift` | `ScanProgress` (NSLock) and `DiskScanner` |
+| `Model/FileFilter.swift` | `FileFilter`, which narrows the largest files by name, kind, and age (ADR-0027) |
 | `Model/ScanModel.swift` | `Location` enum, `ResultsMode`, `ScanModel` (phase, progress, navigation, Trash), `SessionStore`, `VolumeInfo` |
 | `Settings/AppSettings.swift` | `SettingsKey`, `Appearance` (with `apply()`), `ScanOptions` |
 | `Settings/SettingsView.swift` | General and Scanning tabs, `AppearanceTile`, `MiniWindow` |
@@ -329,6 +331,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Scan the startup disk. The ring fills up, and the percentage grows from 0. A first scan of a folder shows a spinning ring instead.
 - [ ] Move a test file to the Trash. A notice shows the size of the Trash, and **Open Trash** opens it in Finder. Empty the Trash and return to the app, and the notice goes away.
 - [ ] Connect an external disk. It appears in the sidebar, the gauge follows it, and a scan works. Eject it during a scan, and the app goes back to the startup disk.
+- [ ] Open **Largest Files** and set each part of the filter. The count and the table follow, and a hidden file leaves the selection. While you type, `⌘⌫` clears the text.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---

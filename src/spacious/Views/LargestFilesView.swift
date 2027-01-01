@@ -7,14 +7,18 @@ struct LargestFilesView: View {
     let requestTrash: ([(url: URL, size: Int64)]) -> Void
     @State private var selection = Set<LargeFile.ID>()
     @State private var preview: URL?
-
-    private var maxSize: Int64 { model.largestFiles.first?.size ?? 1 }
+    @State private var filter = FileFilter()
+    /// While the user types, ⌘⌫ belongs to the text field and not to the Trash.
+    @FocusState private var isTyping: Bool
 
     var body: some View {
+        let shown = filter.apply(to: model.largestFiles)
+        let maxSize = shown.first?.size ?? 1
         VStack(spacing: 12) {
             summary
+            filterBar(shown: shown.count)
 
-            Table(model.largestFiles, selection: $selection) {
+            Table(shown, selection: $selection) {
                 TableColumn("Name") { file in
                     HStack(spacing: 8) {
                         FileIcon(url: file.url).frame(width: 18, height: 18)
@@ -64,12 +68,49 @@ struct LargestFilesView: View {
                 model.reveal(files(for: ids).map(\.url))
             }
             .onDeleteCommand(perform: trashSelection)
-            .menuTrash(isOn: !files(for: selection).isEmpty, perform: trashSelection)
+            .menuTrash(isOn: !isTyping && !files(for: selection).isEmpty, perform: trashSelection)
             .quickLook($preview, items: files(for: selection).map(\.url))
             .scrollContentBackground(.hidden)
+            .overlay {
+                if shown.isEmpty, filter.isOn {
+                    ContentUnavailableView("No Matching Files", systemImage: "line.3.horizontal.decrease.circle",
+                                           description: Text("The filter covers the largest files of this scan."))
+                }
+            }
             .clipShape(.rect(cornerRadius: 18))
             .glassCard()
         }
+    }
+
+    private func filterBar(shown: Int) -> some View {
+        HStack(spacing: 10) {
+            TextField("Name or folder", text: $filter.text)
+                .textFieldStyle(.roundedBorder)
+                .focused($isTyping)
+                .frame(maxWidth: 220)
+            Picker("Kind", selection: $filter.kind) {
+                ForEach(FileFilter.Kind.allCases) { Text($0.rawValue).tag($0) }
+            }
+            Picker("Age", selection: $filter.age) {
+                ForEach(FileFilter.Age.allCases) { Text($0.rawValue).tag($0) }
+            }
+            Spacer(minLength: 0)
+            Text("\(shown.formatted()) of \(model.largestFiles.count.formatted())")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+                .help("The filter covers the largest files of this scan. Settings holds their number.")
+            if filter.isOn {
+                Button("Clear Filter", systemImage: "xmark.circle.fill") { filter = FileFilter() }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.secondary)
+                    .help("Clear the filter")
+            }
+        }
+        .labelsHidden()
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.horizontal, 4)
     }
 
     private var summary: some View {
@@ -104,6 +145,6 @@ struct LargestFilesView: View {
     }
 
     private func files(for ids: Set<LargeFile.ID>) -> [LargeFile] {
-        model.largestFiles.filter { ids.contains($0.id) }
+        filter.apply(to: model.largestFiles, selection: ids)
     }
 }
