@@ -90,7 +90,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 
 - **Folders view:**
   - Breadcrumb bar with the folder's total size and item count, or Used and Available for a disk
-  - Ring chart of the top eight children, "Unknown" for a disk, and "Everything else"
+  - Ring chart of the top eight children, "macOS system volumes" and "No permission or unidentified" for a disk, and "Everything else"
   - Point at a segment to highlight its row, click to select it, or double-click to open it
   - Ranked list with icon, name, percentage, size and a proportional bar
   - Double-click a folder to drill in; ⌘↑ or the breadcrumbs to go back
@@ -141,7 +141,8 @@ Muted, desaturated hues. Each colour has a lighter dark-mode version so contrast
 | Terracotta | `#C47B5A` | `#E09A7C` |
 | Olive | `#8E9B5A` | `#B0BC7C` |
 | Other / aggregate | `#A9ADB5` | `#6B7079` |
-| Unknown | `#7C818B` | `#9AA0AB` |
+| No permission or unidentified | `#7C818B` | `#9AA0AB` |
+| macOS system volumes | `#566273` | `#B9C3D3` |
 | Accent (tint) | `#4F8A8B` | `#7DBFC0` |
 | Backdrop gradient | `#F6F7F9` → `#ECEFF3` | `#1C1E22` → `#16181B` |
 
@@ -265,8 +266,8 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 ### Known limitations
 
 - The first name of a hard-linked file carries its size, and the other names show 0. The scan reads folders in parallel, so that name can change between scans.
-- Time Machine local snapshots have no item of their own. A disk scan counts them in Unknown
-- If files share space, the found files can add up to more than Used. The app then shows their sum and no Unknown item
+- Time Machine local snapshots have no item of their own. A disk scan counts them in "No permission or unidentified"
+- If files share space, the found files can add up to more than Used. The app then shows their sum and neither of the two special items
 - Not sandboxed, so not ready for the Mac App Store (would need security-scoped bookmarks)
 - The scan counts folders it can't read but doesn't list them. The `.failed` phase exists but is never set.
 
@@ -317,7 +318,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Select an item and press `⌘⌫`. The app asks to move it to the Trash.
 - [ ] Open the File and View menus before, during, and after a scan. The right commands are on, and each shortcut works.
 - [ ] Without Full Disk Access, scan Home. A notice shows how many folders the scan skipped. Its button opens the Full Disk Access settings.
-- [ ] Scan Macintosh HD. The total matches Used in the sidebar, and the Unknown item shrinks after the app gets Full Disk Access.
+- [ ] Scan Macintosh HD. The total matches Used in the sidebar, and "No permission or unidentified" shrinks after the app gets Full Disk Access.
 - [ ] Watch Activity Monitor during that scan. The memory use stays reasonable.
 - [ ] Turn on Reduce Motion in System Settings while the app runs. Nothing slides, grows, or spins, and a scan still shows its progress.
 - [ ] Scan Home without Full Disk Access. The sidebar, the chart, and the list with its scrollbar all stay in the window, also at the smallest size.

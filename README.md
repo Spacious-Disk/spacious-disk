@@ -36,7 +36,7 @@ macOS protects folders such as Mail and Safari. To scan them:
 
 - The sidebar lists common locations, Macintosh HD, and any folder you choose with ⌘O.
 - A gauge shows the Used and Available space on the startup disk.
-- A scan of a whole disk accounts for all its Used space. An **Unknown** item holds the part that the scan can't identify.
+- A scan of a whole disk accounts for all its Used space. For Macintosh HD, **macOS system volumes** holds the startup, swap, update, and Recovery files. **No permission or unidentified** holds the rest.
 - The scan measures allocated size, which is the space a file uses on disk. It shows live progress, and ⌘. stops it.
 - The **Folders** view shows a ranked list and a ring chart of the top eight items. Double-click a folder to open it, and press ⌘↑ to go up one level.
 - Point at a chart segment to highlight its row, or at a row to highlight its segment. Click a segment to select its row.
@@ -83,8 +83,8 @@ The [architecture page](docs/architecture.md) explains the parts of the app. The
 ## Known limitations
 
 - A hard-linked file adds its size once. If you move that name to the Trash, the total of a folder scan drops until the next scan. The other names still use the space.
-- Time Machine local snapshots and protected folders count towards **Unknown** in a disk scan. A folder scan leaves them out.
-- Volumes can share the space of one disk. **Used** then covers them all, and **Unknown** holds the files on the other volumes.
+- Time Machine local snapshots and protected folders count towards **No permission or unidentified** in a disk scan. A folder scan leaves them out.
+- Volumes can share the space of one disk. **Used** then covers them all. Files on a volume that you added count towards **No permission or unidentified**.
 - **Available** can be lower than the figure in Finder, which also counts files that macOS can clear.
 - The app has no sandbox, so the Mac App Store would not accept it.
 
