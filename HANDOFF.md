@@ -223,7 +223,7 @@ flowchart LR
 | `Views/ContentView.swift` | Split view, toolbar, folder picker, `DetailView` phase switch |
 | `Views/SidebarView.swift` | Locations list, Scan Folder button, `VolumeGauge` |
 | `Views/WelcomeView.swift` | Welcome screen |
-| `Views/AccessNotice.swift` | `FullDiskAccessNotice` and `SkippedFoldersNotice` |
+| `Views/AccessNotice.swift` | `FullDiskAccessNotice`, `SkippedFoldersNotice`, and the list of skipped folders |
 | `Views/ScanningView.swift` | Progress ring and live counters |
 | `Views/ResultsView.swift` | Mode picker, Trash confirmation and error alert, `FolderBrowser`, `Breadcrumbs` |
 | `Views/UsageChart.swift` | Swift Charts `SectorMark` ring, centre label, legend |
@@ -269,7 +269,7 @@ The first build found one error. `Section` in `SettingsView.swift` took a title 
 - Time Machine local snapshots have no item of their own. A disk scan counts them in "No permission or unidentified"
 - If files share space, the found files can add up to more than Used. The app then shows their sum and neither of the two special items
 - Not sandboxed, so not ready for the Mac App Store (would need security-scoped bookmarks)
-- The scan counts folders it can't read but doesn't list them. The `.failed` phase exists but is never set.
+- The list of skipped folders stops at 5,000. The `.failed` phase exists but is never set.
 
 ### Suggested refinements (priority order)
 
@@ -323,6 +323,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Turn on Reduce Motion in System Settings while the app runs. Nothing slides, grows, or spins, and a scan still shows its progress.
 - [ ] Scan Home without Full Disk Access. The sidebar, the chart, and the list with its scrollbar all stay in the window, also at the smallest size.
 - [ ] Open a new window. The startup disk comes first in the sidebar, has its Finder name, and waits for a click on **Scan**.
+- [ ] Scan the startup disk and choose **Show Folders** in the notice. The list shows both groups, and **Show in Finder** works from a right-click.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---

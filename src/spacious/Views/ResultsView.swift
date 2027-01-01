@@ -16,7 +16,9 @@ struct ResultsView: View {
             .labelsHidden()
             .frame(width: 380)
 
-            SkippedFoldersNotice(count: model.skippedFolders, hasUnknown: model.root?.children.contains(where: \.isUnknown) ?? false)
+            SkippedFoldersNotice(count: model.skippedFolders, folders: model.skippedList,
+                                 hasUnknown: model.root?.children.contains(where: \.isUnknown) ?? false,
+                                 reveal: { model.reveal([$0]) })
 
             Group {
                 switch model.mode {

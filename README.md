@@ -45,7 +45,7 @@ macOS protects folders such as Mail and Safari. To scan them:
 - The **Suggestions** view groups large items that people often remove, such as caches and old downloads. The app removes nothing by itself.
 - Select an item and press the spacebar to preview it with Quick Look. Press it again to close the preview.
 - Right-click an item to show it in Finder or move it to the Trash. After a move, the sizes update in place.
-- If the scan can't read some folders, a notice shows how many. Its button opens the Full Disk Access settings.
+- If the scan can't read some folders, a notice shows how many. **Show Folders** lists them, and **Open Settings** opens the Full Disk Access settings.
 - The **File** and **View** menus hold every command and its shortcut. For example, ⌘R scans, ⌘1 to ⌘3 switch views, and ⌘⌫ moves the selection to the Trash.
 - If you turn on **Reduce Motion** in System Settings, the app shows each change without movement.
 - Each window keeps the results for each location until you close it.

@@ -36,7 +36,7 @@ flowchart LR
 6. `Suggestions` searches the finished tree for five kinds of large item. ADR-0013 lists the rules.
 7. For a whole disk, `ScanModel` sets the total to Used. One item holds the macOS volumes, and another fills the gap (ADR-0017, ADR-0020).
 
-If a folder refuses a read, the scan gives it size 0 and adds one to the count in `ScanProgress`. If the count is above 0, the results show a notice.
+If a folder refuses a read, the scan gives it size 0. `ScanProgress` keeps its path and the reason (ADR-0022). The results then show a notice.
 
 ## Chart and list
 

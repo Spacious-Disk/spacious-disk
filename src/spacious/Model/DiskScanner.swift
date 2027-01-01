@@ -1,5 +1,20 @@
 import Foundation
 
+/// One folder that the scan could not read.
+struct SkippedFolder: Identifiable, Hashable, Sendable {
+    let path: String
+    /// True if the privacy rules of macOS closed the folder. Full Disk Access opens most of
+    /// these. Any other folder belongs to the system or to another user (ADR-0022).
+    let isPrivacyBlock: Bool
+    var id: String { path }
+
+    init(path: String, reason: NSError) {
+        self.path = path
+        let cause = reason.userInfo[NSUnderlyingErrorKey] as? NSError
+        isPrivacyBlock = cause?.domain == NSPOSIXErrorDomain && cause?.code == Int(EPERM)
+    }
+}
+
 /// Thread-safe running totals the UI polls while a scan is in progress.
 final class ScanProgress: @unchecked Sendable {
     private let lock = NSLock()
@@ -7,6 +22,9 @@ final class ScanProgress: @unchecked Sendable {
     private var bytes: Int64 = 0
     private var current = ""
     private var skipped = 0
+    private var skippedFolders: [SkippedFolder] = []
+    /// The list stops here. The count goes on.
+    static let skippedLimit = 5_000
 
     func record(files: Int, bytes: Int64, current: String) {
         lock.lock(); defer { lock.unlock() }
@@ -15,10 +33,16 @@ final class ScanProgress: @unchecked Sendable {
         self.current = current
     }
 
-    /// Counts one folder that refused a read.
-    func recordSkippedFolder() {
+    /// Counts one folder that refused a read, and keeps its path.
+    func recordSkipped(_ folder: SkippedFolder) {
         lock.lock(); defer { lock.unlock() }
         skipped += 1
+        if skippedFolders.count < Self.skippedLimit { skippedFolders.append(folder) }
+    }
+
+    var skippedList: [SkippedFolder] {
+        lock.lock(); defer { lock.unlock() }
+        return skippedFolders
     }
 
     var snapshot: (files: Int, bytes: Int64, current: String, skipped: Int) {
@@ -258,7 +282,7 @@ struct DiskScanner: Sendable {
             // A folder that vanished during the scan holds nothing to count.
             let reason = error as NSError
             let vanished = reason.domain == NSCocoaErrorDomain && reason.code == NSFileReadNoSuchFileError
-            if !vanished { progress.recordSkippedFolder() }
+            if !vanished { progress.recordSkipped(SkippedFolder(path: url.path, reason: reason)) }
             return []
         }
     }
