@@ -32,7 +32,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 18 | 0000020-disk-first | Start on the startup disk | The app opens on the startup disk, and the sidebar lists it first | shipped | [#23](https://github.com/Spacious-Disk/spacious-disk/pull/23) |
 | 19 | 0000021-skipped-folders | List the skipped folders | The results name the folders that the scan could not read | shipped | [#24](https://github.com/Spacious-Disk/spacious-disk/pull/24) |
 | 20 | 0000022-reuse-scan | Reuse a disk scan for its folders | After a disk scan, Home and the other locations show results at once | shipped | [#25](https://github.com/Spacious-Disk/spacious-disk/pull/25) |
-| 21 | 0000023-scan-progress | Show how far a scan is | A disk scan shows an approximate percentage | planned | - |
+| 21 | 0000023-scan-progress | Show how far a scan is | A disk scan shows an approximate percentage | active | - |
 | 22 | 0000024-trash-size | Show what the Trash holds | The results show the size of the Trash and open it in Finder | planned | - |
 | 23 | 0000025-external-disks | List external disks | The sidebar lists each connected disk | planned | - |
 | 24 | 0000026-file-filter | Filter the largest files | The user finds large files by name, kind, and age | planned | - |
@@ -88,3 +88,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-01T21:47:44Z: 0000021-skipped-folders set to shipped (PR 24 squashed into main).
 - 2027-01-01T21:47:45Z: 0000022-reuse-scan set to active (first planned row).
 - 2027-01-01T21:52:24Z: 0000022-reuse-scan set to shipped (PR 25 squashed into main).
+- 2027-01-01T21:52:25Z: 0000023-scan-progress set to active (first planned row).
