@@ -28,6 +28,7 @@
 | [ADR-0020](adr/0020-system-volumes.md) | Show the macOS system volumes as one item | accepted |
 | [ADR-0021](adr/0021-disk-first.md) | Open on the startup disk | accepted |
 | [ADR-0022](adr/0022-skipped-folders.md) | Name the skipped folders in two groups | accepted |
+| [ADR-0023](adr/0023-reuse-scan.md) | Share one tree between locations | accepted |
 
 ## Status key
 

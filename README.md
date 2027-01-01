@@ -48,7 +48,7 @@ macOS protects folders such as Mail and Safari. To scan them:
 - If the scan can't read some folders, a notice shows how many. **Show Folders** lists them, and **Open Settings** opens the Full Disk Access settings.
 - The **File** and **View** menus hold every command and its shortcut. For example, ⌘R scans, ⌘1 to ⌘3 switch views, and ⌘⌫ moves the selection to the Trash.
 - If you turn on **Reduce Motion** in System Settings, the app shows each change without movement.
-- Each window keeps the results for each location until you close it.
+- Each window keeps the results for each location until you close it. After a disk scan, Home and the other locations show their part of it at once.
 
 ## Settings
 

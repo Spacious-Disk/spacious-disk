@@ -78,6 +78,10 @@ final class ScanModel {
     /// Used and Available, if the location is a whole disk.
     private(set) var disk: VolumeInfo?
     private(set) var startedAt: Date?
+    /// When the scan behind these results ended.
+    private(set) var scannedAt: Date?
+    /// The location whose scan gave these results, if it isn't this one (ADR-0023).
+    private(set) var source: Location?
     private(set) var duration: TimeInterval = 0
     var mode: ResultsMode = .folders
     /// Direction of the last navigation, used to pick the push transition edge.
@@ -85,6 +89,10 @@ final class ScanModel {
 
     @ObservationIgnored private var scanTask: Task<Void, Never>?
     @ObservationIgnored private var pollTask: Task<Void, Never>?
+
+    /// Tell the other locations about a finished scan, and about an item that left a tree.
+    @ObservationIgnored var onFinish: (() -> Void)?
+    @ObservationIgnored var onRemoval: ((String, FileNode) -> Void)?
 
     /// Sends one item to the Trash. Only tests replace it (ADR-0007).
     @ObservationIgnored private let moveItem: (URL) throws -> Void
@@ -150,8 +158,11 @@ final class ScanModel {
                 self.current = result.node
                 self.largestFiles = result.largest
                 self.suggestions = suggestions
+                self.scannedAt = .now
+                self.source = nil
                 self.phase = .finished
             }
+            self.onFinish?()
         }
     }
 
@@ -163,7 +174,67 @@ final class ScanModel {
         }
     }
 
+    // MARK: Shared results (ADR-0023)
+
+    /// Shows a part of the results of a wider scan, if that scan is newer. Both models
+    /// then hold the same nodes. Returns false if the scan doesn't cover this location.
+    @discardableResult
+    func adopt(from other: ScanModel) -> Bool {
+        let path = location.url.path
+        guard other !== self, !isScanning, other.phase == .finished, let date = other.scannedAt,
+              scannedAt.map({ $0 < date }) ?? true,
+              let top = other.root, let node = top.node(at: path), node !== top, node.isDirectory,
+              !other.skippedList.contains(where: { $0.path == path }) else { return false }
+        root = node
+        current = node
+        largestFiles = node.largestFiles(limit: ScanOptions.current.largestFilesLimit)
+        suggestions = Suggestions.find(in: node)
+        skippedList = other.skippedList.filter { $0.path.hasPrefix(path + "/") }
+        skippedFolders = skippedList.count
+        disk = nil
+        duration = other.duration
+        scannedAt = date
+        source = other.source ?? other.location
+        phase = .finished
+        return true
+    }
+
+    /// Updates the lists after another model took an item out of the tree that both share.
+    func followRemoval(of path: String, in top: FileNode) {
+        guard let root, root.lineage.first === top else { return }
+        if (root.url.path + "/").hasPrefix(path + "/") {
+            // The folder of this location is gone, so there is nothing to show.
+            self.root = nil
+            current = nil
+            largestFiles = []
+            suggestions = []
+            skippedList = []
+            skippedFolders = 0
+            scannedAt = nil
+            source = nil
+            if !isScanning { phase = .idle }
+            return
+        }
+        dropFromLists(path)
+        if let current, (current.url.path + "/").hasPrefix(path + "/") { self.current = root }
+        refreshDisk()
+    }
+
+    private func dropFromLists(_ path: String) {
+        largestFiles.removeAll { $0.url.path == path || $0.url.path.hasPrefix(path + "/") }
+        suggestions = Suggestions.removing(path, from: suggestions)
+    }
+
     // MARK: Navigation
+
+    /// False at the folder of this location, even if the tree goes further up.
+    var canGoUp: Bool { current?.parent != nil && current?.id != root?.id }
+
+    /// The folders from the folder of this location down to `node`.
+    func lineage(of node: FileNode) -> [FileNode] {
+        let all = node.lineage
+        return Array(all.drop { $0.id != root?.id })
+    }
 
     func open(_ node: FileNode) {
         guard node.canOpen else { return }
@@ -172,7 +243,7 @@ final class ScanModel {
     }
 
     func goUp() {
-        guard let parent = current?.parent else { return }
+        guard canGoUp, let parent = current?.parent else { return }
         forward = false
         withAnimation(.smooth(duration: 0.35)) { current = parent }
     }
@@ -191,23 +262,28 @@ final class ScanModel {
                 try moveItem(item.url)
                 let path = item.url.path
                 withAnimation(.smooth) {
-                    root?.applyRemoval(ofPath: path, bytes: item.size)
-                    largestFiles.removeAll { $0.url.path == path || $0.url.path.hasPrefix(path + "/") }
-                    suggestions = Suggestions.removing(path, from: suggestions)
+                    // The tree can belong to a wider scan, so start at its top.
+                    let top = root?.lineage.first
+                    top?.applyRemoval(ofPath: path, bytes: item.size)
+                    dropFromLists(path)
+                    if let top { onRemoval?(path, top) }
                 }
             } catch {
                 failures.append("\(item.url.lastPathComponent): \(error.localizedDescription)")
             }
         }
-        // The Trash still takes up space, so Used stays until the user empties it.
-        // If the disk is gone, the last figures stay.
-        if let root, let last = disk {
-            withAnimation(.smooth) {
-                disk = readDisk(location.url) ?? last
-                accountForDisk(in: root)
-            }
-        }
+        refreshDisk()
         return failures
+    }
+
+    /// The Trash still takes up space, so Used stays until the user empties it.
+    /// If the disk is gone, the last figures stay.
+    private func refreshDisk() {
+        guard let root, let last = disk else { return }
+        withAnimation(.smooth) {
+            disk = readDisk(location.url) ?? last
+            accountForDisk(in: root)
+        }
     }
 
     private func accountForDisk(in root: FileNode) {
@@ -215,15 +291,33 @@ final class ScanModel {
     }
 }
 
-/// Keeps one ScanModel per sidebar location so results survive switching.
+/// Keeps one ScanModel per sidebar location so results survive switching. A location
+/// inside a finished scan shows a part of that scan (ADR-0023).
 @MainActor
 final class SessionStore {
     private var sessions: [Location: ScanModel] = [:]
+    private let make: @MainActor (Location) -> ScanModel
+
+    init(make: @escaping @MainActor (Location) -> ScanModel = { ScanModel(location: $0) }) { self.make = make }
 
     func session(for location: Location) -> ScanModel {
-        if let existing = sessions[location] { return existing }
-        let model = ScanModel(location: location)
+        let model = sessions[location] ?? add(location)
+        let newestFirst = sessions.values.sorted { ($0.scannedAt ?? .distantPast) > ($1.scannedAt ?? .distantPast) }
+        for other in newestFirst where model.adopt(from: other) { break }
+        return model
+    }
+
+    private func add(_ location: Location) -> ScanModel {
+        let model = make(location)
         sessions[location] = model
+        model.onFinish = { [weak self, weak model] in
+            guard let self, let model else { return }
+            for other in self.sessions.values where other.root == nil { other.adopt(from: model) }
+        }
+        model.onRemoval = { [weak self, weak model] path, top in
+            guard let self else { return }
+            for other in self.sessions.values where other !== model { other.followRemoval(of: path, in: top) }
+        }
         return model
     }
 }

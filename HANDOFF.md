@@ -84,7 +84,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 - **Disk gauge:** startup-disk bar with Used and Available at the foot of the sidebar, refreshed every 30 seconds
 - **Welcome screen:** shown for each location until it is scanned. It has a large "Scan" button and, for the startup disk, a Full Disk Access hint with a button that opens System Settings.
 - **Scanning screen:** spinning ring, live byte and file counts, current path, Stop button
-- **Results are kept per location**, so switching sidebar items doesn't lose a scan
+- **Results are kept per location**, so switching sidebar items doesn't lose a scan. A location inside a newer finished scan shows its part of that scan, and the subtitle names the source
 
 ### Results
 
@@ -197,7 +197,7 @@ flowchart LR
 
 ### Data flow
 
-1. `ContentView` keeps the sidebar `selection`. `SessionStore` returns (or creates) a `ScanModel` for that `Location`.
+1. `ContentView` keeps the sidebar `selection`. `SessionStore` returns (or creates) a `ScanModel` for that `Location`. If a newer scan covers the location, the model shares its nodes (ADR-0023).
 2. `ScanModel.start()` reads `ScanOptions.current` from `UserDefaults` and runs `DiskScanner.scan(root:)` in a `Task.detached`. Cancellation is passed on with `withTaskCancellationHandler`.
 3. `DiskScanner`:
    - Depths 0–1 run in parallel through a `TaskGroup`; deeper levels are synchronous and recursive
@@ -324,6 +324,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Scan Home without Full Disk Access. The sidebar, the chart, and the list with its scrollbar all stay in the window, also at the smallest size.
 - [ ] Open a new window. The startup disk comes first in the sidebar, has its Finder name, and waits for a click on **Scan**.
 - [ ] Scan the startup disk and choose **Show Folders** in the notice. The list shows both groups, and **Show in Finder** works from a right-click.
+- [ ] Scan the startup disk, and then choose **Home**. The results appear at once, and the subtitle names the disk scan. A move to the Trash changes both.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---
