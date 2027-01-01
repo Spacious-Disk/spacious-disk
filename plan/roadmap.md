@@ -37,6 +37,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 23 | 0000025-external-disks | List external disks | The sidebar lists each connected disk | shipped | [#28](https://github.com/Spacious-Disk/spacious-disk/pull/28) |
 | 24 | 0000026-file-filter | Filter the largest files | The user finds large files by name, kind, and age | shipped | [#29](https://github.com/Spacious-Disk/spacious-disk/pull/29) |
 | 25 | 0000027-saved-scans | Remember the last scan | Results survive a restart, and a new scan shows what changed | shipped | [#30](https://github.com/Spacious-Disk/spacious-disk/pull/30) |
+| 26 | 0000028-progress-finish | Finish the progress ring | The ring of a scan ends full and never spins again | planned | - |
 
 ## Change log
 
@@ -98,3 +99,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-01T22:36:06Z: 0000026-file-filter set to shipped (PR 29 squashed into main).
 - 2027-01-01T22:36:07Z: 0000027-saved-scans set to active (first planned row).
 - 2027-01-01T22:58:28Z: 0000027-saved-scans set to shipped (PR 30 squashed into main).
+- 2027-01-01T22:58:30Z: 0000028-progress-finish added (a rendered picture showed the flaw in 0000023).
