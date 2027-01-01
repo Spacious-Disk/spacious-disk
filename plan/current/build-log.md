@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-01T14:15:24Z)
+- Track: light (one more item in the results of a disk scan) (2027-01-01T14:15:25Z)
+- Baseline: swift test passes 79 of 79 in CI on this tree (2027-01-01T14:15:25Z)
+- Version: 0.17.0 (minor bump from 0.16.0) (2027-01-01T14:15:25Z)
+- Backlog pickup: none for this feature (2027-01-01T14:15:25Z)
+- P0 exchange (expected behaviour): Q: what does a scan of Macintosh HD show? / A: One item for the macOS system volumes, and one for the space that stays unidentified (2027-01-01T14:15:26Z)
+- P0 exchange (edge case): Q: what if the found files leave a gap smaller than the volumes? / A: The volumes item shrinks to the gap, so the items still add up to Used (2027-01-01T14:15:26Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests check both items with made-up volumes, and the sizes match `diskutil` on this Mac (2027-01-01T14:15:26Z)
+- P0 exchange (version bump): Q: which version? / A: 0.17.0 (2027-01-01T14:15:26Z)
+- Design confirmed: agent (2027-01-01T14:15:28Z)
