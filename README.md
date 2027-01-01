@@ -38,7 +38,7 @@ macOS protects folders such as Mail and Safari. To scan them:
 - The sidebar lists the startup disk, each connected disk that you can change, common locations, and any folder you choose with ⌘O.
 - A gauge shows the Used and Available space on the selected disk. For a folder, it shows the startup disk.
 - A scan of a whole disk accounts for all its Used space. For Macintosh HD, **macOS system volumes** holds the startup, swap, update, and Recovery files. **No permission or unidentified** holds the rest.
-- The scan measures allocated size, which is the space a file uses on disk. It shows live counts, and ⌘. stops it. A disk scan or a rescan also shows roughly how far it is.
+- The scan measures allocated size, which is the space a file uses on disk. It shows live counts, and ⌘. stops it. A disk scan or a rescan also shows roughly how far it is, and its ring ends full.
 - The **Folders** view shows a ranked list and a ring chart of the top eight items. Double-click a folder to open it, and press ⌘↑ to go up one level.
 - Point at a chart segment to highlight its row, or at a row to highlight its segment. Click a segment to select its row.
 - The **Largest Files** view lists the biggest files anywhere in the scan. Filter them by name or folder, kind, and time since the last change.

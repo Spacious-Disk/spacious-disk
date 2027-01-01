@@ -34,6 +34,7 @@
 | [ADR-0026](adr/0026-external-disks.md) | List local disks that the user can change | accepted |
 | [ADR-0027](adr/0027-file-filter.md) | Filter only the files that the scan kept | accepted |
 | [ADR-0028](adr/0028-saved-scans.md) | Save the last scan of each location | accepted |
+| [ADR-0029](adr/0029-progress-finish.md) | Show a full ring when the scan ends | accepted |
 
 ## Status key
 
