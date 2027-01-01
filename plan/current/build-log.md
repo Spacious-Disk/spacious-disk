@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-01T21:42:05Z)
+- Track: light (one more detail on a notice that exists) (2027-01-01T21:42:05Z)
+- Baseline: swift test passes 86 of 86 in CI on this tree (2027-01-01T21:42:06Z)
+- Version: 0.19.0 (minor bump from 0.18.0) (2027-01-01T21:42:06Z)
+- Backlog pickup: none for this feature (2027-01-01T21:42:06Z)
+- P0 exchange (expected behaviour): Q: what does the user see? / A: A button on the notice opens a list of the folders, in two groups (2027-01-01T21:42:06Z)
+- P0 exchange (edge case): Q: what if a scan skips a huge number of folders? / A: The app counts them all and lists the first 5,000 (2027-01-01T21:42:07Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests lock folders in a temporary folder and check their paths and their group (2027-01-01T21:42:07Z)
+- P0 exchange (version bump): Q: which version? / A: 0.19.0 (2027-01-01T21:42:07Z)
+- Design confirmed: agent (2027-01-01T21:42:08Z)
