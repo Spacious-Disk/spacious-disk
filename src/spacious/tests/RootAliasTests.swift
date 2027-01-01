@@ -14,6 +14,8 @@ struct RootAliasTests {
         let entries = try FileManager.default.contentsOfDirectory(at: Self.root, includingPropertiesForKeys: nil)
         let repeats = entries.filter { DiskScanner.isSameFolder($0, Self.root) }
         #expect(repeats.map(\.lastPathComponent) == [".nofollow"])
+        // The scan builds the path again from the name.
+        #expect(DiskScanner.isSameFolder(Self.root.appendingPathComponent(".nofollow", isDirectory: true), Self.root))
     }
 
     @Test("Two paths to one folder are the same folder", .enabled(if: hasAlias))
