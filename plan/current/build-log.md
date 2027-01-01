@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-01T21:47:47Z)
+- Track: light (the results exist in memory, and other locations read them) (2027-01-01T21:47:47Z)
+- Baseline: swift test passes 89 of 89 in CI on this tree (2027-01-01T21:47:48Z)
+- Version: 0.20.0 (minor bump from 0.19.0) (2027-01-01T21:47:48Z)
+- Backlog pickup: none for this feature (2027-01-01T21:47:48Z)
+- P0 exchange (expected behaviour): Q: what does Home show after a disk scan? / A: The results for Home at once, with a note that they come from the disk scan (2027-01-01T21:47:48Z)
+- P0 exchange (edge case): Q: what if the user moves a file to the Trash in Home? / A: The disk scan loses the same file, because both show one tree (2027-01-01T21:47:49Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests scan a temporary folder and open a folder inside it as its own location (2027-01-01T21:47:49Z)
+- P0 exchange (version bump): Q: which version? / A: 0.20.0 (2027-01-01T21:47:49Z)
+- Design confirmed: agent (2027-01-01T21:47:50Z)
