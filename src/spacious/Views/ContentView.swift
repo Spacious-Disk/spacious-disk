@@ -3,7 +3,7 @@ import AppKit
 
 struct ContentView: View {
     @State private var store = SessionStore()
-    @State private var selection: Location? = .home
+    @State private var selection: Location? = .first
     @State private var customLocations: [Location] = []
     @State private var model: ScanModel?
 

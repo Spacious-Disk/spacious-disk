@@ -8,6 +8,8 @@ enum Location: Hashable, Identifiable {
     var id: String { url.path }
 
     static let standard: [Location] = [.home, .downloads, .documents, .desktop, .applications]
+    /// The location that a new window shows (ADR-0021).
+    static let first: Location = .startupDisk
 
     var url: URL {
         let fm = FileManager.default
@@ -29,7 +31,7 @@ enum Location: Hashable, Identifiable {
         case .documents: "Documents"
         case .desktop: "Desktop"
         case .applications: "Applications"
-        case .startupDisk: "Macintosh HD"
+        case .startupDisk: VolumeInfo.startupName
         case .custom(let url): url.lastPathComponent
         }
     }
@@ -235,6 +237,8 @@ struct VolumeInfo {
     var fraction: Double { total > 0 ? Double(used) / Double(total) : 0 }
 
     static func startupDisk() -> VolumeInfo? { VolumeInfo(at: URL(fileURLWithPath: "/")) }
+    /// The name of the startup disk in Finder. The app reads it once.
+    static let startupName = startupDisk()?.name ?? "Macintosh HD"
 }
 
 extension VolumeInfo {
