@@ -28,7 +28,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 14 | 0000016-disk-total | Account for the whole disk | A disk scan shows Used and Available, and an item for the space it can't identify | shipped | [#15](https://github.com/Spacious-Disk/spacious-disk/pull/15) |
 | 15 | 0000017-root-alias | Count the startup disk once | A scan of Macintosh HD skips the second name of the disk, so the total matches Used | shipped | [#17](https://github.com/Spacious-Disk/spacious-disk/pull/17) |
 | 16 | 0000018-scan-memory | Lower the memory use of large scans | A scan of Macintosh HD uses less than half the memory it used before | shipped | [#19](https://github.com/Spacious-Disk/spacious-disk/pull/19) |
-| 17 | 0000019-system-volumes | Name the space of the macOS volumes | A scan of Macintosh HD shows the macOS system volumes apart from the space it can't identify | active | - |
+| 17 | 0000019-system-volumes | Name the space of the macOS volumes | A scan of Macintosh HD shows the macOS system volumes apart from the space it can't identify | shipped | [#21](https://github.com/Spacious-Disk/spacious-disk/pull/21) |
 
 ## Change log
 
@@ -72,3 +72,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-01T12:09:07Z: 0000018-scan-memory set to shipped (PR 19 squashed into main).
 - 2027-01-01T14:15:21Z: 0000019-system-volumes added (the human asked what Unknown holds and approved the change).
 - 2027-01-01T14:15:22Z: 0000019-system-volumes set to active (first planned row).
+- 2027-01-01T14:25:14Z: 0000019-system-volumes set to shipped (PR 21 squashed into main).
