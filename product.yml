@@ -1,8 +1,8 @@
 # product.yml: product-level version manifest.
 id: "spacious-disk"
 name: "Spacious Disk"
-version: "0.24.0"
-feature: "0000026-file-filter"
+version: "0.25.0"
+feature: "0000027-saved-scans"
 
 # The version comes from the component manifest below. See ADR-0004.
 versionPolicy: "max-component-version"

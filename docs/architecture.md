@@ -8,7 +8,7 @@ Spacious Disk is one macOS app with one component, `src/spacious`. Its manifest 
 |------|-------|-----|
 | Bundle | `src/spacious/App` | Holds the icon and the entitlements for `SpaciousDisk.xcodeproj` |
 | App entry | `SpaciousApp.swift` | Opens the main window and the settings, and applies the appearance |
-| Model | `FileNode.swift`, `DiskScanner.swift`, `Disks.swift`, `FileFilter.swift`, `ScanModel.swift`, `Suggestions.swift` | Finds disks (ADR-0026), scans, holds the results, finds suggestions, and moves items to the Trash |
+| Model | `FileNode.swift`, `DiskScanner.swift`, `Disks.swift`, `FileFilter.swift`, `SavedScan.swift`, `ScanModel.swift`, `Suggestions.swift` | Finds disks (ADR-0026), scans, holds the results, finds suggestions, and moves items to the Trash |
 | Settings | `AppSettings.swift`, `SettingsView.swift` | Names the preferences and shows them |
 | Theme | `Palette.swift`, `Motion.swift` | Holds the colours, the Liquid Glass fallback, and the Reduce Motion rule |
 | Views | `ContentView.swift` and the files beside it | Show the sidebar, the scan, and the results |
@@ -57,7 +57,7 @@ The spacebar opens the system preview through `QuickLook.swift`.
 | Data | Owner | Where it lives |
 |------|-------|----------------|
 | Preferences | `src/spacious` | `UserDefaults`, as `src/spacious/docs/data-contract.md` describes |
-| Scan results | `src/spacious` | Memory only |
+| Scan results | `src/spacious` | Memory, and a private file for the last scan of each location (ADR-0028) |
 | Files on disk | The user | The app reads their metadata and moves them to the Trash on request |
 
 ## External dependencies

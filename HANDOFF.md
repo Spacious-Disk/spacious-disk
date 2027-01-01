@@ -84,7 +84,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 - **Disk gauge:** bar with Used and Available at the foot of the sidebar, refreshed every 30 seconds. It shows the selected disk, or the startup disk for a folder
 - **Welcome screen:** shown for each location until it is scanned. It has a large "Scan" button and, for the startup disk, a Full Disk Access hint with a button that opens System Settings.
 - **Scanning screen:** live byte and file counts, current path, Stop button. The ring fills up with an approximate percentage for a disk or a rescan, and spins for a first folder scan
-- **Results are kept per location**, so switching sidebar items doesn't lose a scan. A location inside a newer finished scan shows its part of that scan, and the subtitle names the source
+- **Results are kept per location**, so switching sidebar items doesn't lose a scan. A location inside a newer finished scan shows its part of that scan, and the subtitle names the source. The last scan of each location comes back after a restart, with its date
 
 ### Results
 
@@ -92,7 +92,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
   - Breadcrumb bar with the folder's total size and item count, or Used and Available for a disk
   - Ring chart of the top eight children, "macOS system volumes" and "No permission or unidentified" for a disk, and "Everything else"
   - Point at a segment to highlight its row, click to select it, or double-click to open it
-  - Ranked list with icon, name, percentage, size and a proportional bar
+  - Ranked list with icon, name, percentage, size and a proportional bar. An arrow shows a change of 10 MB or more since the scan before
   - Double-click a folder to drill in; ⌘↑ or the breadcrumbs to go back
 - **Largest Files view:** a table of the biggest files and bundles anywhere in the scan (name, size bar, modified date, location), with a summary of the top 10 and the current selection
   - A filter bar narrows the table by name or folder, kind, and age. It covers only the files that the scan kept
@@ -116,6 +116,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 |---|---|---|
 | General | Appearance: Automatic / Light / Dark (picked from mini window previews) | Automatic |
 | General | Ask before moving items to the Trash | On |
+| General | Remember the last scan | On |
 | Scanning | Include hidden files and folders | On (`~/Library` is often the biggest) |
 | Scanning | Treat apps and bundles as single items | On |
 | Scanning | Items listed per folder (100 / 250 / 500 / 1,000) | 250 |
@@ -219,6 +220,7 @@ flowchart LR
 | `Model/Disks.swift` | `Disks`, which finds the disks for the sidebar (ADR-0026) |
 | `Model/DiskScanner.swift` | `ScanProgress` (NSLock) and `DiskScanner` |
 | `Model/FileFilter.swift` | `FileFilter`, which narrows the largest files by name, kind, and age (ADR-0027) |
+| `Model/SavedScan.swift` | `SavedScan` and `ScanStore`, which keep the last scan of each location (ADR-0028) |
 | `Model/ScanModel.swift` | `Location` enum, `ResultsMode`, `ScanModel` (phase, progress, navigation, Trash), `SessionStore`, `VolumeInfo` |
 | `Settings/AppSettings.swift` | `SettingsKey`, `Appearance` (with `apply()`), `ScanOptions` |
 | `Settings/SettingsView.swift` | General and Scanning tabs, `AppearanceTile`, `MiniWindow` |
@@ -332,6 +334,8 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Move a test file to the Trash. A notice shows the size of the Trash, and **Open Trash** opens it in Finder. Empty the Trash and return to the app, and the notice goes away.
 - [ ] Connect an external disk. It appears in the sidebar, the gauge follows it, and a scan works. Eject it during a scan, and the app goes back to the startup disk.
 - [ ] Open **Largest Files** and set each part of the filter. The count and the table follow, and a hidden file leaves the selection. While you type, `⌘⌫` clears the text.
+- [ ] Scan the startup disk, quit, and open the app again. The results come back with their date. A second scan shows arrows beside the items that changed.
+- [ ] In **Settings**, turn off **Remember the last scan**. The saved scans move to the Trash.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---

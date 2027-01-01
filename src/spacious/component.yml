@@ -1,14 +1,14 @@
 # RAVINTIO Component Manifest
 id: "spacious"
 name: "Spacious Disk"
-feature: "0000026-file-filter"
-version: "0.24.0"
+feature: "0000027-saved-scans"
+version: "0.25.0"
 status: "active"
 # The pack has no desktop type. ADR-0004 explains this choice.
 type: "microfrontend"
 domain: "disk-usage"
 summary: "Shows which folders and files use the most disk space."
-systemContext: "A stand-alone macOS app. It reads the local file system, stores its preferences in UserDefaults, and calls no network service."
+systemContext: "A stand-alone macOS app. It reads the local file system, keeps its preferences and the last scans on this Mac, and calls no network service."
 
 responsibilities:
   - "Scan a folder or disk and measure allocated size"
@@ -16,11 +16,12 @@ responsibilities:
   - "Show live progress and stop a scan on request"
   - "Move items to the Trash when the user asks"
   - "Store the user's preferences"
+  - "Keep the last scan of each location on this Mac, unless the user turns it off"
 
 exceptions:
   - "Never deletes a file outright"
   - "Never changes a file other than to move it to the Trash"
-  - "Never saves scan results to disk"
+  - "Never saves the scan of an external disk"
   - "Never sends data over a network"
 
 stack:
@@ -57,7 +58,8 @@ data:
   dataContract: "src/spacious/docs/data-contract.md"
   tables:
     - "UserDefaults preferences"
-  schemaVersion: "0.1.0"
+    - "Saved scans in Application Support"
+  schemaVersion: "0.2.0"
   migrationPath: "src/spacious/docs/migrations/"
 
 scope:
