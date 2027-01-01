@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-01T21:36:17Z)
+- Track: light (one new default, one new order, and one name) (2027-01-01T21:36:17Z)
+- Baseline: swift test passes 84 of 84 in CI on this tree (2027-01-01T21:36:17Z)
+- Version: 0.18.0 (minor bump from 0.17.0) (2027-01-01T21:36:18Z)
+- Backlog pickup: none for this feature (2027-01-01T21:36:18Z)
+- P0 exchange (expected behaviour): Q: what does a new window show? / A: The startup disk, ready to scan (2027-01-01T21:36:18Z)
+- P0 exchange (edge case): Q: what if the disk has another name? / A: The app shows the name that the disk has in Finder (2027-01-01T21:36:19Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests check the first location and the name of the disk (2027-01-01T21:36:19Z)
+- P0 exchange (version bump): Q: which version? / A: 0.18.0 (2027-01-01T21:36:19Z)
+- Design confirmed: agent (2027-01-01T21:36:21Z)
