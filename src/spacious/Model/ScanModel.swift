@@ -73,6 +73,8 @@ final class ScanModel {
     private(set) var currentPath = ""
     /// Folders that refused a read in the scan that produced `root`.
     private(set) var skippedFolders = 0
+    /// The paths of those folders, up to `ScanProgress.skippedLimit`.
+    private(set) var skippedList: [SkippedFolder] = []
     /// Used and Available, if the location is a whole disk.
     private(set) var disk: VolumeInfo?
     private(set) var startedAt: Date?
@@ -143,6 +145,7 @@ final class ScanModel {
                 self.disk = self.readDisk(url)
                 self.accountForDisk(in: result.node)
                 self.skippedFolders = progress.snapshot.skipped
+                self.skippedList = progress.skippedList.sorted { $0.path < $1.path }
                 self.root = result.node
                 self.current = result.node
                 self.largestFiles = result.largest
