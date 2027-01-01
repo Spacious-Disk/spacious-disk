@@ -83,7 +83,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 - **Sidebar:** the startup disk, Home, Downloads, Documents, Desktop, Applications, plus any folder chosen with ⌘O (listed under *Folders*). A new window selects the startup disk. Connected local disks that the user can change sit below the startup disk
 - **Disk gauge:** bar with Used and Available at the foot of the sidebar, refreshed every 30 seconds. It shows the selected disk, or the startup disk for a folder
 - **Welcome screen:** shown for each location until it is scanned. It has a large "Scan" button and, for the startup disk, a Full Disk Access hint with a button that opens System Settings.
-- **Scanning screen:** live byte and file counts, current path, Stop button. The ring fills up with an approximate percentage for a disk or a rescan, and spins for a first folder scan
+- **Scanning screen:** live byte and file counts, current path, Stop button. The ring fills up with an approximate percentage for a disk or a rescan, and ends full. It spins for a first folder scan
 - **Results are kept per location**, so switching sidebar items doesn't lose a scan. A location inside a newer finished scan shows its part of that scan, and the subtitle names the source. The last scan of each location comes back after a restart, with its date
 
 ### Results

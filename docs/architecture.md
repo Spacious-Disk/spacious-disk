@@ -28,7 +28,7 @@ flowchart LR
     M --> V
 ```
 
-1. `ScanModel` reads `ScanOptions`, estimates the total (ADR-0024), and starts `DiskScanner` off the main actor.
+1. `ScanModel` reads `ScanOptions`, estimates the total (ADR-0024, ADR-0029), and starts `DiskScanner` off the main actor.
 2. `DiskScanner` reads folders in parallel down to two levels below the root.
 3. It measures allocated size. It skips symbolic links, mounted volumes, and the second name of the startup disk (ADR-0018). It counts each hard-linked file once.
 4. Each folder keeps its largest children, up to `childLimit`. During the scan, it folds the rest into one aggregate entry. Files share the URL of their folder (ADR-0019).
