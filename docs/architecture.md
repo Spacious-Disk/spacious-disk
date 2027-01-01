@@ -13,7 +13,7 @@ Spacious Disk is one macOS app with one component, `src/spacious`. Its manifest 
 | Theme | `Palette.swift`, `Motion.swift` | Holds the colours, the Liquid Glass fallback, and the Reduce Motion rule |
 | Views | `ContentView.swift` and the files beside it | Show the sidebar, the scan, and the results |
 
-Each window has a `SessionStore`, which keeps one `ScanModel` for each `Location`. It opens on the startup disk. The results accept any height, so they can't stretch the window (ADR-0016).
+Each window has a `SessionStore`, which keeps one `ScanModel` for each `Location`. A location inside a newer scan shares its tree (ADR-0023). It opens on the startup disk. The results accept any height, so they can't stretch the window (ADR-0016).
 
 ## Scan flow
 
@@ -40,8 +40,7 @@ If a folder refuses a read, the scan gives it size 0. `ScanProgress` keeps its p
 
 ## Chart and list
 
-`ChartSlices` holds the segments of the ring chart. It also finds the segment under the pointer. `FolderBrowser` keeps one hover state for the chart, the legend, and the list. The item under the pointer wins over the selected row.
-
+`ChartSlices` holds the segments of the ring chart. It also finds the segment under the pointer. `FolderBrowser` keeps one hover state for the chart, the legend, and the list.
 The spacebar opens the system preview through `QuickLook.swift`.
 
 `MenuCommands.swift` holds every shortcut. The front window shares its `ScanModel` and its selection with the menus through focused values.
