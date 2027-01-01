@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-01T22:36:10Z)
+- Track: light (one new store behind the results that exist) (2027-01-01T22:36:10Z)
+- Baseline: swift test passes 117 of 117 in CI on this tree (2027-01-01T22:36:10Z)
+- Version: 0.25.0 (minor bump from 0.24.0) (2027-01-01T22:36:11Z)
+- Backlog pickup: none for this feature (2027-01-01T22:36:11Z)
+- P0 exchange (expected behaviour): Q: what does the app show after a restart? / A: The last results, with the date of the scan (2027-01-01T22:36:11Z)
+- P0 exchange (edge case): Q: what if the user does not want a record on disk? / A: A setting turns it off and moves the saved scans to the Trash (2027-01-01T22:36:11Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests save a scan to a temporary folder, read it back, and compare two scans (2027-01-01T22:36:12Z)
+- P0 exchange (version bump): Q: which version? / A: 0.25.0 (2027-01-01T22:36:12Z)
+- Design confirmed: agent (2027-01-01T22:36:13Z)
