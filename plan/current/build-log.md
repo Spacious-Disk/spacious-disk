@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-01T10:19:13Z)
+- Track: light (one check in the scanner) (2027-01-01T10:19:13Z)
+- Baseline: swift test passes 73 of 73 in CI on this tree (2027-01-01T10:19:13Z)
+- Version: 0.15.0 (minor bump from 0.14.0) (2027-01-01T10:19:13Z)
+- Backlog pickup: none for this feature (2027-01-01T10:19:14Z)
+- P0 exchange (expected behaviour): Q: what total does a scan of Macintosh HD show? / A: Used, with each file counted once (2027-01-01T10:19:14Z)
+- P0 exchange (edge case): Q: what if the user scans / through Scan Folder? / A: The same check applies, because it compares each folder with the top folder of the scan (2027-01-01T10:19:14Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: a test compares the second name of the disk with its top folder, and a real scan of Macintosh HD matches Used (2027-01-01T10:19:15Z)
+- P0 exchange (version bump): Q: which version? / A: 0.15.0 (2027-01-01T10:19:15Z)
+- Design confirmed: agent (2027-01-01T10:19:16Z)
