@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-01T21:52:27Z)
+- Track: light (one number on a screen that exists) (2027-01-01T21:52:28Z)
+- Baseline: swift test passes 97 of 97 in CI on this tree (2027-01-01T21:52:28Z)
+- Version: 0.21.0 (minor bump from 0.20.0) (2027-01-01T21:52:28Z)
+- Backlog pickup: none for this feature (2027-01-01T21:52:29Z)
+- P0 exchange (expected behaviour): Q: what does the scan screen show? / A: A ring that fills up, and an approximate percentage (2027-01-01T21:52:29Z)
+- P0 exchange (edge case): Q: what if the app can not know the total? / A: The ring spins as before, without a percentage (2027-01-01T21:52:29Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests give a scan a made-up disk and check the percentage (2027-01-01T21:52:29Z)
+- P0 exchange (version bump): Q: which version? / A: 0.21.0 (2027-01-01T21:52:30Z)
+- Design confirmed: agent (2027-01-01T21:52:31Z)
