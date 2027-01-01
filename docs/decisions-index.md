@@ -31,6 +31,7 @@
 | [ADR-0023](adr/0023-reuse-scan.md) | Share one tree between locations | accepted |
 | [ADR-0024](adr/0024-scan-progress.md) | Estimate the progress from the used space | accepted |
 | [ADR-0025](adr/0025-trash-size.md) | Show the Trash but never empty it | accepted |
+| [ADR-0026](adr/0026-external-disks.md) | List local disks that the user can change | accepted |
 
 ## Status key
 
