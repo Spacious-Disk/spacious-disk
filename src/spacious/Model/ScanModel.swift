@@ -71,6 +71,8 @@ final class ScanModel {
     private(set) var scannedFiles = 0
     private(set) var scannedBytes: Int64 = 0
     private(set) var currentPath = ""
+    /// The space that the running scan should find, if the app can tell (ADR-0024).
+    private(set) var expectedBytes: Int64?
     /// Folders that refused a read in the scan that produced `root`.
     private(set) var skippedFolders = 0
     /// The paths of those folders, up to `ScanProgress.skippedLimit`.
@@ -111,12 +113,21 @@ final class ScanModel {
 
     var isScanning: Bool { phase == .scanning }
 
+    /// How far the running scan is, from 0 to 0.99, or nil if the app can't tell.
+    var progress: Double? { isScanning ? Self.share(of: scannedBytes, expected: expectedBytes) : nil }
+
+    static func share(of found: Int64, expected: Int64?) -> Double? {
+        guard let expected, expected > 0 else { return nil }
+        return min(0.99, Double(found) / Double(expected))
+    }
+
     func start() {
         cancel()
         let progress = ScanProgress()
         let scanner = DiskScanner(options: .current, progress: progress)
         let url = location.url
         scannedFiles = 0; scannedBytes = 0; currentPath = url.path
+        expectedBytes = root?.foundSize ?? readDisk(url).map { $0.used - $0.systemVolumes }
         startedAt = .now
         withAnimation(.smooth) { phase = .scanning }
 
