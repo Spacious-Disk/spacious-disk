@@ -87,9 +87,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-01T10:22:51Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-01T10:24:20Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `89` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -104,3 +104,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (docs, inline, none, 2027-01-01T10:24:14Z)
 - Note: the P2 block misses the RED marks. The agent ran the failing and passing tests again in P3 and marked them here (2027-01-01T10:24:14Z)
 - Docs edit pass: 1 cycle, inline, 2 files changed, prose-check exit 0 (2027-01-01T10:24:14Z)
+- Clean clone: swift test passes 76 of 76, and the bundle matches 15 of 15 facts (2027-01-01T10:24:20Z)
+- Complete: P3 (2027-01-01T10:24:20Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-01T10:24:20Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
