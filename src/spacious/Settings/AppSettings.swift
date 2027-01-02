@@ -10,6 +10,7 @@ enum SettingsKey {
     static let confirmTrash = "confirmTrash"
     static let keepResults = "keepResults"
     static let folderStyle = "folderStyle"
+    static let exclusions = "exclusions"
 }
 
 enum Appearance: String, CaseIterable, Identifiable {
@@ -46,6 +47,7 @@ struct ScanOptions: Sendable {
     var packagesAsFiles: Bool
     var childLimit: Int
     var largestFilesLimit: Int
+    var exclusions = Exclusions()
 
     static var current: ScanOptions {
         let d = UserDefaults.standard
@@ -53,7 +55,8 @@ struct ScanOptions: Sendable {
             includeHidden: d.object(forKey: SettingsKey.includeHidden) as? Bool ?? true,
             packagesAsFiles: d.object(forKey: SettingsKey.packagesAsFiles) as? Bool ?? true,
             childLimit: d.object(forKey: SettingsKey.childLimit) as? Int ?? 250,
-            largestFilesLimit: d.object(forKey: SettingsKey.largestFilesLimit) as? Int ?? 200
+            largestFilesLimit: d.object(forKey: SettingsKey.largestFilesLimit) as? Int ?? 200,
+            exclusions: Exclusions(d.string(forKey: SettingsKey.exclusions) ?? "")
         )
     }
 }

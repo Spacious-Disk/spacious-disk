@@ -88,6 +88,7 @@ struct DetailsView: View {
                     preview = picked.first?.url
                 }
                 Button("Show in Finder", systemImage: "folder") { model.reveal(picked.map(\.url)) }
+                if picked.count == 1, let node = picked.first, node.isDirectory { LeaveOutButton(node: node) }
                 Divider()
                 Button("Move to Trash", systemImage: "trash", role: .destructive) { trash(picked) }
             }

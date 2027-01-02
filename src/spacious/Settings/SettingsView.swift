@@ -5,6 +5,7 @@ struct SettingsView: View {
         TabView {
             Tab("General", systemImage: "gearshape") { GeneralSettings() }
             Tab("Scanning", systemImage: "magnifyingglass") { ScanningSettings() }
+            Tab("Exclusions", systemImage: "minus.circle") { ExclusionSettings() }
         }
         .frame(width: 500)
         .scenePadding()

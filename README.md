@@ -64,6 +64,7 @@ Press ⌘, to open the settings:
 
 - **Appearance** follows the system by default. You can also choose **Light** or **Dark**.
 - You can turn off the question before a move to the Trash.
+- **Exclusions** lists folders and names that each scan leaves out, such as `node_modules` or `*.tmp`. The results say how many items the scan left out.
 - **Remember earlier scans** keeps the names and sizes of items from 1 MB in private files on your Mac. It covers up to 10 scans of each location. If you turn it off, the saved scans move to the Trash. The app never saves a scan of an external disk.
 - The scan includes hidden files by default, because the hidden `~/Library` folder often takes up a lot of space.
 - The scan treats apps and bundles as single items by default, as Finder does.
@@ -80,6 +81,7 @@ src/spacious/
 │   ├── Disks.swift          Connected disks for the sidebar
 │   ├── DiskScanner.swift    Concurrent directory walker
 │   ├── Duplicates.swift     Search for files with the same content
+│   ├── Exclusions.swift     Rules for what a scan leaves out
 │   ├── FileFilter.swift     Filter for the largest files
 │   ├── Report.swift         Report as CSV, HTML, or PDF
 │   ├── SavedScan.swift      Last scan of each location, on disk
@@ -101,6 +103,7 @@ The [architecture page](docs/architecture.md) explains the parts of the app. The
 
 ## Known limitations
 
+- If you add an exclusion between two scans, the **Changes** view lists the folder as gone.
 - A PDF report lists up to 200 folders and the 100 largest files. A CSV report holds every item that the scan keeps and your choices allow.
 - The search for duplicates leaves out the Library, hidden folders, and system folders, unless you include them. It never looks inside a bundle or the Trash, and it never downloads a file from iCloud.
 - A search covers the items that the scan kept. It can't find the small items that a crowded folder groups together.

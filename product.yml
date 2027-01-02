@@ -1,8 +1,8 @@
 # product.yml: product-level version manifest.
 id: "spacious-disk"
 name: "Spacious Disk"
-version: "0.33.0"
-feature: "0000035-scan-history"
+version: "0.34.0"
+feature: "0000036-exclusions"
 
 # The version comes from the component manifest below. See ADR-0004.
 versionPolicy: "max-component-version"
