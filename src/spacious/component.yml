@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "spacious"
 name: "Spacious Disk"
-feature: "0000037-command-line"
-version: "0.35.0"
+feature: "0000038-space-alert"
+version: "0.36.0"
 status: "active"
 # The pack has no desktop type. ADR-0004 explains this choice.
 type: "microfrontend"
@@ -18,6 +18,7 @@ responsibilities:
   - "Find files with the same content when the user asks"
   - "Write a report where the user says"
   - "Scan from the command line, without a window"
+  - "Warn about a disk with little space while the app runs"
   - "Store the user's preferences"
   - "Keep up to 10 scans of each location on this Mac, unless the user turns it off"
 
@@ -62,7 +63,7 @@ data:
   tables:
     - "UserDefaults preferences"
     - "Saved scans in Application Support"
-  schemaVersion: "0.7.0"
+  schemaVersion: "0.8.0"
   migrationPath: "src/spacious/docs/migrations/"
 
 scope:

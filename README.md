@@ -54,6 +54,7 @@ macOS protects folders such as Mail and Safari. To scan them:
 - If the scan can't read some folders, a notice shows how many. **Show Folders** lists them, and **Open Settings** opens the Full Disk Access settings.
 - The **File** and **View** menus hold every command and its shortcut. For example, ⌘R scans, ⌘1 to ⌘7 switch views, and ⌘⌫ moves the selection to the Trash.
 - After a second scan, arrows show which items grew or shrank by 10 MB or more.
+- A notice warns you when a disk has less than 10 GB left, or less than a tenth of a small disk. The app checks while it runs.
 - If you turn on **Reduce Motion** in System Settings, the app shows each change without movement.
 - The app remembers the last scan of each location and shows its date. After a disk scan, Home and the other locations show their part of it at once.
 - The app keeps up to 10 scans of each location. The **Changes** view charts the size over time and lists what is new, gone, grown, or shrunk since the scan that you pick.
@@ -114,6 +115,7 @@ Press ⌘, to open the settings:
 
 - **Appearance** follows the system by default. You can also choose **Light** or **Dark**.
 - You can turn off the question before a move to the Trash.
+- **Warn when a disk has less than** sets the limit for that notice. You can also turn on a notification.
 - **Exclusions** lists folders and names that each scan leaves out, such as `node_modules` or `*.tmp`. The results say how many items the scan left out.
 - **Remember earlier scans** keeps the names and sizes of items from 1 MB in private files on your Mac. It covers up to 10 scans of each location. If you turn it off, the saved scans move to the Trash. The app never saves a scan of an external disk.
 - The scan includes hidden files by default, because the hidden `~/Library` folder often takes up a lot of space.
@@ -138,6 +140,7 @@ src/spacious/
 │   ├── SavedScan.swift      Last scan of each location, on disk
 │   ├── Treemap.swift        Areas of the treemap
 │   ├── ScanStatistics.swift Files by extension and age
+│   ├── SpaceAlert.swift     Warning about a disk with little space
 │   ├── ScanHistory.swift    Earlier scans, and the changes between two scans
 │   ├── ScanSearch.swift     Search over the tree
 │   └── ScanModel.swift      Per-location scan state, navigation, Trash

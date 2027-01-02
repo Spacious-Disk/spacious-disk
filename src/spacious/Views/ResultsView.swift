@@ -133,15 +133,21 @@ struct FolderBrowser: View {
                 DetailsView(model: model, folder: folder, requestTrash: requestTrash)
                     .transition(.opacity)
             case .list:
-                HStack(alignment: .top, spacing: 14) {
-                    // In a short window, the chart card scrolls.
-                    ViewThatFits(in: .vertical) {
-                        chart
-                        ScrollView { chart }
-                            .frame(width: 356)
-                    }
-                    .glassCard()
+                // Without room for both, the list matters more than the chart.
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .top, spacing: 14) {
+                        // In a short window, the chart card scrolls.
+                        ViewThatFits(in: .vertical) {
+                            chart
+                            ScrollView { chart }
+                                .frame(width: 356)
+                        }
+                        .glassCard()
 
+                        list
+                            .frame(minWidth: 310, idealWidth: 310, maxWidth: .infinity)
+                            .glassCard()
+                    }
                     list
                         .glassCard()
                 }

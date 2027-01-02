@@ -2,16 +2,16 @@
 title: "Data Contract: Spacious Disk"
 summary: "Defines the preferences and the saved scans that the app stores."
 status: "active"
-version: "0.7.0"
+version: "0.8.0"
 ---
 # Data Contract - Spacious Disk
 
 **Component:** spacious
 **Feature:** 0000002-component-docs
 **Owner:** spacious
-**Schema Version:** 0.7.0
+**Schema Version:** 0.8.0
 
-The app stores nine preferences in `UserDefaults`. `SettingsKey` in `AppSettings.swift` names each key. The app also keeps the last scan and up to 10 earlier ones of each location in files.
+The app stores eleven preferences in `UserDefaults`. `SettingsKey` in `AppSettings.swift` names each key. The app also keeps the last scan and up to 10 earlier ones of each location in files.
 
 ## Preferences
 
@@ -24,6 +24,8 @@ The app stores nine preferences in `UserDefaults`. `SettingsKey` in `AppSettings
 | `packagesAsFiles` | Bool | yes | `true` | `true`, `false` |
 | `childLimit` | Int | yes | `250` | 100, 250, 500, 1000 |
 | `largestFilesLimit` | Int | yes | `200` | 100, 200, 500, 1000 |
+| `lowSpaceLimit` | Int | yes | `10` | 0 for never, or 5, 10, 20, 50, 100 (GB) |
+| `notifyLowSpace` | Bool | yes | `false` | `true`, `false` |
 | `exclusions` | String | yes | `""` | One rule on each line: a path, or a name with `*` and `?` |
 | `folderStyle` | String | yes | `list` | `list`, `treemap`, `details` |
 
@@ -58,3 +60,4 @@ A key stays absent until the user changes its setting. The app then uses the def
 | M-005 | 0.5.0 | `details`, one more value for `folderStyle` | applied | no |
 | M-006 | 0.6.0 | `History`, up to 10 earlier scans of each location | applied | no |
 | M-007 | 0.7.0 | `exclusions`, and `excluded` in a saved scan | applied | no |
+| M-008 | 0.8.0 | `lowSpaceLimit` and `notifyLowSpace` | applied | no |

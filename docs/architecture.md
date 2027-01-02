@@ -49,6 +49,8 @@ If a folder refuses a read, the scan gives it size 0 and keeps the reason (ADR-0
 
 `Report` holds the results of one folder and writes them as CSV, HTML, or PDF (ADR-0035).
 
+`SpaceAlert` checks the disks every 5 minutes for a lack of space (ADR-0039).
+
 `MenuCommands.swift` holds every shortcut.
 
 ## Trash flow
