@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "spacious"
 name: "Spacious Disk"
-feature: "0000034-exports"
-version: "0.32.0"
+feature: "0000035-scan-history"
+version: "0.33.0"
 status: "active"
 # The pack has no desktop type. ADR-0004 explains this choice.
 type: "microfrontend"
@@ -18,7 +18,7 @@ responsibilities:
   - "Find files with the same content when the user asks"
   - "Write a report where the user says"
   - "Store the user's preferences"
-  - "Keep the last scan of each location on this Mac, unless the user turns it off"
+  - "Keep up to 10 scans of each location on this Mac, unless the user turns it off"
 
 exceptions:
   - "Never deletes a file outright"
@@ -61,7 +61,7 @@ data:
   tables:
     - "UserDefaults preferences"
     - "Saved scans in Application Support"
-  schemaVersion: "0.5.0"
+  schemaVersion: "0.6.0"
   migrationPath: "src/spacious/docs/migrations/"
 
 scope:

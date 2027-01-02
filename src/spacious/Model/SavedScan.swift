@@ -106,7 +106,7 @@ struct ScanStore: Sendable {
 
     let folder: URL
     /// One write at a time, in the order of the requests.
-    private static let queue = DispatchQueue(label: "spacious.scan-store", qos: .utility)
+    static let queue = DispatchQueue(label: "spacious.scan-store", qos: .utility)
 
     /// False while the setting is off. An external disk has no saved scan, because another
     /// disk can take its name.
@@ -122,22 +122,30 @@ struct ScanStore: Sendable {
     }
 
     func save(_ scan: SavedScan) throws {
+        let data = try Self.encode(scan)
+        try Self.queue.sync { try write(data, to: file(for: scan.path)) }
+    }
+
+    static func encode(_ scan: SavedScan) throws -> Data {
         let encoder = PropertyListEncoder()
         encoder.outputFormat = .binary
-        let data = try encoder.encode(scan)
-        try Self.queue.sync {
-            let manager = FileManager.default
-            try manager.createDirectory(at: folder, withIntermediateDirectories: true,
-                                        attributes: [.posixPermissions: 0o700])
-            let target = file(for: scan.path)
-            try data.write(to: target, options: .atomic)
-            try manager.setAttributes([.posixPermissions: 0o600], ofItemAtPath: target.path)
-        }
+        return try encoder.encode(scan)
+    }
+
+    /// Only the user account can open the file and the folders above it.
+    func write(_ data: Data, to target: URL) throws {
+        let manager = FileManager.default
+        try manager.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true,
+                                    attributes: [.posixPermissions: 0o700])
+        try data.write(to: target, options: .atomic)
+        try manager.setAttributes([.posixPermissions: 0o600], ofItemAtPath: target.path)
     }
 
     /// Returns nil for no file, a damaged one, or a format that this version doesn't know.
-    func load(_ path: String) -> SavedScan? {
-        guard let data = try? Data(contentsOf: file(for: path)),
+    func load(_ path: String) -> SavedScan? { Self.read(file(for: path), path: path) }
+
+    static func read(_ file: URL, path: String) -> SavedScan? {
+        guard let data = try? Data(contentsOf: file),
               let scan = try? PropertyListDecoder().decode(SavedScan.self, from: data),
               scan.version == SavedScan.currentVersion, scan.path == path else { return nil }
         return scan

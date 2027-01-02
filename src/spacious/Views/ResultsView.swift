@@ -44,6 +44,10 @@ struct ResultsView: View {
                     DuplicatesView(model: model, requestTrash: requestTrash)
                         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
                                                 removal: .opacity))
+                case .changes:
+                    ChangesView(model: model, requestTrash: requestTrash)
+                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                                removal: .opacity))
                 case .suggestions:
                     SuggestionsView(model: model, requestTrash: requestTrash)
                         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
@@ -143,6 +147,7 @@ struct FolderBrowser: View {
             }
         }
         .onChange(of: folder.size, initial: true) { changes = model.changes(in: folder) }
+        .onChange(of: model.previous?.date) { changes = model.changes(in: folder) }
     }
 
     private var chart: some View {

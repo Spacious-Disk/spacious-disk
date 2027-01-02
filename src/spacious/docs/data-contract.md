@@ -2,16 +2,16 @@
 title: "Data Contract: Spacious Disk"
 summary: "Defines the preferences and the saved scans that the app stores."
 status: "active"
-version: "0.5.0"
+version: "0.6.0"
 ---
 # Data Contract - Spacious Disk
 
 **Component:** spacious
 **Feature:** 0000002-component-docs
 **Owner:** spacious
-**Schema Version:** 0.5.0
+**Schema Version:** 0.6.0
 
-The app stores eight preferences in `UserDefaults`. `SettingsKey` in `AppSettings.swift` names each key. The app also keeps the last scan of each location in a file.
+The app stores eight preferences in `UserDefaults`. `SettingsKey` in `AppSettings.swift` names each key. The app also keeps the last scan and up to 10 earlier ones of each location in files.
 
 ## Preferences
 
@@ -32,6 +32,7 @@ A key stays absent until the user changes its setting. The app then uses the def
 
 `ScanStore` writes one binary property list for each location to `~/Library/Application Support/Spacious Disk/Scans`. The name of the file is a SHA-256 digest of the path. `SavedScan` defines the fields, and the [migration proposal](migrations/proposed-saved-scans.md) lists them.
 
+- `History` holds a folder for each location, with up to 10 scans and an index. A full history overwrites the scan whose neighbours are closest in time.
 - The folder has the mode `0700`, and each file has the mode `0600`.
 - A file holds no item under 1 MB. The aggregate entry of the folder holds the sum.
 - The app ignores a file with another `version`, and a file that it can not read.
@@ -54,3 +55,4 @@ A key stays absent until the user changes its setting. The app then uses the def
 | M-003 | 0.3.0 | `folderStyle`, the style of the Folders view | applied | no |
 | M-004 | 0.4.0 | `statistics`, an optional field in a saved scan | applied | no |
 | M-005 | 0.5.0 | `details`, one more value for `folderStyle` | applied | no |
+| M-006 | 0.6.0 | `History`, up to 10 earlier scans of each location | applied | no |
