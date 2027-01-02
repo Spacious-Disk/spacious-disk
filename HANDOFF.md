@@ -222,7 +222,7 @@ flowchart LR
    - Each folder keeps only its largest `childLimit` children; the rest are merged into one `"N smaller items"` aggregate node. The merge runs during the scan, and the files in one folder share its URL, which keeps memory use low on whole-disk scans (ADR-0019)
    - The largest-files list is merged and trimmed to `largestFilesLimit` at each level
 4. While the scan runs, a polling task reads `ScanProgress.snapshot` every 120 ms and animates the counters. The percentage compares the found space with Used, or with the scan before (ADR-0024).
-5. Trash: `FileManager.trashItem`, then `FileNode.applyRemoval(ofPath:bytes:)` walks down from the root, subtracting the size from each ancestor and removing the node. The largest-files list is filtered by path prefix. If the scan covers `~/.Trash`, that folder grows by the same size. When the app becomes active, `refreshTrash()` measures it again (ADR-0025).
+5. Trash: `FileManager.trashItem`, then `FileNode.applyRemoval(ofPath:bytes:)` walks down from the root, subtracting the size from each ancestor and removing the node. The largest-files list is filtered by path prefix. If the scan covers `~/.Trash`, that folder grows by the same size. When the app becomes active, `refreshTrash()` measures it again (ADR-0025). If the removed item holds the open folder, the Folders view returns to the top. In the details, a closed folder clears the selection of its items (ADR-0040).
 
 ### File map
 
@@ -379,6 +379,8 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Right-click a folder and choose **Leave Out of Scans**, then rescan. The folder stays out, a notice says so, and **Settings** lists the rule.
 - [ ] Follow the README to scan from Terminal and on a schedule. The report appears, and the **Changes** view shows a scan that used `--remember`.
 - [ ] In **Settings**, set the limit above the space left on a disk. The notice shows, **Hide** removes it, and the notification arrives once after you allow it.
+- [ ] In the details, open a folder, select an item in it, and close the folder. **Move to Trash** in the File menu then turns grey.
+- [ ] Turn on the notification in Settings for the first time and answer the question of macOS. If a disk is low, one notification follows.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---

@@ -47,7 +47,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 33 | 0000035-scan-history | Compare with an older scan | The app keeps several scans of a location and compares any of them | shipped | [#39](https://github.com/Spacious-Disk/spacious-disk/pull/39) |
 | 34 | 0000036-exclusions | Leave folders out of a scan | The user lists folders and name patterns that a scan skips | shipped | [#40](https://github.com/Spacious-Disk/spacious-disk/pull/40) |
 | 35 | 0000037-command-line | Scan from the command line | A command scans a folder and writes a report, so macOS can run it on a schedule | shipped | [#41](https://github.com/Spacious-Disk/spacious-disk/pull/41) |
-| 36 | 0000038-space-alert | Warn about low space | A notice appears when a disk has little space left | active | - |
+| 36 | 0000038-space-alert | Warn about low space | A notice appears when a disk has little space left | shipped | [#42](https://github.com/Spacious-Disk/spacious-disk/pull/42) |
+| 37 | 0000039-review-fixes | Fix what a review found | Each command acts on what the user sees, and each result is right | active | - |
 
 ## Change log
 
@@ -132,3 +133,6 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-02T08:25:55Z: 0000037-command-line set to active (first planned row).
 - 2027-01-02T08:36:40Z: 0000037-command-line set to shipped (PR 41 squashed into main).
 - 2027-01-02T08:36:41Z: 0000038-space-alert set to active (first planned row).
+- 2027-01-02T08:50:56Z: 0000038-space-alert set to shipped (PR 42 squashed into main).
+- 2027-01-02T08:50:58Z: 0000039 added (two reviews of 0000029 to 0000038 found 20 faults).
+- 2027-01-02T08:50:59Z: 0000039-review-fixes set to active (first planned row).

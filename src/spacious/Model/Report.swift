@@ -1,8 +1,8 @@
 import Foundation
 
 /// The results of one folder, ready to leave the app (ADR-0035).
-struct Report {
-    enum Format: String, CaseIterable, Identifiable {
+struct Report: Sendable {
+    enum Format: String, CaseIterable, Identifiable, Sendable {
         case csv = "CSV"
         case html = "HTML"
         case pdf = "PDF"
@@ -10,7 +10,7 @@ struct Report {
         var fileExtension: String { rawValue.lowercased() }
     }
 
-    struct Row {
+    struct Row: Sendable {
         let path: String
         let name: String
         let kind: String
@@ -169,12 +169,18 @@ struct Report {
         return parts.joined(separator: ", ")
     }
 
-    @MainActor func data(as format: Format) -> Data {
+    /// Writes the text off the main actor, because a large scan takes seconds.
+    @MainActor func data(as format: Format) async -> Data {
+        if format == .pdf { return pdf() }
+        return await Task.detached(priority: .userInitiated) { text(as: format) }.value
+    }
+
+    private func text(as format: Format) -> Data {
         switch format {
         // Excel needs the mark to read the text as UTF-8.
         case .csv: Data("\u{FEFF}".utf8) + Data(csv.utf8)
         case .html: Data(html.utf8)
-        case .pdf: pdf()
+        case .pdf: Data()
         }
     }
 }

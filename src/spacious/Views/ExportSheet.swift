@@ -10,6 +10,7 @@ struct ExportSheet: View {
     @State private var levels = 3
     @State private var minimumSize: Int64 = 1_000_000
     @State private var failure: String?
+    @State private var isWriting = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -31,9 +32,10 @@ struct ExportSheet: View {
             }
             if let failure { Text(failure).font(.caption).foregroundStyle(.red) }
             HStack {
+                if isWriting { ProgressView().controlSize(.small) }
                 Spacer()
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
-                Button("Export…", action: save).keyboardShortcut(.defaultAction)
+                Button("Export…", action: save).keyboardShortcut(.defaultAction).disabled(isWriting)
             }
         }
         .padding(20)
@@ -46,12 +48,17 @@ struct ExportSheet: View {
         panel.allowedContentTypes = [UTType(filenameExtension: format.fileExtension) ?? .data]
         panel.nameFieldStringValue = "\(report.title) report.\(format.fileExtension)"
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        do {
-            try report.data(as: format).write(to: url, options: .atomic)
-            dismiss()
-            model.reveal([url])
-        } catch {
-            failure = error.localizedDescription
+        isWriting = true
+        failure = nil
+        Task {
+            defer { isWriting = false }
+            do {
+                try await report.data(as: format).write(to: url, options: .atomic)
+                dismiss()
+                model.reveal([url])
+            } catch {
+                failure = error.localizedDescription
+            }
         }
     }
 }

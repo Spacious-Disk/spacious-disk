@@ -160,8 +160,6 @@ struct DuplicatesView: View {
     }
 
     private func trashSelection() {
-        requestTrash(search.groups.flatMap { group in
-            group.copies.filter { search.selection.contains($0.id) }.map { (url: $0.url, size: group.size) }
-        })
+        requestTrash(search.selectedItems)
     }
 }

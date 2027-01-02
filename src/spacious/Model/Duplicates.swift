@@ -26,6 +26,8 @@ enum Duplicates {
         var minimumSize: Int64 = 1_000_000
         /// Also the Library, hidden folders, and system folders, which belong to apps.
         var everywhere = false
+        /// The rules of the user. A scan that folded items away leaves the search to apply them.
+        var exclusions = Exclusions()
         var library = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
         static let system = ["/System", "/Library", "/usr", "/private", "/opt", "/bin", "/sbin", "/cores"]
 
@@ -107,6 +109,7 @@ enum Duplicates {
                 for item in items {
                     let name = item.lastPathComponent
                     if current == folder, known.contains(name) { continue }
+                    if scope.exclusions.skips(name, in: current.path) { continue }
                     guard let values = try? item.resourceValues(forKeys: Set(keys)),
                           values.isSymbolicLink != true, values.isVolume != true, values.isPackage != true else { continue }
                     let url = current.appendingPathComponent(name, isDirectory: values.isDirectory == true)
@@ -244,8 +247,9 @@ final class DuplicateSearch {
     @ObservationIgnored private var task: Task<Void, Never>?
 
     /// Copies the tree first, because the user can change the original during the search.
-    func start(in root: FileNode) {
+    func start(in root: FileNode, exclusions: Exclusions = ScanOptions.current.exclusions) {
         cancel()
+        scope.exclusions = exclusions
         selection = []
         groups = []
         share = nil
@@ -315,6 +319,15 @@ final class DuplicateSearch {
     var selectedBytes: Int64 {
         groups.reduce(0) { sum, group in
             sum + group.copies.reduce(0) { $0 + (selection.contains($1.id) ? $1.ownBytes : 0) }
+        }
+    }
+
+    /// The selected copies with their size on disk, which is what the tree counts.
+    var selectedItems: [(url: URL, size: Int64)] {
+        groups.flatMap { group in
+            group.copies.filter { selection.contains($0.id) }.map { copy in
+                (url: copy.url, size: Duplicates.state(of: copy.url).map { Int64($0.info.st_blocks) * 512 } ?? 0)
+            }
         }
     }
 

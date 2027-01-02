@@ -95,7 +95,7 @@ struct StatisticsView: View {
 
     private func showFiles(_ name: String) {
         guard !name.isEmpty else { return }
-        model.showFiles(FileFilter(text: "." + name))
+        model.showFiles(FileFilter(fileExtension: name))
     }
 }
 

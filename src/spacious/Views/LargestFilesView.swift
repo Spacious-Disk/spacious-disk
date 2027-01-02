@@ -89,6 +89,12 @@ struct LargestFilesView: View {
                 .textFieldStyle(.roundedBorder)
                 .focused($isTyping)
                 .frame(maxWidth: 220)
+            if !filter.fileExtension.isEmpty {
+                Button(".\(filter.fileExtension)", systemImage: "xmark") { model.fileFilter.fileExtension = "" }
+                    .labelStyle(.titleAndIcon)
+                    .controlSize(.small)
+                    .help("Show every extension")
+            }
             Picker("Kind", selection: $model.fileFilter.kind) {
                 ForEach(FileFilter.Kind.allCases) { Text($0.rawValue).tag($0) }
             }

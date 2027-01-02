@@ -77,6 +77,8 @@ final class ScanModel {
     /// Narrows the largest files. The statistics set it too.
     var fileFilter = FileFilter()
     var search = ScanSearch()
+    /// Goes up each time the user asks for the search field.
+    private(set) var searchRequests = 0
     let duplicates = DuplicateSearch()
     /// Changes each time the tree gains or loses an item.
     private(set) var treeVersion = 0
@@ -105,6 +107,8 @@ final class ScanModel {
     /// The scan that the app compares this one with, without its small items. It starts as
     /// the scan before this one, and the user can pick another.
     private(set) var previous: (root: FileNode, date: Date)?
+    /// Goes up with each pick and each new result, so an older load can't replace a newer one.
+    @ObservationIgnored private var comparison = 0
     private(set) var duration: TimeInterval = 0
     var mode: ResultsMode = .folders
     /// Direction of the last navigation, used to pick the push transition edge.
@@ -207,6 +211,7 @@ final class ScanModel {
             guard let self, !Task.isCancelled else { return }
             self.pollTask?.cancel()
             self.duration = Date.now.timeIntervalSince(self.startedAt ?? .now)
+            self.comparison += 1
             if let root = self.root, let date = self.scannedAt,
                let old = SavedScan.tree(of: SavedScan.items(of: root), at: url.path) {
                 self.previous = (old, date)
@@ -249,11 +254,13 @@ final class ScanModel {
     func restore() async {
         let path = location.url.path
         guard let store, ScanStore.keeps(path) else { return }
-        let loaded = await Task.detached(priority: .userInitiated) { () -> (scan: SavedScan, root: FileNode, earlier: [ScanStore.Entry])? in
+        let loaded = await Task.detached(priority: .userInitiated) { () -> (scan: SavedScan, root: FileNode, earlier: [ScanStore.Entry], old: FileNode?)? in
             guard let scan = store.load(path), let root = SavedScan.tree(of: scan.items, at: path) else { return nil }
-            return (scan, root, store.history(of: path).filter { $0.date < scan.scannedAt })
+            let earlier = store.history(of: path).filter { $0.date < scan.scannedAt }
+            let old = earlier.last.flatMap { store.load($0, of: path) }.flatMap { SavedScan.tree(of: $0.items, at: path) }
+            return (scan, root, earlier, old)
         }.value
-        guard let (scan, root, earlier) = loaded, !isScanning, scannedAt.map({ $0 < scan.scannedAt }) ?? true else { return }
+        guard let (scan, root, earlier, old) = loaded, !isScanning, scannedAt.map({ $0 < scan.scannedAt }) ?? true else { return }
         withAnimation(.smooth) {
             disk = scan.disk
             accountForDisk(in: root)
@@ -272,20 +279,25 @@ final class ScanModel {
             isRestored = true
             phase = .finished
             earlierScans = earlier
+            duplicates.reset()
+            comparison += 1
+            // The other locations take this over in `onFinish`, so it must be here by then.
+            if let old, let last = earlier.last { previous = (old, last.date) }
         }
         onFinish?()
-        if let last = earlier.last { await compare(with: last) }
     }
 
     /// Picks the scan that the app compares the current one with (ADR-0036).
     func compare(with entry: ScanStore.Entry) async {
         let path = location.url.path
+        comparison += 1
+        let request = comparison
         guard let store, previous?.date != entry.date else { return }
         let old = await Task.detached(priority: .userInitiated) {
             store.load(entry, of: path).flatMap { SavedScan.tree(of: $0.items, at: path) }
         }.value
         // A new scan can end, or the results can come from a wider one, in the meantime.
-        guard let old, earlierScans.contains(entry) else { return }
+        guard let old, request == comparison else { return }
         previous = (old, entry.date)
     }
 
@@ -319,7 +331,10 @@ final class ScanModel {
                 try? store.record(scan)
                 return store.history(of: path).filter { $0.date < date }
             }.value
-            if let earlier, self.scannedAt == date { self.earlierScans = earlier }
+            guard let earlier, self.scannedAt == date else { return }
+            self.earlierScans = earlier
+            // A scan can start before the saved one has loaded. Then the history has the last one.
+            if self.previous == nil, let last = earlier.last { await self.compare(with: last) }
         }
     }
 
@@ -362,6 +377,8 @@ final class ScanModel {
               scannedAt.map({ $0 < date }) ?? true,
               let top = other.root, let node = top.node(at: path), node !== top, node.isDirectory,
               !other.skippedList.contains(where: { $0.path == path }) else { return false }
+        duplicates.reset()
+        comparison += 1
         root = node
         current = node
         largestFiles = node.largestFiles(limit: ScanOptions.current.largestFilesLimit)
@@ -389,6 +406,7 @@ final class ScanModel {
         guard let root, root.lineage.first === top else { return }
         if (root.url.path + "/").hasPrefix(path + "/") {
             // The folder of this location is gone, so there is nothing to show.
+            duplicates.reset()
             self.root = nil
             current = nil
             largestFiles = []
@@ -435,6 +453,11 @@ final class ScanModel {
     func showFiles(_ filter: FileFilter) {
         fileFilter = filter
         withAnimation(.smooth) { mode = .files }
+    }
+
+    func find() {
+        searchRequests += 1
+        withAnimation(.smooth) { mode = .search }
     }
 
     /// Opens the folder that holds an item.
@@ -490,9 +513,11 @@ final class ScanModel {
             }
             return true
         }
+        var moved = 0
         for item in items {
             do {
                 try moveItem(item.url)
+                moved += 1
                 let path = item.url.path
                 withAnimation(.smooth) {
                     // The tree can belong to a wider scan, so start at its top.
@@ -500,6 +525,8 @@ final class ScanModel {
                     let count = top?.applyRemoval(ofPath: path, bytes: item.size)
                     addToTrash(path, bytes: item.size, items: count ?? 0)
                     dropFromLists(path)
+                    // Another view can remove the folder that the Folders view shows.
+                    if let current, (current.url.path + "/").hasPrefix(path + "/") { self.current = root }
                     if let top { onRemoval?(path, top) }
                 }
             } catch {
@@ -507,7 +534,7 @@ final class ScanModel {
             }
         }
         refreshDisk()
-        if failures.count < items.count { save(after: .seconds(1)) }
+        if moved > 0 { save(after: .seconds(1)) }
         return failures
     }
 
@@ -624,7 +651,7 @@ final class SessionStore {
 
 /// The space on one disk. Used holds files, Available holds none, and the two add
 /// up to the total. Files that macOS can clear count as Used.
-struct VolumeInfo: Codable {
+struct VolumeInfo: Codable, Sendable {
     let name: String
     let total: Int64
     let available: Int64

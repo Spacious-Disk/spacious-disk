@@ -63,11 +63,13 @@ struct FileFilter: Equatable {
     }
 
     var text = ""
+    /// Only files with this extension, in lowercase. The statistics set it.
+    var fileExtension = ""
     var kind: Kind = .any
     var age: Age = .any
 
     private var words: String { text.trimmingCharacters(in: .whitespaces) }
-    var isOn: Bool { !words.isEmpty || kind != .any || age != .any }
+    var isOn: Bool { !words.isEmpty || !fileExtension.isEmpty || kind != .any || age != .any }
 
     func apply(to files: [LargeFile], now: Date = .now) -> [LargeFile] {
         guard isOn else { return files }
@@ -78,6 +80,7 @@ struct FileFilter: Equatable {
             }
             guard words.isEmpty || file.name.localizedStandardContains(words)
                     || file.location.localizedStandardContains(words) else { return false }
+            guard fileExtension.isEmpty || ScanStatistics.fileExtension(of: file.name) == fileExtension else { return false }
             return kind == .any || Kind(of: file) == kind
         }
     }
