@@ -3,6 +3,7 @@ import SwiftUI
 struct ResultsView: View {
     @Bindable var model: ScanModel
     @AppStorage(SettingsKey.confirmTrash) private var confirmTrash = true
+    @AppStorage(SettingsKey.folderStyle) private var folderStyle: FolderStyle = .list
     @State private var pendingTrash: [(url: URL, size: Int64)] = []
     @State private var showTrashConfirm = false
     @State private var trashErrors: [String] = []
@@ -15,6 +16,10 @@ struct ResultsView: View {
             .pickerStyle(.segmented)
             .labelsHidden()
             .frame(width: 380)
+            .frame(maxWidth: .infinity)
+            .overlay(alignment: .trailing) {
+                if model.mode == .folders { stylePicker }
+            }
 
             SkippedFoldersNotice(count: model.skippedFolders, folders: model.skippedList,
                                  hasUnknown: model.root?.children.contains(where: \.isUnknown) ?? false,
@@ -27,7 +32,7 @@ struct ResultsView: View {
                 switch model.mode {
                 case .folders:
                     if let current = model.current {
-                        FolderBrowser(model: model, folder: current, requestTrash: requestTrash)
+                        FolderBrowser(model: model, folder: current, style: folderStyle, requestTrash: requestTrash)
                             .id(current.id)
                             .transition(.asymmetric(insertion: .push(from: model.forward ? .trailing : .leading),
                                                     removal: .opacity))
@@ -61,6 +66,18 @@ struct ResultsView: View {
         }
     }
 
+    private var stylePicker: some View {
+        Picker("Style", selection: $folderStyle.animation(.smooth)) {
+            Label("List and Chart", systemImage: "list.bullet").tag(FolderStyle.list)
+            Label("Treemap", systemImage: "rectangle.split.3x3").tag(FolderStyle.treemap)
+        }
+        .pickerStyle(.segmented)
+        .labelStyle(.iconOnly)
+        .labelsHidden()
+        .fixedSize()
+        .help("Show the folder as a list or as a treemap (⌘T)")
+    }
+
     private var trashTitle: String {
         let total = pendingTrash.reduce(Int64(0)) { $0 + $1.size }
         let label = pendingTrash.count == 1 ? "“\(pendingTrash[0].url.lastPathComponent)”"
@@ -85,6 +102,7 @@ struct ResultsView: View {
 struct FolderBrowser: View {
     let model: ScanModel
     let folder: FileNode
+    var style = FolderStyle.list
     let requestTrash: ([(url: URL, size: Int64)]) -> Void
     @State private var selection = Set<FileNode.ID>()
     /// The item under the pointer, as a path or as `ChartSlices.otherID`.
@@ -97,17 +115,23 @@ struct FolderBrowser: View {
         VStack(spacing: 14) {
             Breadcrumbs(model: model, folder: folder)
 
-            HStack(alignment: .top, spacing: 14) {
-                // In a short window, the chart card scrolls.
-                ViewThatFits(in: .vertical) {
-                    chart
-                    ScrollView { chart }
-                        .frame(width: 356)
-                }
-                .glassCard()
-
-                list
+            if style == .treemap {
+                TreemapView(model: model, folder: folder, requestTrash: requestTrash)
+                    .transition(.opacity)
+            } else {
+                HStack(alignment: .top, spacing: 14) {
+                    // In a short window, the chart card scrolls.
+                    ViewThatFits(in: .vertical) {
+                        chart
+                        ScrollView { chart }
+                            .frame(width: 356)
+                    }
                     .glassCard()
+
+                    list
+                        .glassCard()
+                }
+                .transition(.opacity)
             }
         }
         .onChange(of: folder.size, initial: true) { changes = model.changes(in: folder) }
