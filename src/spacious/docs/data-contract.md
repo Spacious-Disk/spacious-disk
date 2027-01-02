@@ -2,14 +2,14 @@
 title: "Data Contract: Spacious Disk"
 summary: "Defines the preferences and the saved scans that the app stores."
 status: "active"
-version: "0.4.0"
+version: "0.5.0"
 ---
 # Data Contract - Spacious Disk
 
 **Component:** spacious
 **Feature:** 0000002-component-docs
 **Owner:** spacious
-**Schema Version:** 0.4.0
+**Schema Version:** 0.5.0
 
 The app stores eight preferences in `UserDefaults`. `SettingsKey` in `AppSettings.swift` names each key. The app also keeps the last scan of each location in a file.
 
@@ -24,7 +24,7 @@ The app stores eight preferences in `UserDefaults`. `SettingsKey` in `AppSetting
 | `packagesAsFiles` | Bool | yes | `true` | `true`, `false` |
 | `childLimit` | Int | yes | `250` | 100, 250, 500, 1000 |
 | `largestFilesLimit` | Int | yes | `200` | 100, 200, 500, 1000 |
-| `folderStyle` | String | yes | `list` | `list`, `treemap` |
+| `folderStyle` | String | yes | `list` | `list`, `treemap`, `details` |
 
 A key stays absent until the user changes its setting. The app then uses the default.
 
@@ -53,3 +53,4 @@ A key stays absent until the user changes its setting. The app then uses the def
 | M-002 | 0.2.0 | `keepResults` and the saved scans | applied | no |
 | M-003 | 0.3.0 | `folderStyle`, the style of the Folders view | applied | no |
 | M-004 | 0.4.0 | `statistics`, an optional field in a saved scan | applied | no |
+| M-005 | 0.5.0 | `details`, one more value for `folderStyle` | applied | no |

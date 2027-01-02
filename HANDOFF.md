@@ -95,6 +95,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
   - Ranked list with icon, name, percentage, size and a proportional bar. An arrow shows a change of 10 MB or more since the scan before
   - Double-click a folder to drill in; ⌘↑ or the breadcrumbs to go back
 - **Treemap:** another style of the Folders view. Nested areas show up to four levels, and a caption names the item under the pointer. Click to select, double-click to open
+- **Details:** a third style of the Folders view. An expandable table with size, shares, items, and last change. A click on a column sorts every level
 - **Largest Files view:** a table of the biggest files and bundles anywhere in the scan (name, size bar, modified date, location), with a summary of the top 10 and the current selection
   - A filter bar narrows the table by name or folder, kind, and age. It covers only the files that the scan kept
 - **Statistics view:** kinds and age groups as bars, and a table of extensions. It counts every file, as of the scan. A kind or an extension leads to its largest files
@@ -111,6 +112,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 | Switch the view | Picker, View menu, or ⌘1 to ⌘6 |
 | Search the scan | View menu, or ⌘F |
 | Switch between list and treemap | Picker, View menu, or ⌘T |
+| Show the details | Picker, View menu, or ⌥⌘T |
 | Open folder | Double-click, or Open in the context menu |
 | Enclosing folder | ⌘↑ or breadcrumbs |
 | Show in Finder | Context menu, or double-click a file |
@@ -244,6 +246,7 @@ flowchart LR
 | `Views/SearchView.swift` | The search fields and the table of results |
 | `Views/DuplicatesView.swift` | The options, the progress, and the groups |
 | `Views/StatisticsView.swift` | Kinds, age groups, and the table of extensions |
+| `Views/DetailsView.swift` | The expandable table and its rows (ADR-0034) |
 | `Views/TreemapView.swift` | The treemap in one `Canvas`, with its caption and menu |
 | `Views/UsageChart.swift` | Swift Charts `SectorMark` ring, centre label, legend |
 | `Theme/Motion.swift` | The Reduce Motion rule for each window |
@@ -354,6 +357,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Scan the startup disk and press `⌘4`. The **Statistics** view looks right. A click on a kind and a double-click on an extension list the matching files.
 - [ ] Press `⌘F` after a scan and type a name. Results follow the typing, each menu narrows them, and a double-click opens the folder of a result.
 - [ ] Open **Duplicates** and search Downloads. The groups look right. One copy in each group stays out of reach, and a move to the Trash takes only the selected copies.
+- [ ] Press `⌥⌘T` in the **Folders** view. Folders expand in place, each column sorts every level, and the menu acts on items at any level.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---

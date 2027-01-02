@@ -62,6 +62,22 @@ struct LayoutTests {
         }
     }
 
+    @Test("The details stay inside a small window")
+    func detailsFit() async throws {
+        let temp = try TempFolder()
+        let model = try await finished(temp)
+        let root = try #require(model.root)
+        let host = NSHostingView(rootView: FolderBrowser(model: model, folder: root, style: .details, requestTrash: { _ in }))
+        host.sizingOptions = []
+        host.frame = CGRect(origin: .zero, size: Self.small)
+        host.layoutSubtreeIfNeeded()
+        let views = scrollViews(in: host)
+        #expect(!views.isEmpty)
+        for view in views {
+            #expect(host.bounds.insetBy(dx: -1, dy: -1).contains(view.convert(view.bounds, to: host)))
+        }
+    }
+
     @Test("The detail view never sets the height of the window")
     func noMinimumHeight() async throws {
         let temp = try TempFolder()

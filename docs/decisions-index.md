@@ -39,6 +39,7 @@
 | [ADR-0031](adr/0031-statistics.md) | Count types and ages during the scan | accepted |
 | [ADR-0032](adr/0032-scan-search.md) | Search the tree in memory | accepted |
 | [ADR-0033](adr/0033-duplicates.md) | Find duplicates by content and protect one copy | accepted |
+| [ADR-0034](adr/0034-details-tree.md) | Add the tree as a third style of the Folders view | accepted |
 
 ## Status key
 

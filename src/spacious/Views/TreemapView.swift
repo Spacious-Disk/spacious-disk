@@ -2,7 +2,7 @@ import SwiftUI
 
 /// How the Folders view draws a folder.
 enum FolderStyle: String {
-    case list, treemap
+    case list, treemap, details
 }
 
 /// Several levels of a folder at once. One canvas draws every area, because a view for

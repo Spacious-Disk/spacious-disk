@@ -42,6 +42,7 @@ macOS protects folders such as Mail and Safari. To scan them:
 - The **Folders** view shows a ranked list and a ring chart of the top eight items. Double-click a folder to open it, and press ⌘↑ to go up one level.
 - Point at a chart segment to highlight its row, or at a row to highlight its segment. Click a segment to select its row.
 - A treemap shows up to four levels of a folder at once. Press ⌘T to switch between the list and the treemap. Double-click an area to open its folder.
+- The details show every level in one table. Press ⌥⌘T, expand folders in place, and click a column to sort each level.
 - The **Largest Files** view lists the biggest files anywhere in the scan. Filter them by name or folder, kind, and time since the last change.
 - The **Suggestions** view groups large items that people often remove, such as caches and old downloads. The app removes nothing by itself.
 - The **Statistics** view shows the space of each kind, age group, and extension over every file. Click a kind, or double-click an extension, to list its largest files.

@@ -41,7 +41,7 @@ If a folder refuses a read, the scan gives it size 0. `ScanProgress` keeps its p
 ## Chart and list
 
 `ChartSlices` holds the segments of the ring chart. It also finds the segment under the pointer. `FolderBrowser` keeps one hover state for the chart, the legend, and the list.
-`Treemap` lays out nested areas, and `TreemapView` draws them in one canvas (ADR-0030).
+`Treemap` lays out nested areas, and `TreemapView` draws them in one canvas (ADR-0030). `DetailsView` shows every level in one table (ADR-0034).
 The spacebar opens the system preview through `QuickLook.swift`.
 
 `ScanSearch` searches a flat list of the tree off the main actor (ADR-0032).
