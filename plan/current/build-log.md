@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-02T07:16:09Z)
+- Track: light (one tally in the scanner and one view) (2027-01-02T07:16:10Z)
+- Baseline: swift test passes 131 of 131 in CI on this tree (2027-01-02T07:16:10Z)
+- Version: 0.28.0 (minor bump from 0.27.0) (2027-01-02T07:16:10Z)
+- Backlog pickup: none for this feature (2027-01-02T07:16:11Z)
+- P0 exchange (expected behaviour): Q: what does the view count? / A: Every file of the scan, also those that a folder folds away (2027-01-02T07:16:11Z)
+- P0 exchange (edge case): Q: what about a location that shares a wider scan? / A: It counts the files in the shared tree and says that small ones are missing (2027-01-02T07:16:11Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests compare the tally with files of known kinds and dates, and a picture shows the view (2027-01-02T07:16:12Z)
+- P0 exchange (version bump): Q: which version? / A: 0.28.0 (2027-01-02T07:16:12Z)
+- Design confirmed: agent (2027-01-02T07:16:16Z)
