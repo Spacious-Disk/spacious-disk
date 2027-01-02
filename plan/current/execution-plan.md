@@ -45,7 +45,7 @@ No stored data changes.
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U1 | none | src/spacious/CommandLine.swift, src/spacious/tests/CommandLineTests.swift | 1 | The docs describe the change | none |
+| U1 | none | src/spacious/Model/CommandLine.swift, src/spacious/tests/CommandLineTests.swift | 1 | The docs describe the change | none |
 | U2 living docs | U1 | README.md, HANDOFF.md, docs/, product.yml, src/spacious/component.yml, SpaciousDisk.xcodeproj | 2 | The docs record the finished change | none |
 
 ## Assumptions

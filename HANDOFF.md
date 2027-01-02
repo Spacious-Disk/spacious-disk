@@ -227,7 +227,7 @@ flowchart LR
 | File | Responsibility |
 |---|---|
 | `Package.swift` | Executable target, macOS 15 minimum, Swift 5 language mode |
-| `CommandLine.swift` | `CommandLineTool`, which scans without a window (ADR-0038) |
+| `Model/CommandLine.swift` | `CommandLineTool`, which scans without a window (ADR-0038) |
 | `SpaciousApp.swift` | `@main`, which picks the command line or the app, WindowGroup and Settings scenes, `AppDelegate` (makes the app a normal foreground app when run from SwiftPM), applies the appearance |
 | `Model/FileNode.swift` | `@Observable` tree node (weak `parent`, sorted `children`, `lineage`, `applyRemoval`); `LargeFile` struct |
 | `Model/Disks.swift` | `Disks`, which finds the disks for the sidebar (ADR-0026) |

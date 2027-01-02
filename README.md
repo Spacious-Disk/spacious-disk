@@ -125,12 +125,12 @@ Press ⌘, to open the settings:
 ```
 src/spacious/
 ├── App/                     Icon and entitlements
-├── CommandLine.swift        Scan without a window
 ├── SpaciousApp.swift        App entry, Settings scene, appearance handling
 ├── Model/
 │   ├── FileNode.swift       Observable tree node and LargeFile
 │   ├── Disks.swift          Connected disks for the sidebar
 │   ├── DiskScanner.swift    Concurrent directory walker
+│   ├── CommandLine.swift    Scan without a window
 │   ├── Duplicates.swift     Search for files with the same content
 │   ├── Exclusions.swift     Rules for what a scan leaves out
 │   ├── FileFilter.swift     Filter for the largest files
