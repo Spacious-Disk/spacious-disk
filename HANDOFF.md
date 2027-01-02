@@ -127,6 +127,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 | General | Appearance: Automatic / Light / Dark (picked from mini window previews) | Automatic |
 | General | Ask before moving items to the Trash | On |
 | General | Remember earlier scans | On |
+| Exclusions | Folders and names that a scan leaves out | None |
 | Scanning | Include hidden files and folders | On (`~/Library` is often the biggest) |
 | Scanning | Treat apps and bundles as single items | On |
 | Scanning | Items listed per folder (100 / 250 / 500 / 1,000) | 250 |
@@ -230,6 +231,7 @@ flowchart LR
 | `Model/Disks.swift` | `Disks`, which finds the disks for the sidebar (ADR-0026) |
 | `Model/DiskScanner.swift` | `ScanProgress` (NSLock) and `DiskScanner` |
 | `Model/Duplicates.swift` | `Duplicates`, the finder, and `DuplicateSearch`, its state and selection (ADR-0033) |
+| `Model/Exclusions.swift` | `Exclusions`, the rules for what a scan leaves out (ADR-0037) |
 | `Model/FileFilter.swift` | `FileFilter`, which narrows the largest files by name, kind, and age (ADR-0027) |
 | `Model/Report.swift` | `Report`, which holds the results of one folder and writes CSV and HTML (ADR-0035) |
 | `Model/SavedScan.swift` | `SavedScan` and `ScanStore`, which keep the last scan of each location (ADR-0028) |
@@ -252,6 +254,7 @@ flowchart LR
 | `Views/ExportSheet.swift` | The format, the levels, and the smallest item of a report |
 | `Views/ReportPages.swift` | The pages of a PDF report |
 | `Views/ChangesView.swift` | The chart of the history and the table of changes |
+| `Settings/ExclusionSettings.swift` | The list of rules, the notice, and the menu command |
 | `Views/StatisticsView.swift` | Kinds, age groups, and the table of extensions |
 | `Views/DetailsView.swift` | The expandable table and its rows (ADR-0034) |
 | `Views/TreemapView.swift` | The treemap in one `Canvas`, with its caption and menu |
@@ -367,6 +370,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Press `⌥⌘T` in the **Folders** view. Folders expand in place, each column sorts every level, and the menu acts on items at any level.
 - [ ] Press `⌘E` after a scan and save a report in each format. The CSV opens in Numbers, the HTML opens in Safari, and the PDF opens in Preview.
 - [ ] Scan a folder twice, with a large new file between the scans. **Changes** lists the file, and the list still shows it after a restart of the app.
+- [ ] Right-click a folder and choose **Leave Out of Scans**, then rescan. The folder stays out, a notice says so, and **Settings** lists the rule.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---
