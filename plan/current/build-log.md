@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-02T07:41:55Z)
+- Track: light (one more style of the Folders view) (2027-01-02T07:41:56Z)
+- Baseline: swift test passes 156 of 156 in CI on this tree (2027-01-02T07:41:56Z)
+- Version: 0.31.0 (minor bump from 0.30.0) (2027-01-02T07:41:56Z)
+- Backlog pickup: none for this feature (2027-01-02T07:41:56Z)
+- P0 exchange (expected behaviour): Q: how does the user sort? / A: A click on a column title sorts every level (2027-01-02T07:41:57Z)
+- P0 exchange (edge case): Q: where does the entry for small items go? / A: It stays last at each level, whatever the order (2027-01-02T07:41:57Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests check the order at each level, and a picture shows the table (2027-01-02T07:41:57Z)
+- P0 exchange (version bump): Q: which version? / A: 0.31.0 (2027-01-02T07:41:58Z)
+- Design confirmed: agent (2027-01-02T07:41:59Z)
