@@ -127,6 +127,8 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 |---|---|---|
 | General | Appearance: Automatic / Light / Dark (picked from mini window previews) | Automatic |
 | General | Ask before moving items to the Trash | On |
+| General | Warn when a disk has less than | 10 GB |
+| General | Also send a notification | Off |
 | General | Remember earlier scans | On |
 | Exclusions | Folders and names that a scan leaves out | None |
 | Scanning | Include hidden files and folders | On (`~/Library` is often the biggest) |
@@ -238,6 +240,7 @@ flowchart LR
 | `Model/Report.swift` | `Report`, which holds the results of one folder and writes CSV and HTML (ADR-0035) |
 | `Model/SavedScan.swift` | `SavedScan` and `ScanStore`, which keep the last scan of each location (ADR-0028) |
 | `Model/ScanHistory.swift` | The history in `ScanStore`, and `ScanChange`, which compares two trees (ADR-0036) |
+| `Model/SpaceAlert.swift` | `SpaceAlert`, which finds the disks with little space left (ADR-0039) |
 | `Model/ScanSearch.swift` | `ScanSearch`, which finds items in the tree (ADR-0032) |
 | `Model/ScanStatistics.swift` | `ScanStatistics`, `Tally`, and `AgeGroup` (ADR-0031) |
 | `Model/Treemap.swift` | `Treemap`, which lays out the nested areas (ADR-0030) |
@@ -257,6 +260,7 @@ flowchart LR
 | `Views/ReportPages.swift` | The pages of a PDF report |
 | `Views/ChangesView.swift` | The chart of the history and the table of changes |
 | `Settings/ExclusionSettings.swift` | The list of rules, the notice, and the menu command |
+| `Views/SpaceNotice.swift` | The notice, the check every 5 minutes, and its settings |
 | `Views/StatisticsView.swift` | Kinds, age groups, and the table of extensions |
 | `Views/DetailsView.swift` | The expandable table and its rows (ADR-0034) |
 | `Views/TreemapView.swift` | The treemap in one `Canvas`, with its caption and menu |
@@ -374,6 +378,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Scan a folder twice, with a large new file between the scans. **Changes** lists the file, and the list still shows it after a restart of the app.
 - [ ] Right-click a folder and choose **Leave Out of Scans**, then rescan. The folder stays out, a notice says so, and **Settings** lists the rule.
 - [ ] Follow the README to scan from Terminal and on a schedule. The report appears, and the **Changes** view shows a scan that used `--remember`.
+- [ ] In **Settings**, set the limit above the space left on a disk. The notice shows, **Hide** removes it, and the notification arrives once after you allow it.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---
