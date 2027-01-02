@@ -3,13 +3,14 @@ import SwiftUI
 /// Flat ranking of the biggest individual files (and packages) found anywhere
 /// in the scan — usually the quickest wins for freeing space.
 struct LargestFilesView: View {
-    let model: ScanModel
+    @Bindable var model: ScanModel
     let requestTrash: ([(url: URL, size: Int64)]) -> Void
     @State private var selection = Set<LargeFile.ID>()
     @State private var preview: URL?
-    @State private var filter = FileFilter()
     /// While the user types, ⌘⌫ belongs to the text field and not to the Trash.
     @FocusState private var isTyping: Bool
+
+    private var filter: FileFilter { model.fileFilter }
 
     var body: some View {
         let shown = filter.apply(to: model.largestFiles)
@@ -84,14 +85,14 @@ struct LargestFilesView: View {
 
     private func filterBar(shown: Int) -> some View {
         HStack(spacing: 10) {
-            TextField("Name or folder", text: $filter.text)
+            TextField("Name or folder", text: $model.fileFilter.text)
                 .textFieldStyle(.roundedBorder)
                 .focused($isTyping)
                 .frame(maxWidth: 220)
-            Picker("Kind", selection: $filter.kind) {
+            Picker("Kind", selection: $model.fileFilter.kind) {
                 ForEach(FileFilter.Kind.allCases) { Text($0.rawValue).tag($0) }
             }
-            Picker("Age", selection: $filter.age) {
+            Picker("Age", selection: $model.fileFilter.age) {
                 ForEach(FileFilter.Age.allCases) { Text($0.rawValue).tag($0) }
             }
             Spacer(minLength: 0)
@@ -101,7 +102,7 @@ struct LargestFilesView: View {
                 .monospacedDigit()
                 .help("The filter covers the largest files of this scan. Settings holds their number.")
             if filter.isOn {
-                Button("Clear Filter", systemImage: "xmark.circle.fill") { filter = FileFilter() }
+                Button("Clear Filter", systemImage: "xmark.circle.fill") { model.fileFilter = FileFilter() }
                     .labelStyle(.iconOnly)
                     .buttonStyle(.plain)
                     .foregroundStyle(.secondary)

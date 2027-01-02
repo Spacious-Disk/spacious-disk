@@ -8,7 +8,7 @@ Spacious Disk is one macOS app with one component, `src/spacious`. Its manifest 
 |------|-------|-----|
 | Bundle | `src/spacious/App` | Holds the icon and the entitlements for `SpaciousDisk.xcodeproj` |
 | App entry | `SpaciousApp.swift` | Opens the main window and the settings, and applies the appearance |
-| Model | `FileNode.swift`, `DiskScanner.swift`, `Disks.swift`, `FileFilter.swift`, `SavedScan.swift`, `ScanModel.swift`, `Suggestions.swift`, `Treemap.swift` | Finds disks (ADR-0026), scans, holds the results, finds suggestions, and moves items to the Trash |
+| Model | `FileNode.swift`, `DiskScanner.swift`, `Disks.swift`, `FileFilter.swift`, `SavedScan.swift`, `ScanModel.swift`, `ScanStatistics.swift`, `Suggestions.swift`, `Treemap.swift` | Finds disks (ADR-0026), scans, holds the results, finds suggestions, and moves items to the Trash |
 | Settings | `AppSettings.swift`, `SettingsView.swift` | Names the preferences and shows them |
 | Theme | `Palette.swift`, `Motion.swift` | Holds the colours, the Liquid Glass fallback, and the Reduce Motion rule |
 | Views | `ContentView.swift` and the files beside it | Show the sidebar, the scan, and the results |
@@ -32,7 +32,7 @@ flowchart LR
 2. `DiskScanner` reads folders in parallel down to two levels below the root.
 3. It measures allocated size. It skips symbolic links, mounted volumes, and the second name of the startup disk (ADR-0018). It counts each hard-linked file once.
 4. Each folder keeps its largest children, up to `childLimit`. During the scan, it folds the rest into one aggregate entry. Files share the URL of their folder (ADR-0019).
-5. The scan keeps the largest files, up to `largestFilesLimit`. A filter narrows this list (ADR-0027).
+5. The scan keeps the largest files, up to `largestFilesLimit`. A filter narrows this list (ADR-0027). A tally counts every file by extension and age (ADR-0031).
 6. `Suggestions` searches the finished tree for five kinds of large item. ADR-0013 lists the rules.
 7. For a whole disk, `ScanModel` sets the total to Used. One item holds the macOS volumes, and another fills the gap (ADR-0017, ADR-0020).
 

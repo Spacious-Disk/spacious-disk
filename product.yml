@@ -1,8 +1,8 @@
 # product.yml: product-level version manifest.
 id: "spacious-disk"
 name: "Spacious Disk"
-version: "0.27.0"
-feature: "0000029-treemap"
+version: "0.28.0"
+feature: "0000030-statistics"
 
 # The version comes from the component manifest below. See ADR-0004.
 versionPolicy: "max-component-version"
