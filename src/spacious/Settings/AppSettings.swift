@@ -11,6 +11,8 @@ enum SettingsKey {
     static let keepResults = "keepResults"
     static let folderStyle = "folderStyle"
     static let exclusions = "exclusions"
+    static let lowSpaceLimit = "lowSpaceLimit"
+    static let notifyLowSpace = "notifyLowSpace"
 }
 
 enum Appearance: String, CaseIterable, Identifiable {

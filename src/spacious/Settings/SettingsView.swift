@@ -44,6 +44,8 @@ struct GeneralSettings: View {
                 Toggle("Ask before moving items to the Trash", isOn: $confirmTrash)
             }
 
+            SpaceSettings()
+
             Section {
                 Toggle(isOn: $keepResults) {
                     Text("Remember earlier scans")

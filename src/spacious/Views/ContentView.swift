@@ -8,6 +8,7 @@ struct ContentView: View {
     @State private var disks = Disks.external()
     @State private var customLocations: [Location] = []
     @State private var model: ScanModel?
+    @State private var alert = SpaceAlert()
 
     var body: some View {
         NavigationSplitView {
@@ -19,16 +20,20 @@ struct ContentView: View {
         } detail: {
             ZStack {
                 Backdrop()
-                if let model {
-                    DetailView(model: model)
-                        .id(model.location)
-                        .transition(.opacity.combined(with: .scale(scale: 0.985)))
+                VStack(spacing: 0) {
+                    SpaceNotice(alert: alert, selected: selection) { selection = $0 }
+                    if let model {
+                        DetailView(model: model)
+                            .id(model.location)
+                            .transition(.opacity.combined(with: .scale(scale: 0.985)))
+                    }
                 }
             }
             .animation(.smooth(duration: 0.3), value: model?.location)
         }
         .tint(Palette.accent)
         .menuState(model: model, chooseFolder: chooseFolder)
+        .modifier(SpaceWatch(alert: alert, disks: disks))
         .onReceive(diskChanges) { _ in updateDisks() }
         .onChange(of: selection, initial: true) { _, location in
             model = location.map { store.session(for: $0) }
