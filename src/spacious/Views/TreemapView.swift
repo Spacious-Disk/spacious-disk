@@ -21,7 +21,7 @@ struct TreemapView: View {
     private struct Layout: Equatable {
         let size: CGSize
         let bytes: Int64
-        let items: Int
+        let version: Int
     }
 
     var body: some View {
@@ -37,8 +37,9 @@ struct TreemapView: View {
                     .gesture(SpatialTapGesture(count: 2).onEnded { activate(node(at: $0.location)) })
                     .simultaneousGesture(SpatialTapGesture().onEnded { selected = node(at: $0.location) })
                     .contextMenu { menu }
-                    .onChange(of: Layout(size: geo.size, bytes: folder.size, items: folder.itemCount), initial: true) { _, layout in
+                    .onChange(of: Layout(size: geo.size, bytes: folder.size, version: model.treeVersion), initial: true) { _, layout in
                         cells = Treemap.cells(of: folder, in: layout.size)
+                        hovered = nil
                         if let node = selected, !cells.contains(where: { $0.node === node }) { selected = nil }
                     }
             }

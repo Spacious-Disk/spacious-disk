@@ -32,11 +32,16 @@ extension Report {
     }
 
     @MainActor private var pages: [AnyView] {
-        let folders = Array(rows.filter { $0.kind != "File" }.dropFirst().prefix(Self.folderLimit))
+        let all = Array(rows.filter { $0.kind != "File" }.dropFirst())
+        // A folder is never smaller than its items, so the largest ones include their parents.
+        let largestFirst = all.indices.sorted { (all[$0].size, $1) > (all[$1].size, $0) }
+        let folders = largestFirst.prefix(Self.folderLimit).sorted().map { all[$0] }
+        let isCut = all.count > folders.count
+        let note = isCut ? "The \(folders.count.formatted()) largest of \(all.count.formatted()). A CSV or HTML report lists them all." : ""
         var pages = [AnyView(ReportCover(report: self))]
         for start in stride(from: 0, to: folders.count, by: Self.rowsPerPage) {
             let part = folders[start..<min(start + Self.rowsPerPage, folders.count)]
-            pages.append(AnyView(ReportList(title: "Folders", lines: part.map {
+            pages.append(AnyView(ReportList(title: "Folders", note: start == 0 ? note : "", lines: part.map {
                 ReportLine(name: $0.name, indent: $0.level - 1, detail: "", size: $0.size, share: $0.share)
             })))
         }
@@ -84,11 +89,13 @@ private struct ReportCover: View {
 
 private struct ReportList: View {
     let title: String
+    var note = ""
     let lines: [ReportLine]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.system(size: 13, weight: .semibold)).padding(.bottom, 2)
+            if !note.isEmpty { Text(note).font(.system(size: 9)).foregroundStyle(.secondary) }
             ForEach(Array(lines.enumerated()), id: \.offset) { $0.element }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

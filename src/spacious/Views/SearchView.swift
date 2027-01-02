@@ -26,6 +26,7 @@ struct SearchView: View {
         }
         .task(id: Request(search: model.search, version: model.treeVersion)) { await search() }
         .onAppear { isTyping = true }
+        .onChange(of: model.searchRequests) { isTyping = true }
     }
 
     private func search() async {

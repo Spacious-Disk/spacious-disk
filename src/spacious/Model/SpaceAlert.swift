@@ -29,8 +29,9 @@ final class SpaceAlert {
     }
 
     /// A small disk would always be below a limit for a large one, so a tenth of it counts.
-    nonisolated static func isLow(_ disk: VolumeInfo, limit: Int64) -> Bool {
-        disk.available < min(limit, disk.total / 10)
+    /// `margin` raises the limit, in percent.
+    nonisolated static func isLow(_ disk: VolumeInfo, limit: Int64, margin: Int64 = 0) -> Bool {
+        disk.available < min(limit, disk.total / 10) / 100 * (100 + margin)
     }
 
     func check(_ locations: [Location], limit: Int64, notifies: Bool) {
@@ -39,7 +40,7 @@ final class SpaceAlert {
             guard let disk = readDisk(location) else { continue }
             guard Self.isLow(disk, limit: limit) else {
                 // The margin stops a disk near the limit from warning again and again.
-                if !Self.isLow(disk, limit: limit + limit / 5) {
+                if !Self.isLow(disk, limit: limit, margin: 20) {
                     notified.remove(location)
                     hidden.remove(location)
                 }

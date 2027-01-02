@@ -71,11 +71,16 @@ struct CommandLineTool {
     }
 
     private func scan(_ options: Options) async -> Int32 {
-        let folder = URL(fileURLWithPath: (options.folder as NSString).expandingTildeInPath, isDirectory: true).standardizedFileURL
+        var folder = URL(fileURLWithPath: (options.folder as NSString).expandingTildeInPath, isDirectory: true).standardizedFileURL
         var isDirectory: ObjCBool = false
         guard FileManager.default.fileExists(atPath: folder.path, isDirectory: &isDirectory), isDirectory.boolValue else {
             complain("There is no folder at \(folder.path).")
             return 1
+        }
+        // A scan skips symbolic links, also the one that the user names.
+        if (try? folder.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink) == true, let real = realpath(folder.path, nil) {
+            folder = URL(fileURLWithPath: String(cString: real), isDirectory: true)
+            free(real)
         }
         // Look before the scan, because the scan can take minutes.
         if let output = options.output, !options.replaces, FileManager.default.fileExists(atPath: output.path) {
@@ -87,6 +92,10 @@ struct CommandLineTool {
         model.start()
         while model.isScanning { try? await Task.sleep(for: .milliseconds(50)) }
         await model.saving?.value
+        if model.skippedList.contains(where: { $0.path == folder.path }) {
+            complain("macOS refused to open \(folder.path).")
+            return 1
+        }
         if model.skippedFolders > 0 {
             complain("\(SkippedFoldersNotice.title(for: model.skippedFolders) ?? ""). Full Disk Access for the program that runs this command opens most of them.")
         }
@@ -101,7 +110,7 @@ struct CommandLineTool {
         case .report(let format):
             guard let report = model.report(levels: options.levels, minimumSize: options.minimumSize) else { return 1 }
             // The mark at the start of a CSV file is for Excel. In a pipe, it breaks the first name.
-            if options.output == nil, format == .csv { data = Data(report.csv.utf8) } else { data = report.data(as: format) }
+            if options.output == nil, format == .csv { data = Data(report.csv.utf8) } else { data = await report.data(as: format) }
         }
         guard let output = options.output else { write(data); return 0 }
         do {

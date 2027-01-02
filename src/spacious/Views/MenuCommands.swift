@@ -91,7 +91,7 @@ private struct ViewMenuItems: View {
                 .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")))
                 .disabled(!state.canSwitchView)
         }
-        Button("Find…") { withAnimation(.smooth) { model?.mode = .search } }
+        Button("Find…") { model?.find() }
             .keyboardShortcut("f")
             .disabled(!state.canSwitchView)
         Divider()

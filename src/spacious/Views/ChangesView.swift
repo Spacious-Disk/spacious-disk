@@ -18,9 +18,10 @@ struct ChangesView: View {
     var body: some View {
         Group {
             if let previous = model.previous {
-                VStack(spacing: 12) {
-                    header(previous.date)
-                    table
+                // In a short window, the rows matter more than the chart.
+                ViewThatFits(in: .vertical) {
+                    content(previous.date, hasChart: true)
+                    content(previous.date, hasChart: false)
                 }
             } else {
                 ContentUnavailableView {
@@ -44,9 +45,16 @@ struct ChangesView: View {
         return "Scan this location again later. The app then shows what grew and what shrank."
     }
 
+    private func content(_ date: Date, hasChart: Bool) -> some View {
+        VStack(spacing: 12) {
+            header(date, hasChart: hasChart)
+            table.frame(minHeight: hasChart ? 180 : 0, idealHeight: 180, maxHeight: .infinity)
+        }
+    }
+
     // MARK: Header
 
-    private func header(_ date: Date) -> some View {
+    private func header(_ date: Date, hasChart: Bool) -> some View {
         let total = (model.root?.foundSize ?? 0) - (model.previous?.root.node(at: model.root?.url.path ?? "")?.foundSize ?? 0)
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
@@ -63,7 +71,7 @@ struct ChangesView: View {
                     Text("Since \(Self.text(date))").foregroundStyle(.secondary)
                 }
             }
-            if points.count > 1 { chart(date) }
+            if hasChart, points.count > 1 { chart(date) }
         }
         .padding(14)
         .glassCard(cornerRadius: 14)

@@ -70,7 +70,7 @@ struct SpaceSettings: View {
                 Text("Never").tag(0)
                 ForEach([5, 10, 20, 50, 100], id: \.self) { Text("\($0) GB").tag($0) }
             }
-            Toggle(isOn: $notifies) {
+            Toggle(isOn: Binding(get: { notifies }, set: change)) {
                 Text("Also send a notification")
                 Text("The app checks the disks while it runs.")
             }
@@ -79,14 +79,16 @@ struct SpaceSettings: View {
                 Text("Allow notifications for Spacious Disk in System Settings first.").font(.caption).foregroundStyle(.red)
             }
         }
-        .onChange(of: notifies) { _, isOn in
-            guard isOn else { return }
-            isRefused = false
-            Task {
-                guard await !SpaceAlert.askForPermission() else { return }
-                isRefused = true
-                notifies = false
-            }
+    }
+
+    /// The setting turns on after the user said yes to macOS, because the first check
+    /// follows at once and would lose its notification.
+    private func change(to isOn: Bool) {
+        isRefused = false
+        guard isOn else { notifies = false; return }
+        Task {
+            notifies = await SpaceAlert.askForPermission()
+            isRefused = !notifies
         }
     }
 }

@@ -102,6 +102,8 @@ struct ResultsView: View {
     }
 
     private func performTrash() {
+        // The check of a duplicate needs its selection, so a request without one is out of date.
+        if model.mode == .duplicates { pendingTrash.removeAll { !model.duplicates.selection.contains($0.url.path) } }
         trashErrors = model.moveToTrash(pendingTrash)
         pendingTrash = []
     }

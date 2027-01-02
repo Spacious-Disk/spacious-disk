@@ -26,20 +26,26 @@ struct DetailsRow: Identifiable, Equatable {
     }
 }
 
+/// What the user picked in the details.
+@MainActor @Observable
+final class DetailsSelection {
+    var ids = Set<FileNode.ID>()
+    /// The picked items. A search through the tree finds them, so it runs once for each change.
+    fileprivate(set) var nodes: [FileNode] = []
+}
+
 /// Every level of a folder in one table.
 struct DetailsView: View {
     let model: ScanModel
     let folder: FileNode
     let requestTrash: ([(url: URL, size: Int64)]) -> Void
     @State private var order = DetailsRow.bySize
-    @State private var selection = Set<FileNode.ID>()
-    /// The selected items. A search through the tree finds them, so it runs once for each change.
-    @State private var picked: [FileNode] = []
+    @State var picks = DetailsSelection()
     @State private var preview: URL?
 
     var body: some View {
         let total = model.root?.size ?? folder.size
-        Table(DetailsRow.rows(of: folder, order: order), children: \.children, selection: $selection, sortOrder: $order) {
+        Table(DetailsRow.rows(of: folder, order: order), children: \.children, selection: $picks.ids, sortOrder: $order) {
             TableColumn("Name", value: \.name, comparator: .localizedStandard) { row in
                 HStack(spacing: 6) {
                     FileIcon(url: row.node.url, symbol: symbol(row.node)).frame(width: 16, height: 16)
@@ -84,7 +90,7 @@ struct DetailsView: View {
             }
             if !picked.isEmpty {
                 Button("Quick Look", systemImage: "eye") {
-                    selection = ids
+                    picks.ids = ids
                     preview = picked.first?.url
                 }
                 Button("Show in Finder", systemImage: "folder") { model.reveal(picked.map(\.url)) }
@@ -97,11 +103,18 @@ struct DetailsView: View {
                 if node.canOpen { model.open(node) } else { model.reveal([node.url]) }
             }
         }
-        .onDeleteCommand { trash(picked) }
-        .menuTrash(isOn: !picked.isEmpty) { trash(picked) }
-        .quickLook($preview, items: picked.map(\.url))
-        .onChange(of: selection) { picked = nodes(for: selection) }
-        .onChange(of: model.treeVersion) { picked = nodes(for: selection) }
+        .onDeleteCommand { trash(picks.nodes) }
+        .menuTrash(isOn: !picks.nodes.isEmpty) { trash(picks.nodes) }
+        .quickLook($preview, items: picks.nodes.map(\.url))
+        .onChange(of: picks.ids) { picks.nodes = nodes(for: picks.ids) }
+        .onChange(of: model.treeVersion) { picks.nodes = nodes(for: picks.ids) }
+        .onReceive(NotificationCenter.default.publisher(for: NSOutlineView.itemDidCollapseNotification)) { note in
+            // The table forgets the selection of a hidden row, but SwiftUI keeps it. A command
+            // would then act on an item that the user can't see (ADR-0040).
+            guard let table = note.object as? NSOutlineView, table.numberOfSelectedRows < picks.ids.count else { return }
+            picks.ids = []
+            picks.nodes = []
+        }
         .scrollContentBackground(.hidden)
         .clipShape(.rect(cornerRadius: 18))
         .glassCard()
