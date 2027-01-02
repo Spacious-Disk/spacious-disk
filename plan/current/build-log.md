@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2027-01-02T07:07:25Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2027-01-02T07:08:51Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `86` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -45,3 +45,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (acceptance check): Q: what proves it? / A: tests compare each area with the size of its item, and a picture shows the view (2027-01-02T07:08:48Z)
 - P0 exchange (version bump): Q: which version? / A: 0.27.0 (2027-01-02T07:08:48Z)
 - Design confirmed: agent (2027-01-02T07:08:49Z)
+- Complete: P0 (2027-01-02T07:08:51Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2027-01-02T07:08:51Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
