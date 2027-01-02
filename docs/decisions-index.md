@@ -45,6 +45,7 @@
 | [ADR-0037](adr/0037-exclusions.md) | Leave out items by path or by name | accepted |
 | [ADR-0038](adr/0038-command-line.md) | Let the app run as a command | accepted |
 | [ADR-0039](adr/0039-space-alert.md) | Warn about a low disk while the app runs | accepted |
+| [ADR-0040](adr/0040-review-fixes.md) | Clear the selection when a row closes | accepted |
 
 ## Status key
 
