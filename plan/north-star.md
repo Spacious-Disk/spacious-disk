@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -18,6 +18,8 @@ The source exists, but nobody has compiled it. `HANDOFF.md` holds the design, th
 3. Add unit tests for `DiskScanner` and `FileNode.applyRemoval`.
 4. Pass the verification checklist in section 8 of `HANDOFF.md`.
 5. Work through the refinements in section 7 of `HANDOFF.md`, in their listed order.
+
+The human extended the goal on January 2, 2027: "loop and improve aiming for a feature set as strong as treesize on Windows".
 
 ## Limits
 

@@ -75,6 +75,7 @@ private struct FileMenuItems: View {
 
 private struct ViewMenuItems: View {
     @FocusedValue(\.windowActions) private var window
+    @AppStorage(SettingsKey.folderStyle) private var folderStyle: FolderStyle = .list
 
     var body: some View {
         let model = window?.model
@@ -88,6 +89,11 @@ private struct ViewMenuItems: View {
                 .disabled(!state.canSwitchView)
         }
         Divider()
+        Toggle("Treemap", isOn: Binding(
+            get: { folderStyle == .treemap },
+            set: { isOn in withAnimation(.smooth) { folderStyle = isOn ? .treemap : .list } }))
+            .keyboardShortcut("t")
+            .disabled(!state.canSwitchView || model?.mode != .folders)
         Button("Enclosing Folder") { model?.goUp() }
             .keyboardShortcut(.upArrow)
             .disabled(!state.canGoUp)
