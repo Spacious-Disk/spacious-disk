@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-02T08:09:52Z)
+- Track: light (one rule list in the scan options) (2027-01-02T08:09:52Z)
+- Baseline: swift test passes 169 of 169 in CI on this tree (2027-01-02T08:09:52Z)
+- Version: 0.34.0 (minor bump from 0.33.0) (2027-01-02T08:09:52Z)
+- Backlog pickup: none for this feature (2027-01-02T08:09:53Z)
+- P0 exchange (expected behaviour): Q: do the rules apply inside a bundle? / A: No. A bundle always has its full size (2027-01-02T08:09:53Z)
+- P0 exchange (edge case): Q: does the app say that it left items out? / A: Yes, in a notice, and the item for unidentified space holds their size on a disk (2027-01-02T08:09:53Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests scan folders with each kind of rule (2027-01-02T08:09:54Z)
+- P0 exchange (version bump): Q: which version? / A: 0.34.0 (2027-01-02T08:09:54Z)
+- Design confirmed: agent (2027-01-02T08:09:55Z)
