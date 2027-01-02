@@ -119,10 +119,14 @@ struct FolderBrowser: View {
         VStack(spacing: 14) {
             Breadcrumbs(model: model, folder: folder)
 
-            if style == .treemap {
+            switch style {
+            case .treemap:
                 TreemapView(model: model, folder: folder, requestTrash: requestTrash)
                     .transition(.opacity)
-            } else {
+            case .details:
+                DetailsView(model: model, folder: folder, requestTrash: requestTrash)
+                    .transition(.opacity)
+            case .list:
                 HStack(alignment: .top, spacing: 14) {
                     // In a short window, the chart card scrolls.
                     ViewThatFits(in: .vertical) {
@@ -248,12 +252,13 @@ struct Breadcrumbs: View {
             Picker("Style", selection: $folderStyle.animation(.smooth)) {
                 Label("List and Chart", systemImage: "list.bullet").tag(FolderStyle.list)
                 Label("Treemap", systemImage: "rectangle.split.3x3").tag(FolderStyle.treemap)
+                Label("Details", systemImage: "list.bullet.indent").tag(FolderStyle.details)
             }
             .pickerStyle(.segmented)
             .labelStyle(.iconOnly)
             .labelsHidden()
             .fixedSize()
-            .help("Show the folder as a list or as a treemap (⌘T)")
+            .help("Show the folder as a list, as a treemap (⌘T), or as a tree with details (⌥⌘T)")
 
             VStack(alignment: .trailing, spacing: 1) {
                 Text(isDisk ? "\(folder.size.bytes) used" : folder.size.bytes)

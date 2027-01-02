@@ -97,6 +97,11 @@ private struct ViewMenuItems: View {
             set: { isOn in withAnimation(.smooth) { folderStyle = isOn ? .treemap : .list } }))
             .keyboardShortcut("t")
             .disabled(!state.canSwitchView || model?.mode != .folders)
+        Toggle("Details", isOn: Binding(
+            get: { folderStyle == .details },
+            set: { isOn in withAnimation(.smooth) { folderStyle = isOn ? .details : .list } }))
+            .keyboardShortcut("t", modifiers: [.command, .option])
+            .disabled(!state.canSwitchView || model?.mode != .folders)
         Button("Enclosing Folder") { model?.goUp() }
             .keyboardShortcut(.upArrow)
             .disabled(!state.canGoUp)
