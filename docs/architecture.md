@@ -8,7 +8,7 @@ Spacious Disk is one macOS app with one component, `src/spacious`. Its manifest 
 |------|-------|-----|
 | Bundle | `src/spacious/App` | Holds the icon and the entitlements for `SpaciousDisk.xcodeproj` |
 | App entry | `SpaciousApp.swift` | Opens the main window and the settings, and applies the appearance |
-| Model | `FileNode.swift`, `DiskScanner.swift`, `Disks.swift`, `FileFilter.swift`, `SavedScan.swift`, `ScanModel.swift`, `ScanSearch.swift`, `ScanStatistics.swift`, `Suggestions.swift`, `Treemap.swift` | Finds disks (ADR-0026), scans, holds the results, finds suggestions, and moves items to the Trash |
+| Model | `FileNode.swift`, `DiskScanner.swift`, `Disks.swift`, `Duplicates.swift`, `FileFilter.swift`, `SavedScan.swift`, `ScanModel.swift`, `ScanSearch.swift`, `ScanStatistics.swift`, `Suggestions.swift`, `Treemap.swift` | Finds disks (ADR-0026), scans, holds the results, finds suggestions, and moves items to the Trash |
 | Settings | `AppSettings.swift`, `SettingsView.swift` | Names the preferences and shows them |
 | Theme | `Palette.swift`, `Motion.swift` | Holds the colours, the Liquid Glass fallback, and the Reduce Motion rule |
 | Views | `ContentView.swift` and the files beside it | Show the sidebar, the scan, and the results |
@@ -46,6 +46,8 @@ The spacebar opens the system preview through `QuickLook.swift`.
 
 `ScanSearch` searches a flat list of the tree off the main actor (ADR-0032).
 
+`DuplicateSearch` compares files by size, sample, and digest. Before each move, it checks that one unchanged copy stays (ADR-0033).
+
 `MenuCommands.swift` holds every shortcut. The front window shares its `ScanModel` and its selection with the menus.
 
 ## Trash flow
@@ -61,7 +63,7 @@ The spacebar opens the system preview through `QuickLook.swift`.
 |------|-------|----------------|
 | Preferences | `src/spacious` | `UserDefaults`, as `src/spacious/docs/data-contract.md` describes |
 | Scan results | `src/spacious` | Memory, and a private file for the last scan of each location (ADR-0028) |
-| Files on disk | The user | The app reads their metadata and moves them to the Trash on request |
+| Files on disk | The user | The app reads their metadata, reads their content to find duplicates, and moves them to the Trash on request |
 
 ## External dependencies
 

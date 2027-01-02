@@ -99,6 +99,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
   - A filter bar narrows the table by name or folder, kind, and age. It covers only the files that the scan kept
 - **Statistics view:** kinds and age groups as bars, and a table of extensions. It counts every file, as of the scan. A kind or an extension leads to its largest files
 - **Search view:** finds items by name, wildcard, or regular expression, and by size, kind, and age. It covers the tree in memory. Double-click a result to open its folder
+- **Duplicates view:** groups of files with the same content, with the space that each group frees. **Select Copies** keeps the newest or the oldest copy. A clone shows that it shares its space
 
 ### Actions
 
@@ -107,7 +108,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 | Scan / Rescan | Toolbar button, File menu, or ⌘R |
 | Stop scan | Toolbar button, File menu, or ⌘. |
 | Scan a chosen folder | Sidebar button, File menu, or ⌘O |
-| Switch the view | Picker, View menu, or ⌘1 to ⌘5 |
+| Switch the view | Picker, View menu, or ⌘1 to ⌘6 |
 | Search the scan | View menu, or ⌘F |
 | Switch between list and treemap | Picker, View menu, or ⌘T |
 | Open folder | Double-click, or Open in the context menu |
@@ -224,6 +225,7 @@ flowchart LR
 | `Model/FileNode.swift` | `@Observable` tree node (weak `parent`, sorted `children`, `lineage`, `applyRemoval`); `LargeFile` struct |
 | `Model/Disks.swift` | `Disks`, which finds the disks for the sidebar (ADR-0026) |
 | `Model/DiskScanner.swift` | `ScanProgress` (NSLock) and `DiskScanner` |
+| `Model/Duplicates.swift` | `Duplicates`, the finder, and `DuplicateSearch`, its state and selection (ADR-0033) |
 | `Model/FileFilter.swift` | `FileFilter`, which narrows the largest files by name, kind, and age (ADR-0027) |
 | `Model/SavedScan.swift` | `SavedScan` and `ScanStore`, which keep the last scan of each location (ADR-0028) |
 | `Model/ScanSearch.swift` | `ScanSearch`, which finds items in the tree (ADR-0032) |
@@ -240,6 +242,7 @@ flowchart LR
 | `Views/ScanningView.swift` | Progress ring and live counters |
 | `Views/ResultsView.swift` | Mode picker, Trash confirmation and error alert, `FolderBrowser`, `Breadcrumbs` |
 | `Views/SearchView.swift` | The search fields and the table of results |
+| `Views/DuplicatesView.swift` | The options, the progress, and the groups |
 | `Views/StatisticsView.swift` | Kinds, age groups, and the table of extensions |
 | `Views/TreemapView.swift` | The treemap in one `Canvas`, with its caption and menu |
 | `Views/UsageChart.swift` | Swift Charts `SectorMark` ring, centre label, legend |
@@ -350,6 +353,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Press `⌘T` in the **Folders** view. The treemap fills the window and follows a resize. Point, click, double-click, and right-click an area, and each one acts on the right item.
 - [ ] Scan the startup disk and press `⌘4`. The **Statistics** view looks right. A click on a kind and a double-click on an extension list the matching files.
 - [ ] Press `⌘F` after a scan and type a name. Results follow the typing, each menu narrows them, and a double-click opens the folder of a result.
+- [ ] Open **Duplicates** and search Downloads. The groups look right. One copy in each group stays out of reach, and a move to the Trash takes only the selected copies.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---

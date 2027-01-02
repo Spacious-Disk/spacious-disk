@@ -46,10 +46,11 @@ macOS protects folders such as Mail and Safari. To scan them:
 - The **Suggestions** view groups large items that people often remove, such as caches and old downloads. The app removes nothing by itself.
 - The **Statistics** view shows the space of each kind, age group, and extension over every file. Click a kind, or double-click an extension, to list its largest files.
 - The **Search** view finds files and folders anywhere in the scan. Press ⌘F, then type a part of a name, a pattern with wildcards, or a regular expression. You can also narrow it by size, kind, and age.
+- The **Duplicates** view finds files with the same content. It tells you which copies share their space, so their removal frees nothing. One copy in each group always stays.
 - Select an item and press the spacebar to preview it with Quick Look. Press it again to close the preview.
 - Right-click an item to show it in Finder or move it to the Trash. After a move, the sizes update in place. A notice shows what the Trash holds, and **Open Trash** takes you to Finder to empty it.
 - If the scan can't read some folders, a notice shows how many. **Show Folders** lists them, and **Open Settings** opens the Full Disk Access settings.
-- The **File** and **View** menus hold every command and its shortcut. For example, ⌘R scans, ⌘1 to ⌘5 switch views, and ⌘⌫ moves the selection to the Trash.
+- The **File** and **View** menus hold every command and its shortcut. For example, ⌘R scans, ⌘1 to ⌘6 switch views, and ⌘⌫ moves the selection to the Trash.
 - After a second scan, arrows show which items grew or shrank by 10 MB or more.
 - If you turn on **Reduce Motion** in System Settings, the app shows each change without movement.
 - The app remembers the last scan of each location and shows its date. After a disk scan, Home and the other locations show their part of it at once.
@@ -75,6 +76,7 @@ src/spacious/
 │   ├── FileNode.swift       Observable tree node and LargeFile
 │   ├── Disks.swift          Connected disks for the sidebar
 │   ├── DiskScanner.swift    Concurrent directory walker
+│   ├── Duplicates.swift     Search for files with the same content
 │   ├── FileFilter.swift     Filter for the largest files
 │   ├── SavedScan.swift      Last scan of each location, on disk
 │   ├── Treemap.swift        Areas of the treemap
@@ -94,6 +96,7 @@ The [architecture page](docs/architecture.md) explains the parts of the app. The
 
 ## Known limitations
 
+- The search for duplicates leaves out the Library, hidden folders, and system folders, unless you include them. It never looks inside a bundle or the Trash, and it never downloads a file from iCloud.
 - A search covers the items that the scan kept. It can't find the small items that a crowded folder groups together.
 - The notice about the Trash covers the startup disk only. Each external disk has a Trash of its own.
 - The sidebar leaves out network disks and read-only disks. To scan one, press ⌘O.
