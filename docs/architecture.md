@@ -57,7 +57,7 @@ If a folder refuses a read, the scan gives it size 0 and keeps the reason (ADR-0
 
 1. `ResultsView` asks the user to confirm, unless the user turned off `confirmTrash`.
 2. `ScanModel` calls `trashItem`. The app removes files no other way. Tests replace this call and leave the real Trash alone.
-3. `applyRemoval` drops the item from the tree. If an aggregate entry holds the item, that entry shrinks instead. Each folder above the item shrinks, and the Trash in the tree grows. The app measures the Trash again when the user returns to it (ADR-0025).
+3. `applyRemoval` drops the item from the tree. If an aggregate entry holds the item, that entry shrinks instead. A closed row leaves the selection first (ADR-0040). Each folder above the item shrinks, and the Trash in the tree grows. The app measures the Trash again when the user returns to it (ADR-0025).
 4. If macOS refuses a move, the app lists the item and the error.
 
 ## Data ownership

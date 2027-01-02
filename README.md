@@ -158,7 +158,7 @@ The [architecture page](docs/architecture.md) explains the parts of the app. The
 ## Known limitations
 
 - If you add an exclusion between two scans, the **Changes** view lists the folder as gone.
-- A PDF report lists up to 200 folders and the 100 largest files. A CSV report holds every item that the scan keeps and your choices allow.
+- A PDF report lists the 200 largest folders and the 100 largest files. A CSV report holds every item that the scan keeps and your choices allow.
 - The search for duplicates leaves out the Library, hidden folders, and system folders, unless you include them. It never looks inside a bundle or the Trash, and it never downloads a file from iCloud.
 - A search covers the items that the scan kept. It can't find the small items that a crowded folder groups together.
 - The notice about the Trash covers the startup disk only. Each external disk has a Trash of its own.
