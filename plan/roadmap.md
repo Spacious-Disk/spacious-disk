@@ -41,7 +41,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 27 | 0000029-treemap | Show folders as a treemap | The Folders view draws nested folders as areas that match their size | shipped | [#33](https://github.com/Spacious-Disk/spacious-disk/pull/33) |
 | 28 | 0000030-statistics | Break a scan down by type and age | A view shows the space of each kind, extension, and age group over every file | shipped | [#34](https://github.com/Spacious-Disk/spacious-disk/pull/34) |
 | 29 | 0000031-scan-search | Search the whole scan | The user finds files and folders by name, pattern, size, kind, and age | shipped | [#35](https://github.com/Spacious-Disk/spacious-disk/pull/35) |
-| 30 | 0000032-duplicates | Find duplicate files | The app lists files with the same content and moves the extra copies to the Trash | active | - |
+| 30 | 0000032-duplicates | Find duplicate files | The app lists files with the same content and moves the extra copies to the Trash | shipped | [#36](https://github.com/Spacious-Disk/spacious-disk/pull/36) |
 | 31 | 0000033-details-tree | Show a details tree | An expandable table shows size, share, items, and dates at every level | planned | - |
 | 32 | 0000034-exports | Export a report | The user saves a scan as CSV, HTML, or PDF | planned | - |
 | 33 | 0000035-scan-history | Compare with an older scan | The app keeps several scans of a location and compares any of them | planned | - |
@@ -120,3 +120,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-02T07:26:40Z: 0000031-scan-search set to active (first planned row).
 - 2027-01-02T07:34:19Z: 0000031-scan-search set to shipped (PR 35 squashed into main).
 - 2027-01-02T07:34:20Z: 0000032-duplicates set to active (first planned row).
+- 2027-01-02T07:41:52Z: 0000032-duplicates set to shipped (PR 36 squashed into main).
