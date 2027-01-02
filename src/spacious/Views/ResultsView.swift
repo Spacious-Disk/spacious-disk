@@ -10,16 +10,7 @@ struct ResultsView: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            Picker("View", selection: $model.mode.animation(.smooth)) {
-                ForEach(ResultsMode.allCases) { Text($0.rawValue).tag($0) }
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .frame(width: 440)
-            .frame(maxWidth: .infinity)
-            .overlay(alignment: .trailing) {
-                if model.mode == .folders { stylePicker }
-            }
+            modePicker
 
             SkippedFoldersNotice(count: model.skippedFolders, folders: model.skippedList,
                                  hasUnknown: model.root?.children.contains(where: \.isUnknown) ?? false,
@@ -43,6 +34,10 @@ struct ResultsView: View {
                                                 removal: .opacity))
                 case .statistics:
                     StatisticsView(model: model)
+                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                                removal: .opacity))
+                case .search:
+                    SearchView(model: model, requestTrash: requestTrash)
                         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
                                                 removal: .opacity))
                 case .suggestions:
@@ -70,16 +65,17 @@ struct ResultsView: View {
         }
     }
 
-    private var stylePicker: some View {
-        Picker("Style", selection: $folderStyle.animation(.smooth)) {
-            Label("List and Chart", systemImage: "list.bullet").tag(FolderStyle.list)
-            Label("Treemap", systemImage: "rectangle.split.3x3").tag(FolderStyle.treemap)
+    /// A narrow window has no room for every segment, so it gets a menu.
+    private var modePicker: some View {
+        let picker = Picker("View", selection: $model.mode.animation(.smooth)) {
+            ForEach(ResultsMode.allCases) { Text($0.rawValue).tag($0) }
         }
-        .pickerStyle(.segmented)
-        .labelStyle(.iconOnly)
         .labelsHidden()
-        .fixedSize()
-        .help("Show the folder as a list or as a treemap (⌘T)")
+        return ViewThatFits(in: .horizontal) {
+            picker.pickerStyle(.segmented).frame(width: CGFloat(ResultsMode.allCases.count) * 108)
+            picker.pickerStyle(.menu).fixedSize()
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private var trashTitle: String {
@@ -215,6 +211,7 @@ struct FolderBrowser: View {
 struct Breadcrumbs: View {
     let model: ScanModel
     let folder: FileNode
+    @AppStorage(SettingsKey.folderStyle) private var folderStyle: FolderStyle = .list
 
     private var isTop: Bool { folder.id == model.root?.id }
     private var isDisk: Bool { model.disk != nil && isTop }
@@ -243,6 +240,16 @@ struct Breadcrumbs: View {
             }
 
             Spacer(minLength: 12)
+
+            Picker("Style", selection: $folderStyle.animation(.smooth)) {
+                Label("List and Chart", systemImage: "list.bullet").tag(FolderStyle.list)
+                Label("Treemap", systemImage: "rectangle.split.3x3").tag(FolderStyle.treemap)
+            }
+            .pickerStyle(.segmented)
+            .labelStyle(.iconOnly)
+            .labelsHidden()
+            .fixedSize()
+            .help("Show the folder as a list or as a treemap (⌘T)")
 
             VStack(alignment: .trailing, spacing: 1) {
                 Text(isDisk ? "\(folder.size.bytes) used" : folder.size.bytes)

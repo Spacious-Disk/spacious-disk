@@ -54,6 +54,7 @@ enum ResultsMode: String, CaseIterable, Identifiable {
     case files = "Largest Files"
     case suggestions = "Suggestions"
     case statistics = "Statistics"
+    case search = "Search"
     var id: String { rawValue }
 }
 
@@ -73,6 +74,9 @@ final class ScanModel {
     private(set) var statistics: ScanStatistics?
     /// Narrows the largest files. The statistics set it too.
     var fileFilter = FileFilter()
+    var search = ScanSearch()
+    /// Changes each time the tree gains or loses an item.
+    private(set) var treeVersion = 0
     private(set) var scannedFiles = 0
     private(set) var scannedBytes: Int64 = 0
     private(set) var currentPath = ""
@@ -206,6 +210,7 @@ final class ScanModel {
                 self.largestFiles = result.largest
                 self.suggestions = suggestions
                 self.statistics = progress.statistics
+                self.treeVersion += 1
                 self.scannedAt = .now
                 self.source = nil
                 self.isRestored = false
@@ -246,6 +251,7 @@ final class ScanModel {
             largestFiles = root.largestFiles(limit: ScanOptions.current.largestFilesLimit)
             suggestions = Suggestions.find(in: root)
             statistics = scan.statistics ?? ScanStatistics(of: root)
+            treeVersion += 1
             duration = scan.duration
             scannedAt = scan.scannedAt
             source = nil
@@ -316,6 +322,7 @@ final class ScanModel {
         largestFiles = node.largestFiles(limit: ScanOptions.current.largestFilesLimit)
         suggestions = Suggestions.find(in: node)
         statistics = ScanStatistics(of: node)
+        treeVersion += 1
         skippedList = other.skippedList.filter { $0.path.hasPrefix(path + "/") }
         skippedFolders = skippedList.count
         disk = nil
@@ -352,6 +359,7 @@ final class ScanModel {
     }
 
     private func dropFromLists(_ path: String) {
+        treeVersion += 1
         largestFiles.removeAll { $0.url.path == path || $0.url.path.hasPrefix(path + "/") }
         suggestions = Suggestions.removing(path, from: suggestions)
     }
@@ -379,6 +387,12 @@ final class ScanModel {
         withAnimation(.smooth) { mode = .files }
     }
 
+    /// Opens the folder that holds an item.
+    func showInFolders(_ node: FileNode) {
+        withAnimation(.smooth) { mode = .folders }
+        if let parent = node.parent { open(parent) }
+    }
+
     func goUp() {
         guard canGoUp, let parent = current?.parent else { return }
         forward = false
@@ -394,6 +408,16 @@ final class ScanModel {
     /// Moves items to the Trash (recoverable) and updates the tree in place.
     func moveToTrash(_ items: [(url: URL, size: Int64)]) -> [String] {
         var failures: [String] = []
+        // A search can list a folder and an item inside it. The folder takes the item along.
+        let paths = Set(items.map(\.url.path))
+        let items = items.filter { item in
+            var folder = item.url.deletingLastPathComponent()
+            while folder.path != "/" {
+                if paths.contains(folder.path) { return false }
+                folder.deleteLastPathComponent()
+            }
+            return true
+        }
         for item in items {
             do {
                 try moveItem(item.url)
@@ -461,6 +485,7 @@ final class ScanModel {
     /// Drops what left the Trash, in each location that shows the same tree.
     func followTrash(_ node: FileNode, in top: FileNode) {
         guard let root, root.lineage.first === top else { return }
+        treeVersion += 1
         let prefix = node.url.path + "/"
         let gone = largestFiles.map(\.url.path).filter { $0.hasPrefix(prefix) && node.node(at: $0) == nil }
         largestFiles.removeAll { gone.contains($0.url.path) }
