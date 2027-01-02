@@ -88,6 +88,9 @@ private struct ViewMenuItems: View {
                 .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")))
                 .disabled(!state.canSwitchView)
         }
+        Button("Find…") { withAnimation(.smooth) { model?.mode = .search } }
+            .keyboardShortcut("f")
+            .disabled(!state.canSwitchView)
         Divider()
         Toggle("Treemap", isOn: Binding(
             get: { folderStyle == .treemap },

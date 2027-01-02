@@ -37,6 +37,7 @@
 | [ADR-0029](adr/0029-progress-finish.md) | Show a full ring when the scan ends | accepted |
 | [ADR-0030](adr/0030-treemap.md) | Draw the treemap in one canvas | accepted |
 | [ADR-0031](adr/0031-statistics.md) | Count types and ages during the scan | accepted |
+| [ADR-0032](adr/0032-scan-search.md) | Search the tree in memory | accepted |
 
 ## Status key
 

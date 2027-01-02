@@ -39,8 +39,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 25 | 0000027-saved-scans | Remember the last scan | Results survive a restart, and a new scan shows what changed | shipped | [#30](https://github.com/Spacious-Disk/spacious-disk/pull/30) |
 | 26 | 0000028-progress-finish | Finish the progress ring | The ring of a scan ends full and never spins again | shipped | [#31](https://github.com/Spacious-Disk/spacious-disk/pull/31) |
 | 27 | 0000029-treemap | Show folders as a treemap | The Folders view draws nested folders as areas that match their size | shipped | [#33](https://github.com/Spacious-Disk/spacious-disk/pull/33) |
-| 28 | 0000030-statistics | Break a scan down by type and age | A view shows the space of each kind, extension, and age group over every file | active | - |
-| 29 | 0000031-scan-search | Search the whole scan | The user finds files and folders by name, pattern, size, kind, and age | planned | - |
+| 28 | 0000030-statistics | Break a scan down by type and age | A view shows the space of each kind, extension, and age group over every file | shipped | [#34](https://github.com/Spacious-Disk/spacious-disk/pull/34) |
+| 29 | 0000031-scan-search | Search the whole scan | The user finds files and folders by name, pattern, size, kind, and age | active | - |
 | 30 | 0000032-duplicates | Find duplicate files | The app lists files with the same content and moves the extra copies to the Trash | planned | - |
 | 31 | 0000033-details-tree | Show a details tree | An expandable table shows size, share, items, and dates at every level | planned | - |
 | 32 | 0000034-exports | Export a report | The user saves a scan as CSV, HTML, or PDF | planned | - |
@@ -116,3 +116,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-02T07:07:25Z: 0000029-treemap set to active (first planned row).
 - 2027-01-02T07:16:05Z: 0000029-treemap set to shipped (PR 33 squashed into main).
 - 2027-01-02T07:16:07Z: 0000030-statistics set to active (first planned row).
+- 2027-01-02T07:26:39Z: 0000030-statistics set to shipped (PR 34 squashed into main).
+- 2027-01-02T07:26:40Z: 0000031-scan-search set to active (first planned row).
