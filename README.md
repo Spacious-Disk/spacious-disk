@@ -44,10 +44,11 @@ macOS protects folders such as Mail and Safari. To scan them:
 - A treemap shows up to four levels of a folder at once. Press ⌘T to switch between the list and the treemap. Double-click an area to open its folder.
 - The **Largest Files** view lists the biggest files anywhere in the scan. Filter them by name or folder, kind, and time since the last change.
 - The **Suggestions** view groups large items that people often remove, such as caches and old downloads. The app removes nothing by itself.
+- The **Statistics** view shows the space of each kind, age group, and extension over every file. Click a kind, or double-click an extension, to list its largest files.
 - Select an item and press the spacebar to preview it with Quick Look. Press it again to close the preview.
 - Right-click an item to show it in Finder or move it to the Trash. After a move, the sizes update in place. A notice shows what the Trash holds, and **Open Trash** takes you to Finder to empty it.
 - If the scan can't read some folders, a notice shows how many. **Show Folders** lists them, and **Open Settings** opens the Full Disk Access settings.
-- The **File** and **View** menus hold every command and its shortcut. For example, ⌘R scans, ⌘1 to ⌘3 switch views, and ⌘⌫ moves the selection to the Trash.
+- The **File** and **View** menus hold every command and its shortcut. For example, ⌘R scans, ⌘1 to ⌘4 switch views, and ⌘⌫ moves the selection to the Trash.
 - After a second scan, arrows show which items grew or shrank by 10 MB or more.
 - If you turn on **Reduce Motion** in System Settings, the app shows each change without movement.
 - The app remembers the last scan of each location and shows its date. After a disk scan, Home and the other locations show their part of it at once.
@@ -76,6 +77,7 @@ src/spacious/
 │   ├── FileFilter.swift     Filter for the largest files
 │   ├── SavedScan.swift      Last scan of each location, on disk
 │   ├── Treemap.swift        Areas of the treemap
+│   ├── ScanStatistics.swift Files by extension and age
 │   └── ScanModel.swift      Per-location scan state, navigation, Trash
 ├── Settings/
 │   ├── AppSettings.swift    Keys, Appearance, ScanOptions
