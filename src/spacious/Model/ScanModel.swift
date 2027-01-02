@@ -407,6 +407,22 @@ final class ScanModel {
         NSWorkspace.shared.activateFileViewerSelecting(urls)
     }
 
+    // MARK: Report (ADR-0035)
+
+    /// True while the sheet for a report is open.
+    var isExporting = false
+
+    /// The folder that a report covers: the open one in the Folders view, or the whole scan.
+    var reportFolder: FileNode? { mode == .folders ? current ?? root : root }
+
+    func report(levels: Int? = nil, minimumSize: Int64 = 0) -> Report? {
+        guard let folder = reportFolder, let scannedAt else { return nil }
+        let isWhole = folder === root
+        return Report(of: folder, scannedAt: scannedAt, disk: isWhole ? disk : nil,
+                      statistics: isWhole ? statistics : ScanStatistics(of: folder),
+                      levels: levels, minimumSize: minimumSize)
+    }
+
     // MARK: Trash
 
     /// Moves items to the Trash (recoverable) and updates the tree in place.

@@ -40,6 +40,9 @@ struct ContentView: View {
                         Button("Stop", systemImage: "stop.fill") { model.cancel() }
                             .help("Stop the scan (⌘.)")
                     } else {
+                        Button("Export…", systemImage: "square.and.arrow.up") { model.isExporting = true }
+                            .help("Save a report as CSV, HTML, or PDF (⌘E)")
+                            .disabled(model.phase != .finished)
                         Button(MenuState(model: model).scanTitle,
                                systemImage: "arrow.clockwise") { model.start() }
                             .help("Scan \(model.location.title) (⌘R)")
@@ -106,6 +109,7 @@ struct DetailView: View {
         // A split view grows to the smallest height that its content asks for. Text that
         // wraps asks for a huge one at a width of zero, so accept any height (ADR-0016).
         .frame(maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .top)
+        .sheet(isPresented: $model.isExporting) { ExportSheet(model: model) }
         .navigationTitle(model.location.title)
         .navigationSubtitle(subtitle)
     }
