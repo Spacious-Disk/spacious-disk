@@ -56,6 +56,7 @@ enum ResultsMode: String, CaseIterable, Identifiable {
     case statistics = "Statistics"
     case search = "Search"
     case duplicates = "Duplicates"
+    case changes = "Changes"
     var id: String { rawValue }
 }
 
@@ -97,7 +98,10 @@ final class ScanModel {
     private(set) var source: Location?
     /// True if these results come from a file and not from a scan since the app opened.
     private(set) var isRestored = false
-    /// The scan before this one, without its small items (ADR-0028).
+    /// The scans of this location before the current one, oldest first (ADR-0036).
+    private(set) var earlierScans: [ScanStore.Entry] = []
+    /// The scan that the app compares this one with, without its small items. It starts as
+    /// the scan before this one, and the user can pick another.
     private(set) var previous: (root: FileNode, date: Date)?
     private(set) var duration: TimeInterval = 0
     var mode: ResultsMode = .folders
@@ -219,7 +223,7 @@ final class ScanModel {
                 self.duplicates.reset()
                 self.phase = .finished
             }
-            if isKept { self.save(items) }
+            if isKept { self.save(items, inHistory: true) }
             self.onFinish?()
         }
     }
@@ -239,11 +243,11 @@ final class ScanModel {
     func restore() async {
         let path = location.url.path
         guard let store, ScanStore.keeps(path) else { return }
-        let loaded = await Task.detached(priority: .userInitiated) { () -> (scan: SavedScan, root: FileNode)? in
+        let loaded = await Task.detached(priority: .userInitiated) { () -> (scan: SavedScan, root: FileNode, earlier: [ScanStore.Entry])? in
             guard let scan = store.load(path), let root = SavedScan.tree(of: scan.items, at: path) else { return nil }
-            return (scan, root)
+            return (scan, root, store.history(of: path).filter { $0.date < scan.scannedAt })
         }.value
-        guard let (scan, root) = loaded, !isScanning, scannedAt.map({ $0 < scan.scannedAt }) ?? true else { return }
+        guard let (scan, root, earlier) = loaded, !isScanning, scannedAt.map({ $0 < scan.scannedAt }) ?? true else { return }
         withAnimation(.smooth) {
             disk = scan.disk
             accountForDisk(in: root)
@@ -260,12 +264,37 @@ final class ScanModel {
             source = nil
             isRestored = true
             phase = .finished
+            earlierScans = earlier
         }
         onFinish?()
+        if let last = earlier.last { await compare(with: last) }
+    }
+
+    /// Picks the scan that the app compares the current one with (ADR-0036).
+    func compare(with entry: ScanStore.Entry) async {
+        let path = location.url.path
+        guard let store, previous?.date != entry.date else { return }
+        let old = await Task.detached(priority: .userInitiated) {
+            store.load(entry, of: path).flatMap { SavedScan.tree(of: $0.items, at: path) }
+        }.value
+        // A new scan can end, or the results can come from a wider one, in the meantime.
+        guard let old, earlierScans.contains(entry) else { return }
+        previous = (old, entry.date)
+    }
+
+    /// The differences between the picked scan and the current results.
+    func findChanges() async -> [ScanChange] {
+        guard let root, let old = previous?.root.node(at: root.url.path) else { return [] }
+        // Fold both the same way, or each small item would count as new.
+        let items = SavedScan.items(of: root), path = root.url.path
+        return await Task.detached(priority: .userInitiated) {
+            guard let new = SavedScan.tree(of: items, at: path) else { return [] }
+            return ScanChange.find(from: old, to: new, minimum: Self.minimumChange)
+        }.value
     }
 
     /// Writes the results to the store. Without `items`, it reads them from the tree.
-    private func save(_ items: [SavedScan.Item]? = nil, after delay: Duration = .zero) {
+    private func save(_ items: [SavedScan.Item]? = nil, inHistory: Bool = false, after delay: Duration = .zero) {
         let path = location.url.path
         guard let store, source == nil, ScanStore.keeps(path) else { return }
         saving?.cancel()
@@ -277,12 +306,18 @@ final class ScanModel {
             let scan = SavedScan(path: path, scannedAt: date, duration: self.duration, disk: self.disk,
                                  skippedCount: self.skippedFolders, skipped: self.skippedList,
                                  items: items ?? SavedScan.items(of: root), statistics: self.statistics)
-            await Task.detached(priority: .utility) { try? store.save(scan) }.value
+            let earlier = await Task.detached(priority: .utility) { () -> [ScanStore.Entry]? in
+                try? store.save(scan)
+                guard inHistory else { return nil }
+                try? store.record(scan)
+                return store.history(of: path).filter { $0.date < date }
+            }.value
+            if let earlier, self.scannedAt == date { self.earlierScans = earlier }
         }
     }
 
     /// The smallest change that a row shows.
-    static let minimumChange: Int64 = 10_000_000
+    nonisolated static let minimumChange: Int64 = 10_000_000
 
     /// How much each item of a folder grew or shrank since the scan before this one. An
     /// item that the old scan may have folded away counts as new only if it is far bigger
@@ -334,6 +369,8 @@ final class ScanModel {
         source = other.source ?? other.location
         isRestored = other.isRestored
         previous = other.previous
+        // The history belongs to scans of this location alone.
+        earlierScans = []
         phase = .finished
         return true
     }

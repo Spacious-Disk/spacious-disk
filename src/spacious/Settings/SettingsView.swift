@@ -45,8 +45,8 @@ struct GeneralSettings: View {
 
             Section {
                 Toggle(isOn: $keepResults) {
-                    Text("Remember the last scan")
-                    Text("Keeps the names and sizes of large items in a private file on this Mac. If you turn this off, the saved scans move to the Trash.")
+                    Text("Remember earlier scans")
+                    Text("Keeps the names and sizes of large items in private files on this Mac, for up to \(ScanStore.historyLimit) scans of each location. If you turn this off, the saved scans move to the Trash.")
                 }
                 if let discardError {
                     Text("The saved scans couldn't be moved: \(discardError)")
