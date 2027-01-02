@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-02T07:59:35Z)
+- Track: light (one more folder in the store and one view) (2027-01-02T07:59:35Z)
+- Baseline: swift test passes 164 of 164 in CI on this tree (2027-01-02T07:59:36Z)
+- Version: 0.33.0 (minor bump from 0.32.0) (2027-01-02T07:59:36Z)
+- Backlog pickup: none for this feature (2027-01-02T07:59:36Z)
+- P0 exchange (expected behaviour): Q: how many scans does the app keep? / A: Up to 10 for each location, spread over time (2027-01-02T07:59:36Z)
+- P0 exchange (edge case): Q: how does the app drop an old one without a deletion? / A: A new scan takes over the file of a scan that has close neighbours (2027-01-02T07:59:37Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests fill the history, compare two trees, and restart the model (2027-01-02T07:59:37Z)
+- P0 exchange (version bump): Q: which version? / A: 0.33.0 (2027-01-02T07:59:37Z)
+- Design confirmed: agent (2027-01-02T07:59:38Z)
