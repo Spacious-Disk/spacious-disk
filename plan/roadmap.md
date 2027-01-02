@@ -43,7 +43,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 29 | 0000031-scan-search | Search the whole scan | The user finds files and folders by name, pattern, size, kind, and age | shipped | [#35](https://github.com/Spacious-Disk/spacious-disk/pull/35) |
 | 30 | 0000032-duplicates | Find duplicate files | The app lists files with the same content and moves the extra copies to the Trash | shipped | [#36](https://github.com/Spacious-Disk/spacious-disk/pull/36) |
 | 31 | 0000033-details-tree | Show a details tree | An expandable table shows size, share, items, and dates at every level | shipped | [#37](https://github.com/Spacious-Disk/spacious-disk/pull/37) |
-| 32 | 0000034-exports | Export a report | The user saves a scan as CSV, HTML, or PDF | planned | - |
+| 32 | 0000034-exports | Export a report | The user saves a scan as CSV, HTML, or PDF | active | - |
 | 33 | 0000035-scan-history | Compare with an older scan | The app keeps several scans of a location and compares any of them | planned | - |
 | 34 | 0000036-exclusions | Leave folders out of a scan | The user lists folders and name patterns that a scan skips | planned | - |
 | 35 | 0000037-command-line | Scan from the command line | A command scans a folder and writes a report, so macOS can run it on a schedule | planned | - |
@@ -123,3 +123,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-02T07:41:52Z: 0000032-duplicates set to shipped (PR 36 squashed into main).
 - 2027-01-02T07:41:53Z: 0000033-details-tree set to active (first planned row).
 - 2027-01-02T07:49:31Z: 0000033-details-tree set to shipped (PR 37 squashed into main).
+- 2027-01-02T07:49:33Z: 0000034-exports set to active (first planned row).
