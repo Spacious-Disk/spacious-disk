@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-02T07:08:46Z)
+- Track: light (one layout type and one view) (2027-01-02T07:08:46Z)
+- Baseline: swift test passes 127 of 127 in CI on this tree (2027-01-02T07:08:46Z)
+- Version: 0.27.0 (minor bump from 0.26.0) (2027-01-02T07:08:47Z)
+- Backlog pickup: none for this feature (2027-01-02T07:08:47Z)
+- P0 exchange (expected behaviour): Q: what does the treemap show? / A: Nested areas for the open folder, each as large as its share of the space (2027-01-02T07:08:47Z)
+- P0 exchange (edge case): Q: what about items too small to draw? / A: They leave a gap, and the list still shows them (2027-01-02T07:08:47Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests compare each area with the size of its item, and a picture shows the view (2027-01-02T07:08:48Z)
+- P0 exchange (version bump): Q: which version? / A: 0.27.0 (2027-01-02T07:08:48Z)
+- Design confirmed: agent (2027-01-02T07:08:49Z)
