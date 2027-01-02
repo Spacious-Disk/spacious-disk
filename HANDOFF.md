@@ -85,6 +85,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 - **Welcome screen:** shown for each location until it is scanned. It has a large "Scan" button and, for the startup disk, a Full Disk Access hint with a button that opens System Settings.
 - **Scanning screen:** live byte and file counts, current path, Stop button. The ring fills up with an approximate percentage for a disk or a rescan, and ends full. It spins for a first folder scan
 - **Results are kept per location**, so switching sidebar items doesn't lose a scan. A location inside a newer finished scan shows its part of that scan, and the subtitle names the source. The last scan of each location comes back after a restart, with its date
+- **Changes view:** a chart of the size over time. A table lists each change of 10 MB or more since the scan that the user picks
 
 ### Results
 
@@ -109,7 +110,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 | Scan / Rescan | Toolbar button, File menu, or ⌘R |
 | Stop scan | Toolbar button, File menu, or ⌘. |
 | Scan a chosen folder | Sidebar button, File menu, or ⌘O |
-| Switch the view | Picker, View menu, or ⌘1 to ⌘6 |
+| Switch the view | Picker, View menu, or ⌘1 to ⌘7 |
 | Export a report | Toolbar button, File menu, or ⌘E |
 | Search the scan | View menu, or ⌘F |
 | Switch between list and treemap | Picker, View menu, or ⌘T |
@@ -125,7 +126,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 |---|---|---|
 | General | Appearance: Automatic / Light / Dark (picked from mini window previews) | Automatic |
 | General | Ask before moving items to the Trash | On |
-| General | Remember the last scan | On |
+| General | Remember earlier scans | On |
 | Scanning | Include hidden files and folders | On (`~/Library` is often the biggest) |
 | Scanning | Treat apps and bundles as single items | On |
 | Scanning | Items listed per folder (100 / 250 / 500 / 1,000) | 250 |
@@ -232,6 +233,7 @@ flowchart LR
 | `Model/FileFilter.swift` | `FileFilter`, which narrows the largest files by name, kind, and age (ADR-0027) |
 | `Model/Report.swift` | `Report`, which holds the results of one folder and writes CSV and HTML (ADR-0035) |
 | `Model/SavedScan.swift` | `SavedScan` and `ScanStore`, which keep the last scan of each location (ADR-0028) |
+| `Model/ScanHistory.swift` | The history in `ScanStore`, and `ScanChange`, which compares two trees (ADR-0036) |
 | `Model/ScanSearch.swift` | `ScanSearch`, which finds items in the tree (ADR-0032) |
 | `Model/ScanStatistics.swift` | `ScanStatistics`, `Tally`, and `AgeGroup` (ADR-0031) |
 | `Model/Treemap.swift` | `Treemap`, which lays out the nested areas (ADR-0030) |
@@ -249,6 +251,7 @@ flowchart LR
 | `Views/DuplicatesView.swift` | The options, the progress, and the groups |
 | `Views/ExportSheet.swift` | The format, the levels, and the smallest item of a report |
 | `Views/ReportPages.swift` | The pages of a PDF report |
+| `Views/ChangesView.swift` | The chart of the history and the table of changes |
 | `Views/StatisticsView.swift` | Kinds, age groups, and the table of extensions |
 | `Views/DetailsView.swift` | The expandable table and its rows (ADR-0034) |
 | `Views/TreemapView.swift` | The treemap in one `Canvas`, with its caption and menu |
@@ -356,13 +359,14 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Connect an external disk. It appears in the sidebar, the gauge follows it, and a scan works. Eject it during a scan, and the app goes back to the startup disk.
 - [ ] Open **Largest Files** and set each part of the filter. The count and the table follow, and a hidden file leaves the selection. While you type, `⌘⌫` clears the text.
 - [ ] Scan the startup disk, quit, and open the app again. The results come back with their date. A second scan shows arrows beside the items that changed.
-- [ ] In **Settings**, turn off **Remember the last scan**. The saved scans move to the Trash.
+- [ ] In **Settings**, turn off **Remember earlier scans**. The saved scans move to the Trash.
 - [ ] Press `⌘T` in the **Folders** view. The treemap fills the window and follows a resize. Point, click, double-click, and right-click an area, and each one acts on the right item.
 - [ ] Scan the startup disk and press `⌘4`. The **Statistics** view looks right. A click on a kind and a double-click on an extension list the matching files.
 - [ ] Press `⌘F` after a scan and type a name. Results follow the typing, each menu narrows them, and a double-click opens the folder of a result.
 - [ ] Open **Duplicates** and search Downloads. The groups look right. One copy in each group stays out of reach, and a move to the Trash takes only the selected copies.
 - [ ] Press `⌥⌘T` in the **Folders** view. Folders expand in place, each column sorts every level, and the menu acts on items at any level.
 - [ ] Press `⌘E` after a scan and save a report in each format. The CSV opens in Numbers, the HTML opens in Safari, and the PDF opens in Preview.
+- [ ] Scan a folder twice, with a large new file between the scans. **Changes** lists the file, and the list still shows it after a restart of the app.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---

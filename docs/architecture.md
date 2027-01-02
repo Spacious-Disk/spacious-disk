@@ -63,7 +63,7 @@ If a folder refuses a read, the scan gives it size 0 and keeps the reason (ADR-0
 | Data | Owner | Where it lives |
 |------|-------|----------------|
 | Preferences | `src/spacious` | `UserDefaults`, as `src/spacious/docs/data-contract.md` describes |
-| Scan results | `src/spacious` | Memory, and a private file for the last scan of each location (ADR-0028) |
+| Scan results | `src/spacious` | Memory, and private files for the last scan (ADR-0028) and the history (ADR-0036) of each location |
 | Files on disk | The user | The app reads their metadata, reads their content to find duplicates, and moves them to the Trash on request |
 
 ## External dependencies

@@ -77,3 +77,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U2 (docs, 2027-01-02T07:59:47Z)
+- RED: U1 (2027-01-02T07:59:51Z)
+- GREEN: U1 (2027-01-02T08:02:14Z)
+- Done: U1 (code, inline, none, 2027-01-02T08:02:15Z)
+- GREEN: U2 (docs, 2027-01-02T08:02:15Z)
+- Done: U2 (docs, inline, none, 2027-01-02T08:02:15Z)
+- Tests run: swift test, 169 of 169 pass (2027-01-02T08:02:15Z)

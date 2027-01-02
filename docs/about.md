@@ -1,6 +1,6 @@
 ---
-version: "0.32.0"
-feature: "0000034-exports"
+version: "0.33.0"
+feature: "0000035-scan-history"
 updated: "28 Dec 2026"
 ---
 # About
@@ -9,6 +9,6 @@ This file holds the version record for Spacious Disk.
 
 | Field | Value |
 |-------|-------|
-| Version | `0.32.0` |
-| Last feature | `0000034-exports` |
+| Version | `0.33.0` |
+| Last feature | `0000035-scan-history` |
 | Updated | `28 Dec 2026` |

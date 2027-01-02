@@ -52,10 +52,11 @@ macOS protects folders such as Mail and Safari. To scan them:
 - Select an item and press the spacebar to preview it with Quick Look. Press it again to close the preview.
 - Right-click an item to show it in Finder or move it to the Trash. After a move, the sizes update in place. A notice shows what the Trash holds, and **Open Trash** takes you to Finder to empty it.
 - If the scan can't read some folders, a notice shows how many. **Show Folders** lists them, and **Open Settings** opens the Full Disk Access settings.
-- The **File** and **View** menus hold every command and its shortcut. For example, ⌘R scans, ⌘1 to ⌘6 switch views, and ⌘⌫ moves the selection to the Trash.
+- The **File** and **View** menus hold every command and its shortcut. For example, ⌘R scans, ⌘1 to ⌘7 switch views, and ⌘⌫ moves the selection to the Trash.
 - After a second scan, arrows show which items grew or shrank by 10 MB or more.
 - If you turn on **Reduce Motion** in System Settings, the app shows each change without movement.
 - The app remembers the last scan of each location and shows its date. After a disk scan, Home and the other locations show their part of it at once.
+- The app keeps up to 10 scans of each location. The **Changes** view charts the size over time and lists what is new, gone, grown, or shrunk since the scan that you pick.
 
 ## Settings
 
@@ -63,7 +64,7 @@ Press ⌘, to open the settings:
 
 - **Appearance** follows the system by default. You can also choose **Light** or **Dark**.
 - You can turn off the question before a move to the Trash.
-- **Remember the last scan** keeps the names and sizes of items from 1 MB in a private file on your Mac. If you turn it off, the saved scans move to the Trash. The app never saves a scan of an external disk.
+- **Remember earlier scans** keeps the names and sizes of items from 1 MB in private files on your Mac. It covers up to 10 scans of each location. If you turn it off, the saved scans move to the Trash. The app never saves a scan of an external disk.
 - The scan includes hidden files by default, because the hidden `~/Library` folder often takes up a lot of space.
 - The scan treats apps and bundles as single items by default, as Finder does.
 - You can set how many items each folder lists and how many large files the scan keeps.
@@ -84,6 +85,7 @@ src/spacious/
 │   ├── SavedScan.swift      Last scan of each location, on disk
 │   ├── Treemap.swift        Areas of the treemap
 │   ├── ScanStatistics.swift Files by extension and age
+│   ├── ScanHistory.swift    Earlier scans, and the changes between two scans
 │   ├── ScanSearch.swift     Search over the tree
 │   └── ScanModel.swift      Per-location scan state, navigation, Trash
 ├── Settings/
