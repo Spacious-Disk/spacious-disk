@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-02T08:36:43Z)
+- Track: light (one check on the disks that the sidebar lists) (2027-01-02T08:36:43Z)
+- Baseline: swift test passes 181 of 181 in CI on this tree (2027-01-02T08:36:44Z)
+- Version: 0.36.0 (minor bump from 0.35.0) (2027-01-02T08:36:44Z)
+- Backlog pickup: none for this feature (2027-01-02T08:36:44Z)
+- P0 exchange (expected behaviour): Q: when is a disk low? / A: Below the limit of the user, and never above a tenth of the disk (2027-01-02T08:36:44Z)
+- P0 exchange (edge case): Q: does the app run in the background for this? / A: No. A schedule can use the command line (2027-01-02T08:36:45Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests feed disks with different sizes, and a picture shows the notice (2027-01-02T08:36:45Z)
+- P0 exchange (version bump): Q: which version? / A: 0.36.0 (2027-01-02T08:36:45Z)
+- Design confirmed: agent (2027-01-02T08:36:46Z)
