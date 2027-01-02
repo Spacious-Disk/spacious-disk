@@ -45,8 +45,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 31 | 0000033-details-tree | Show a details tree | An expandable table shows size, share, items, and dates at every level | shipped | [#37](https://github.com/Spacious-Disk/spacious-disk/pull/37) |
 | 32 | 0000034-exports | Export a report | The user saves a scan as CSV, HTML, or PDF | shipped | [#38](https://github.com/Spacious-Disk/spacious-disk/pull/38) |
 | 33 | 0000035-scan-history | Compare with an older scan | The app keeps several scans of a location and compares any of them | shipped | [#39](https://github.com/Spacious-Disk/spacious-disk/pull/39) |
-| 34 | 0000036-exclusions | Leave folders out of a scan | The user lists folders and name patterns that a scan skips | active | - |
-| 35 | 0000037-command-line | Scan from the command line | A command scans a folder and writes a report, so macOS can run it on a schedule | planned | - |
+| 34 | 0000036-exclusions | Leave folders out of a scan | The user lists folders and name patterns that a scan skips | shipped | [#40](https://github.com/Spacious-Disk/spacious-disk/pull/40) |
+| 35 | 0000037-command-line | Scan from the command line | A command scans a folder and writes a report, so macOS can run it on a schedule | active | - |
 | 36 | 0000038-space-alert | Warn about low space | A notice appears when a disk has little space left | planned | - |
 
 ## Change log
@@ -128,3 +128,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-02T07:59:33Z: 0000035-scan-history set to active (first planned row).
 - 2027-01-02T08:09:48Z: 0000035-scan-history set to shipped (PR 39 squashed into main).
 - 2027-01-02T08:09:49Z: 0000036-exclusions set to active (first planned row).
+- 2027-01-02T08:25:54Z: 0000036-exclusions set to shipped (PR 40 squashed into main).
+- 2027-01-02T08:25:55Z: 0000037-command-line set to active (first planned row).

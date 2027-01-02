@@ -1,7 +1,17 @@
 import SwiftUI
 import AppKit
 
+/// Starts the command line or the app (ADR-0038).
 @main
+enum Launch {
+    static func main() {
+        guard CommandLineTool.isCommand(CommandLine.arguments) else { return SpaciousApp.main() }
+        Task { @MainActor in exit(await CommandLineTool().run(Array(CommandLine.arguments.dropFirst()))) }
+        // SwiftUI draws the pages of a PDF and needs a run loop. With dispatchMain(), it waits for ever.
+        RunLoop.main.run()
+    }
+}
+
 struct SpaciousApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @AppStorage(SettingsKey.appearance) private var appearance: Appearance = .system
