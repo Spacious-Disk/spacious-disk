@@ -40,6 +40,10 @@ struct ResultsView: View {
                     SearchView(model: model, requestTrash: requestTrash)
                         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
                                                 removal: .opacity))
+                case .duplicates:
+                    DuplicatesView(model: model, requestTrash: requestTrash)
+                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                                removal: .opacity))
                 case .suggestions:
                     SuggestionsView(model: model, requestTrash: requestTrash)
                         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),

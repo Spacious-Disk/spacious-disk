@@ -114,13 +114,21 @@ struct ScanSearch: Equatable, Sendable {
         case .text:
             let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive]
             if words.contains("/") {
-                // The items of one folder share its path.
-                var folders: [ObjectIdentifier: String] = [:]
+                // The items of one folder share its path, so each path is searched once. The
+                // end of it can still match together with the name.
+                var folders: [ObjectIdentifier: (matches: Bool, end: String)] = [:]
                 return { node in
                     guard let parent = node.parent else { return false }
-                    let folder = folders[ObjectIdentifier(parent)] ?? parent.url.path
-                    folders[ObjectIdentifier(parent)] = folder
-                    return (folder == "/" ? "/" + node.name : folder + "/" + node.name).range(of: words, options: options) != nil
+                    let folder: (matches: Bool, end: String)
+                    if let known = folders[ObjectIdentifier(parent)] {
+                        folder = known
+                    } else {
+                        let path = parent.url.path
+                        let full = path.hasSuffix("/") ? path : path + "/"
+                        folder = (full.range(of: words, options: options) != nil, String(full.suffix(words.count)))
+                        folders[ObjectIdentifier(parent)] = folder
+                    }
+                    return folder.matches || (folder.end + node.name).range(of: words, options: options) != nil
                 }
             }
             return { $0.name.range(of: words, options: options) != nil }

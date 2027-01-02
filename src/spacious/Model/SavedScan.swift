@@ -33,7 +33,7 @@ struct SavedScan: Codable, Sendable {
     var statistics: ScanStatistics?
 
     /// Lists a tree without its small items and without the two special items of a disk.
-    static func items(of root: FileNode) -> [Item] {
+    static func items(of root: FileNode, minimumSize: Int64 = minimumSize) -> [Item] {
         var items = [Item(parent: -1, name: root.name, kind: .folder, size: root.foundSize, itemCount: root.itemCount,
                           modified: root.modified, lastChange: root.lastChange)]
         var pending = [(folder: root, index: 0)]
