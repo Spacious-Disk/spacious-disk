@@ -20,6 +20,7 @@
 
 ## Self-corrections
 
+- A reset of the build log dropped its two RED lines. The agent restored them from the session record.
 - The architecture page passed its 600-word limit, so the commit of the docs failed. The agent trimmed the page and ran the checks again.
 
 ## Suggestions

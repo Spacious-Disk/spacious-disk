@@ -11,7 +11,7 @@
 
 ## Security
 
-No critical, high, or medium finding. The change adds no dependency.
+No open critical or high finding. The security report lists each medium one with its mitigation. The change adds no dependency.
 
 ## Execution
 
