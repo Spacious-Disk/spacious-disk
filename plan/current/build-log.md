@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-02T07:26:43Z)
+- Track: light (one search type and one view) (2027-01-02T07:26:43Z)
+- Baseline: swift test passes 140 of 140 in CI on this tree (2027-01-02T07:26:44Z)
+- Version: 0.29.0 (minor bump from 0.28.0) (2027-01-02T07:26:44Z)
+- Backlog pickup: none for this feature (2027-01-02T07:26:44Z)
+- P0 exchange (expected behaviour): Q: what does a search cover? / A: Every file and folder that the scan kept, at any depth (2027-01-02T07:26:45Z)
+- P0 exchange (edge case): Q: what if the pattern is not valid? / A: The view says so and keeps the field open (2027-01-02T07:26:45Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests search a tree by text, wildcard, pattern, size, kind, and age (2027-01-02T07:26:45Z)
+- P0 exchange (version bump): Q: which version? / A: 0.29.0 (2027-01-02T07:26:46Z)
+- Design confirmed: agent (2027-01-02T07:26:47Z)
