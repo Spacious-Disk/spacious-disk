@@ -88,6 +88,22 @@ struct Report {
         date?.formatted(.iso8601.year().month().day()) ?? ""
     }
 
+    // MARK: Text
+
+    /// Lines for a terminal, with the size in front of each name.
+    var text: String {
+        var lines = [path, summary, ""]
+        for row in rows {
+            let size = row.size.bytes, share = Self.percent(row.share)
+            lines.append(String(repeating: " ", count: max(0, 10 - size.count)) + size
+                         + String(repeating: " ", count: max(1, 8 - share.count)) + share + "  "
+                         + String(repeating: "  ", count: row.level)
+                         + row.name.components(separatedBy: .controlCharacters).joined(separator: "?")
+                         + (row.kind == "Folder" ? "/" : ""))
+        }
+        return lines.joined(separator: "\n") + "\n"
+    }
+
     // MARK: HTML
 
     /// One page with its own styles and no script.
