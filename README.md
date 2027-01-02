@@ -46,6 +46,7 @@ macOS protects folders such as Mail and Safari. To scan them:
 - The **Largest Files** view lists the biggest files anywhere in the scan. Filter them by name or folder, kind, and time since the last change.
 - The **Suggestions** view groups large items that people often remove, such as caches and old downloads. The app removes nothing by itself.
 - The **Statistics** view shows the space of each kind, age group, and extension over every file. Click a kind, or double-click an extension, to list its largest files.
+- You can save a report of the scan or of the open folder as CSV, HTML, or PDF. Press ⌘E, then choose the format, the levels, and the smallest item.
 - The **Search** view finds files and folders anywhere in the scan. Press ⌘F, then type a part of a name, a pattern with wildcards, or a regular expression. You can also narrow it by size, kind, and age.
 - The **Duplicates** view finds files with the same content. It tells you which copies share their space, so their removal frees nothing. One copy in each group always stays.
 - Select an item and press the spacebar to preview it with Quick Look. Press it again to close the preview.
@@ -79,6 +80,7 @@ src/spacious/
 │   ├── DiskScanner.swift    Concurrent directory walker
 │   ├── Duplicates.swift     Search for files with the same content
 │   ├── FileFilter.swift     Filter for the largest files
+│   ├── Report.swift         Report as CSV, HTML, or PDF
 │   ├── SavedScan.swift      Last scan of each location, on disk
 │   ├── Treemap.swift        Areas of the treemap
 │   ├── ScanStatistics.swift Files by extension and age
@@ -97,6 +99,7 @@ The [architecture page](docs/architecture.md) explains the parts of the app. The
 
 ## Known limitations
 
+- A PDF report lists up to 200 folders and the 100 largest files. A CSV report holds every item that the scan keeps and your choices allow.
 - The search for duplicates leaves out the Library, hidden folders, and system folders, unless you include them. It never looks inside a bundle or the Trash, and it never downloads a file from iCloud.
 - A search covers the items that the scan kept. It can't find the small items that a crowded folder groups together.
 - The notice about the Trash covers the startup disk only. Each external disk has a Trash of its own.

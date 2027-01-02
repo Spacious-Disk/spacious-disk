@@ -110,6 +110,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 | Stop scan | Toolbar button, File menu, or ⌘. |
 | Scan a chosen folder | Sidebar button, File menu, or ⌘O |
 | Switch the view | Picker, View menu, or ⌘1 to ⌘6 |
+| Export a report | Toolbar button, File menu, or ⌘E |
 | Search the scan | View menu, or ⌘F |
 | Switch between list and treemap | Picker, View menu, or ⌘T |
 | Show the details | Picker, View menu, or ⌥⌘T |
@@ -229,6 +230,7 @@ flowchart LR
 | `Model/DiskScanner.swift` | `ScanProgress` (NSLock) and `DiskScanner` |
 | `Model/Duplicates.swift` | `Duplicates`, the finder, and `DuplicateSearch`, its state and selection (ADR-0033) |
 | `Model/FileFilter.swift` | `FileFilter`, which narrows the largest files by name, kind, and age (ADR-0027) |
+| `Model/Report.swift` | `Report`, which holds the results of one folder and writes CSV and HTML (ADR-0035) |
 | `Model/SavedScan.swift` | `SavedScan` and `ScanStore`, which keep the last scan of each location (ADR-0028) |
 | `Model/ScanSearch.swift` | `ScanSearch`, which finds items in the tree (ADR-0032) |
 | `Model/ScanStatistics.swift` | `ScanStatistics`, `Tally`, and `AgeGroup` (ADR-0031) |
@@ -245,6 +247,8 @@ flowchart LR
 | `Views/ResultsView.swift` | Mode picker, Trash confirmation and error alert, `FolderBrowser`, `Breadcrumbs` |
 | `Views/SearchView.swift` | The search fields and the table of results |
 | `Views/DuplicatesView.swift` | The options, the progress, and the groups |
+| `Views/ExportSheet.swift` | The format, the levels, and the smallest item of a report |
+| `Views/ReportPages.swift` | The pages of a PDF report |
 | `Views/StatisticsView.swift` | Kinds, age groups, and the table of extensions |
 | `Views/DetailsView.swift` | The expandable table and its rows (ADR-0034) |
 | `Views/TreemapView.swift` | The treemap in one `Canvas`, with its caption and menu |
@@ -358,6 +362,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Press `⌘F` after a scan and type a name. Results follow the typing, each menu narrows them, and a double-click opens the folder of a result.
 - [ ] Open **Duplicates** and search Downloads. The groups look right. One copy in each group stays out of reach, and a move to the Trash takes only the selected copies.
 - [ ] Press `⌥⌘T` in the **Folders** view. Folders expand in place, each column sorts every level, and the menu acts on items at any level.
+- [ ] Press `⌘E` after a scan and save a report in each format. The CSV opens in Numbers, the HTML opens in Safari, and the PDF opens in Preview.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---

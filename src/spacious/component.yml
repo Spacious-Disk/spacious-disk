@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "spacious"
 name: "Spacious Disk"
-feature: "0000033-details-tree"
-version: "0.31.0"
+feature: "0000034-exports"
+version: "0.32.0"
 status: "active"
 # The pack has no desktop type. ADR-0004 explains this choice.
 type: "microfrontend"
@@ -16,12 +16,13 @@ responsibilities:
   - "Show live progress and stop a scan on request"
   - "Move items to the Trash when the user asks"
   - "Find files with the same content when the user asks"
+  - "Write a report where the user says"
   - "Store the user's preferences"
   - "Keep the last scan of each location on this Mac, unless the user turns it off"
 
 exceptions:
   - "Never deletes a file outright"
-  - "Never changes a file other than to move it to the Trash"
+  - "Never changes a file other than to move it to the Trash or to write a report that the user asks for"
   - "Never saves the scan of an external disk"
   - "Never sends data over a network"
 
