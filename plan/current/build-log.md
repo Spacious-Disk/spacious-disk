@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-02T07:49:35Z)
+- Track: light (one report type and one sheet) (2027-01-02T07:49:35Z)
+- Baseline: swift test passes 159 of 159 in CI on this tree (2027-01-02T07:49:36Z)
+- Version: 0.32.0 (minor bump from 0.31.0) (2027-01-02T07:49:36Z)
+- Backlog pickup: none for this feature (2027-01-02T07:49:36Z)
+- P0 exchange (expected behaviour): Q: what does a report cover? / A: The open folder, down to the level and the smallest size that the user picks (2027-01-02T07:49:36Z)
+- P0 exchange (edge case): Q: what if a name holds commas, quotes, or HTML? / A: Each format escapes it (2027-01-02T07:49:37Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests read the CSV and the HTML again and count the pages of the PDF (2027-01-02T07:49:37Z)
+- P0 exchange (version bump): Q: which version? / A: 0.32.0 (2027-01-02T07:49:37Z)
+- Design confirmed: agent (2027-01-02T07:49:38Z)
