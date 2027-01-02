@@ -4,12 +4,20 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2027-01-01T23:03:37Z
+**Achieved:** 2027-01-02T09:10:18Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-Spacious Disk builds, scans a folder or disk, and ranks the largest folders and files. All 26 roadmap features are on `main`. The human reported three faults after the first report, and features 13 to 15 fix them. Feature 16 lowers the memory use of a scan, and feature 17 names the space of the macOS volumes. The human approved eight improvements on January 1, 2027, and features 18 to 25 add them. Feature 26 fixes a flaw in feature 21. In a clean clone, 127 of 127 tests pass and `make-app.sh` builds the app. The human still has 28 checks to do, including the launch from Finder.
+Spacious Disk builds, scans a folder or disk, and ranks the largest folders and files. All 37 roadmap features are on `main`, at version 0.37.0. In a clean clone, 198 of 198 tests pass and `make-app.sh` builds the app.
+
+- Features 13 to 15 fix three faults that the human reported.
+- Features 16 and 17 lower the memory use and name the space of the macOS volumes.
+- Features 18 to 26 add the eight improvements that the human approved, and one fix.
+- Features 27 to 36 add the parts of TreeSize that the app lacked. The human asked for them on January 2, 2027.
+- Feature 37 fixes the faults that two reviews found in those ten features.
+
+The human still has 40 checks to do. Nobody has used the new views in the app itself.
 
 ## Shipped features
 
@@ -41,6 +49,17 @@ Spacious Disk builds, scans a folder or disk, and ranks the largest folders and 
 | 24 | 0000026-file-filter | Filter the largest files | [#29](https://github.com/Spacious-Disk/spacious-disk/pull/29) | 0.24.0 |
 | 25 | 0000027-saved-scans | Remember the last scan | [#30](https://github.com/Spacious-Disk/spacious-disk/pull/30) | 0.25.0 |
 | 26 | 0000028-progress-finish | Finish the progress ring | [#31](https://github.com/Spacious-Disk/spacious-disk/pull/31) | 0.26.0 |
+| 27 | 0000029-treemap | Show folders as a treemap | [#33](https://github.com/Spacious-Disk/spacious-disk/pull/33) | 0.27.0 |
+| 28 | 0000030-statistics | Break a scan down by type and age | [#34](https://github.com/Spacious-Disk/spacious-disk/pull/34) | 0.28.0 |
+| 29 | 0000031-scan-search | Search the whole scan | [#35](https://github.com/Spacious-Disk/spacious-disk/pull/35) | 0.29.0 |
+| 30 | 0000032-duplicates | Find duplicate files | [#36](https://github.com/Spacious-Disk/spacious-disk/pull/36) | 0.30.0 |
+| 31 | 0000033-details-tree | Show a details tree | [#37](https://github.com/Spacious-Disk/spacious-disk/pull/37) | 0.31.0 |
+| 32 | 0000034-exports | Export a report | [#38](https://github.com/Spacious-Disk/spacious-disk/pull/38) | 0.32.0 |
+| 33 | 0000035-scan-history | Compare with an older scan | [#39](https://github.com/Spacious-Disk/spacious-disk/pull/39) | 0.33.0 |
+| 34 | 0000036-exclusions | Leave folders out of a scan | [#40](https://github.com/Spacious-Disk/spacious-disk/pull/40) | 0.34.0 |
+| 35 | 0000037-command-line | Scan from the command line | [#41](https://github.com/Spacious-Disk/spacious-disk/pull/41) | 0.35.0 |
+| 36 | 0000038-space-alert | Warn about low space | [#42](https://github.com/Spacious-Disk/spacious-disk/pull/42) | 0.36.0 |
+| 37 | 0000039-review-fixes | Fix what a review found | [#43](https://github.com/Spacious-Disk/spacious-disk/pull/43) | 0.37.0 |
 
 ## Decisions
 
@@ -75,6 +94,17 @@ Spacious Disk builds, scans a folder or disk, and ranks the largest folders and 
 | ADR-0027 | Filter only the files that the scan kept | agent |
 | ADR-0028 | Save the last scan of each location | agent |
 | ADR-0029 | Show a full ring when the scan ends | agent |
+| ADR-0030 | Draw the treemap in one canvas | agent |
+| ADR-0031 | Count types and ages during the scan | agent |
+| ADR-0032 | Search the tree in memory | agent |
+| ADR-0033 | Find duplicates by content and protect one copy | agent |
+| ADR-0034 | Add the tree as a third style of the Folders view | agent |
+| ADR-0035 | Write reports without a library | agent |
+| ADR-0036 | Keep up to 10 scans of each location | agent |
+| ADR-0037 | Leave out items by path or by name | agent |
+| ADR-0038 | Let the app run as a command | agent |
+| ADR-0039 | Warn about a low disk while the app runs | agent |
+| ADR-0040 | Clear the selection when a row closes | agent |
 
 ## Stops
 
@@ -118,7 +148,19 @@ The agent marked none of these as passed. `HANDOFF.md` section 8 holds the same 
 - Connect an external disk. It appears in the sidebar, the gauge follows it, and a scan works. Eject it during a scan, and the app goes back to the startup disk.
 - Open **Largest Files** and set each part of the filter. The count and the table follow, and a hidden file leaves the selection. While you type, `⌘⌫` clears the text.
 - Scan the startup disk, quit, and open the app again. The results come back with their date. A second scan shows arrows beside the items that changed.
-- In **Settings**, turn off **Remember the last scan**. The saved scans move to the Trash.
+- In **Settings**, turn off **Remember earlier scans**. The saved scans move to the Trash.
+- Press `⌘T` in the **Folders** view. The treemap fills the window and follows a resize. Point, click, double-click, and right-click an area, and each one acts on the right item.
+- Scan the startup disk and press `⌘4`. The **Statistics** view looks right. A click on a kind and a double-click on an extension list the matching files.
+- Press `⌘F` after a scan and type a name. Results follow the typing, each menu narrows them, and a double-click opens the folder of a result.
+- Open **Duplicates** and search Downloads. The groups look right. One copy in each group stays out of reach, and a move to the Trash takes only the selected copies.
+- Press `⌥⌘T` in the **Folders** view. Folders expand in place, each column sorts every level, and the menu acts on items at any level.
+- Press `⌘E` after a scan and save a report in each format. The CSV opens in Numbers, the HTML opens in Safari, and the PDF opens in Preview.
+- Scan a folder twice, with a large new file between the scans. **Changes** lists the file, and the list still shows it after a restart of the app.
+- Right-click a folder and choose **Leave Out of Scans**, then rescan. The folder stays out, a notice says so, and **Settings** lists the rule.
+- Follow the README to scan from Terminal and on a schedule. The report appears, and the **Changes** view shows a scan that used `--remember`.
+- In **Settings**, set the limit above the space left on a disk. The notice shows, **Hide** removes it, and the notification arrives once after you allow it.
+- In the details, open a folder, select an item in it, and close the folder. **Move to Trash** in the File menu then turns grey.
+- Turn on the notification in Settings for the first time and answer the question of macOS. If a disk is low, one notification follows.
 - Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ### Gaps in the evidence
@@ -134,7 +176,23 @@ The agent marked none of these as passed. `HANDOFF.md` section 8 holds the same 
 - 0000020 to 0000028: nobody has used the new parts in the app. The agent saw offscreen pictures of the results, the filter, the setting, the list of skipped folders, and the progress ring.
 - 0000025-external-disks: a mounted test image stood in for a disk. Nobody has connected or ejected a real one.
 - 0000027-saved-scans: a command-line program saved and loaded a scan of the startup disk. The file took 4 MB, and the load took 0.2 s. Nobody has restarted the app itself.
+- 0000029 to 0000039: nobody has used the new parts in the app. The agent tested them with temporary folders and looked at offscreen pictures.
+- 0000034-exports: nobody has opened a CSV report in Excel or Numbers.
+- 0000037-command-line: the agent ran the command, but nobody has installed the weekly schedule from the README.
+- 0000038-space-alert: nobody has seen a real notification.
+- 0000032-duplicates: the description of PR #36 says "No critical, high, or medium finding". The security report lists one medium finding with its mitigation. The archive holds the correct text.
+- 0000039-review-fixes: no test covers the redraw of the treemap, the focus of the search field, or the answer to the permission question.
 - Dark mode: the offscreen pictures draw text on glass in black, so they prove nothing about it.
+
+### Differences from TreeSize
+
+These parts of TreeSize for Windows are not in the app:
+
+- Move, copy, or compress many files at once
+- Native Excel files and reports by email
+- Owners and permissions in the lists
+- Scans of cloud storage and servers, apart from a network disk that the Mac has mounted
+- Saved searches
 
 ### Work for the human
 
