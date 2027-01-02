@@ -38,6 +38,16 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 24 | 0000026-file-filter | Filter the largest files | The user finds large files by name, kind, and age | shipped | [#29](https://github.com/Spacious-Disk/spacious-disk/pull/29) |
 | 25 | 0000027-saved-scans | Remember the last scan | Results survive a restart, and a new scan shows what changed | shipped | [#30](https://github.com/Spacious-Disk/spacious-disk/pull/30) |
 | 26 | 0000028-progress-finish | Finish the progress ring | The ring of a scan ends full and never spins again | shipped | [#31](https://github.com/Spacious-Disk/spacious-disk/pull/31) |
+| 27 | 0000029-treemap | Show folders as a treemap | The Folders view draws nested folders as areas that match their size | planned | - |
+| 28 | 0000030-statistics | Break a scan down by type and age | A view shows the space of each kind, extension, and age group over every file | planned | - |
+| 29 | 0000031-scan-search | Search the whole scan | The user finds files and folders by name, pattern, size, kind, and age | planned | - |
+| 30 | 0000032-duplicates | Find duplicate files | The app lists files with the same content and moves the extra copies to the Trash | planned | - |
+| 31 | 0000033-details-tree | Show a details tree | An expandable table shows size, share, items, and dates at every level | planned | - |
+| 32 | 0000034-exports | Export a report | The user saves a scan as CSV, HTML, or PDF | planned | - |
+| 33 | 0000035-scan-history | Compare with an older scan | The app keeps several scans of a location and compares any of them | planned | - |
+| 34 | 0000036-exclusions | Leave folders out of a scan | The user lists folders and name patterns that a scan skips | planned | - |
+| 35 | 0000037-command-line | Scan from the command line | A command scans a folder and writes a report, so macOS can run it on a schedule | planned | - |
+| 36 | 0000038-space-alert | Warn about low space | A notice appears when a disk has little space left | planned | - |
 
 ## Change log
 
@@ -102,3 +112,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2027-01-01T22:58:30Z: 0000028-progress-finish added (a rendered picture showed the flaw in 0000023).
 - 2027-01-01T22:58:31Z: 0000028-progress-finish set to active (first planned row).
 - 2027-01-01T23:03:34Z: 0000028-progress-finish set to shipped (PR 31 squashed into main).
+- 2027-01-02T07:07:19Z: 0000029 to 0000038 added (the human asked for a feature set as strong as TreeSize).
