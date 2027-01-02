@@ -112,6 +112,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 | Scan a chosen folder | Sidebar button, File menu, or ⌘O |
 | Switch the view | Picker, View menu, or ⌘1 to ⌘7 |
 | Export a report | Toolbar button, File menu, or ⌘E |
+| Scan without a window | `Spacious scan <folder>` in Terminal, or a launchd schedule |
 | Search the scan | View menu, or ⌘F |
 | Switch between list and treemap | Picker, View menu, or ⌘T |
 | Show the details | Picker, View menu, or ⌥⌘T |
@@ -226,7 +227,8 @@ flowchart LR
 | File | Responsibility |
 |---|---|
 | `Package.swift` | Executable target, macOS 15 minimum, Swift 5 language mode |
-| `SpaciousApp.swift` | `@main`, WindowGroup and Settings scenes, `AppDelegate` (makes the app a normal foreground app when run from SwiftPM), applies the appearance |
+| `CommandLine.swift` | `CommandLineTool`, which scans without a window (ADR-0038) |
+| `SpaciousApp.swift` | `@main`, which picks the command line or the app, WindowGroup and Settings scenes, `AppDelegate` (makes the app a normal foreground app when run from SwiftPM), applies the appearance |
 | `Model/FileNode.swift` | `@Observable` tree node (weak `parent`, sorted `children`, `lineage`, `applyRemoval`); `LargeFile` struct |
 | `Model/Disks.swift` | `Disks`, which finds the disks for the sidebar (ADR-0026) |
 | `Model/DiskScanner.swift` | `ScanProgress` (NSLock) and `DiskScanner` |
@@ -371,6 +373,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Press `⌘E` after a scan and save a report in each format. The CSV opens in Numbers, the HTML opens in Safari, and the PDF opens in Preview.
 - [ ] Scan a folder twice, with a large new file between the scans. **Changes** lists the file, and the list still shows it after a restart of the app.
 - [ ] Right-click a folder and choose **Leave Out of Scans**, then rescan. The folder stays out, a notice says so, and **Settings** lists the rule.
+- [ ] Follow the README to scan from Terminal and on a schedule. The report appears, and the **Changes** view shows a scan that used `--remember`.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---

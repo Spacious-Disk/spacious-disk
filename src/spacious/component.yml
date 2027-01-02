@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "spacious"
 name: "Spacious Disk"
-feature: "0000036-exclusions"
-version: "0.34.0"
+feature: "0000037-command-line"
+version: "0.35.0"
 status: "active"
 # The pack has no desktop type. ADR-0004 explains this choice.
 type: "microfrontend"
@@ -17,6 +17,7 @@ responsibilities:
   - "Move items to the Trash when the user asks"
   - "Find files with the same content when the user asks"
   - "Write a report where the user says"
+  - "Scan from the command line, without a window"
   - "Store the user's preferences"
   - "Keep up to 10 scans of each location on this Mac, unless the user turns it off"
 

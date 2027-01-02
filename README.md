@@ -58,6 +58,56 @@ macOS protects folders such as Mail and Safari. To scan them:
 - The app remembers the last scan of each location and shows its date. After a disk scan, Home and the other locations show their part of it at once.
 - The app keeps up to 10 scans of each location. The **Changes** view charts the size over time and lists what is new, gone, grown, or shrunk since the scan that you pick.
 
+## Scan from Terminal
+
+The program in the app bundle also scans without a window:
+
+```bash
+"/Applications/Spacious Disk.app/Contents/MacOS/Spacious" scan ~/Downloads --output ~/Desktop/downloads.csv
+```
+
+- Without `--output`, the report goes to the terminal as text.
+- The extension of the file sets the format: `.csv`, `.html`, `.pdf`, or `.txt`.
+- The command never overwrites a file, unless you add `--replace`.
+- With `--remember`, the scan joins the history that the **Changes** view shows.
+- `--help` lists every option.
+
+To scan on a schedule, let launchd run the command:
+
+1. Save this file as `~/Library/LaunchAgents/com.example.weekly-scan.plist`. It scans the startup disk each Monday at 9:00.
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>com.example.weekly-scan</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/Applications/Spacious Disk.app/Contents/MacOS/Spacious</string>
+           <string>scan</string>
+           <string>/</string>
+           <string>--remember</string>
+           <string>--replace</string>
+           <string>--output</string>
+           <string>/Users/Shared/weekly-scan.html</string>
+       </array>
+       <key>StartCalendarInterval</key>
+       <dict>
+           <key>Weekday</key>
+           <integer>1</integer>
+           <key>Hour</key>
+           <integer>9</integer>
+       </dict>
+   </dict>
+   </plist>
+   ```
+
+2. Run `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.weekly-scan.plist`.
+
+To stop the schedule, run `launchctl bootout gui/$(id -u)/com.example.weekly-scan`.
+
 ## Settings
 
 Press ⌘, to open the settings:
@@ -75,6 +125,7 @@ Press ⌘, to open the settings:
 ```
 src/spacious/
 ├── App/                     Icon and entitlements
+├── CommandLine.swift        Scan without a window
 ├── SpaciousApp.swift        App entry, Settings scene, appearance handling
 ├── Model/
 │   ├── FileNode.swift       Observable tree node and LargeFile
