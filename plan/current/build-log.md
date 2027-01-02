@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-02T08:25:57Z)
+- Track: light (one entry point over the existing model and report) (2027-01-02T08:25:57Z)
+- Baseline: swift test passes 173 of 173 in CI on this tree (2027-01-02T08:25:58Z)
+- Version: 0.35.0 (minor bump from 0.34.0) (2027-01-02T08:25:58Z)
+- Backlog pickup: none for this feature (2027-01-02T08:25:58Z)
+- P0 exchange (expected behaviour): Q: which program runs the command? / A: The app itself, without a window (2027-01-02T08:25:58Z)
+- P0 exchange (edge case): Q: can a scheduled run replace its last report? / A: Only with the option `--replace` (2027-01-02T08:25:59Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests run the command on temporary folders, and the built app runs it once (2027-01-02T08:25:59Z)
+- P0 exchange (version bump): Q: which version? / A: 0.35.0 (2027-01-02T08:25:59Z)
+- Design confirmed: agent (2027-01-02T08:26:00Z)
