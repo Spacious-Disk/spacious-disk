@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "spacious"
 name: "Spacious Disk"
-feature: "0000032-duplicates"
-version: "0.30.0"
+feature: "0000033-details-tree"
+version: "0.31.0"
 status: "active"
 # The pack has no desktop type. ADR-0004 explains this choice.
 type: "microfrontend"
@@ -60,7 +60,7 @@ data:
   tables:
     - "UserDefaults preferences"
     - "Saved scans in Application Support"
-  schemaVersion: "0.4.0"
+  schemaVersion: "0.5.0"
   migrationPath: "src/spacious/docs/migrations/"
 
 scope:
