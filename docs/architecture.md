@@ -8,7 +8,7 @@ Spacious Disk is one macOS app with one component, `src/spacious`. Its manifest 
 |------|-------|-----|
 | Bundle | `src/spacious/App` | Holds the icon and the entitlements for `SpaciousDisk.xcodeproj` |
 | App entry | `SpaciousApp.swift` | Opens the main window and the settings, and applies the appearance |
-| Model | `FileNode.swift`, `DiskScanner.swift`, `Disks.swift`, `Duplicates.swift`, `FileFilter.swift`, `SavedScan.swift`, `ScanModel.swift`, `ScanSearch.swift`, `ScanStatistics.swift`, `Suggestions.swift`, `Treemap.swift` | Finds disks (ADR-0026), scans, holds the results, finds suggestions, and moves items to the Trash |
+| Model | `ScanModel.swift` and the files beside it | Finds disks (ADR-0026), scans, holds the results, finds suggestions, and moves items to the Trash |
 | Settings | `AppSettings.swift`, `SettingsView.swift` | Names the preferences and shows them |
 | Theme | `Palette.swift`, `Motion.swift` | Holds the colours, the Liquid Glass fallback, and the Reduce Motion rule |
 | Views | `ContentView.swift` and the files beside it | Show the sidebar, the scan, and the results |
@@ -36,19 +36,20 @@ flowchart LR
 6. `Suggestions` searches the finished tree for five kinds of large item. ADR-0013 lists the rules.
 7. For a whole disk, `ScanModel` sets the total to Used. One item holds the macOS volumes, and another fills the gap (ADR-0017, ADR-0020).
 
-If a folder refuses a read, the scan gives it size 0. `ScanProgress` keeps its path and the reason (ADR-0022). The results then show a notice.
+If a folder refuses a read, the scan gives it size 0 and keeps the reason (ADR-0022).
 
 ## Chart and list
 
-`ChartSlices` holds the segments of the ring chart. It also finds the segment under the pointer. `FolderBrowser` keeps one hover state for the chart, the legend, and the list.
-`Treemap` lays out nested areas, and `TreemapView` draws them in one canvas (ADR-0030). `DetailsView` shows every level in one table (ADR-0034).
-The spacebar opens the system preview through `QuickLook.swift`.
+`ChartSlices` holds the segments of the ring chart. `FolderBrowser` keeps one hover state for the chart, the legend, and the list.
+`TreemapView` draws nested areas in one canvas (ADR-0030). `DetailsView` shows every level in one table (ADR-0034).
 
 `ScanSearch` searches a flat list of the tree off the main actor (ADR-0032).
 
 `DuplicateSearch` compares files by size, sample, and digest. Before each move, it checks that one unchanged copy stays (ADR-0033).
 
-`MenuCommands.swift` holds every shortcut. The front window shares its `ScanModel` and its selection with the menus.
+`Report` holds the results of one folder and writes them as CSV, HTML, or PDF (ADR-0035).
+
+`MenuCommands.swift` holds every shortcut.
 
 ## Trash flow
 
@@ -67,4 +68,4 @@ The spacebar opens the system preview through `QuickLook.swift`.
 
 ## External dependencies
 
-The app uses Apple frameworks only, such as `SwiftUI`, `Charts`, `QuickLook`, and `AppKit`. It has no third-party package and calls no network service.
+The app uses Apple frameworks only. It has no third-party package and calls no network service.

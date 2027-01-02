@@ -65,6 +65,9 @@ private struct FileMenuItems: View {
         Button("Stop") { model?.cancel() }
             .keyboardShortcut(".")
             .disabled(!state.canStop)
+        Button("Export Report…") { model?.isExporting = true }
+            .keyboardShortcut("e")
+            .disabled(!state.canSwitchView)
         Divider()
         Button("Move to Trash") { trash?.perform() }
             .keyboardShortcut(.delete)

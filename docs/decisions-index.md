@@ -40,6 +40,7 @@
 | [ADR-0032](adr/0032-scan-search.md) | Search the tree in memory | accepted |
 | [ADR-0033](adr/0033-duplicates.md) | Find duplicates by content and protect one copy | accepted |
 | [ADR-0034](adr/0034-details-tree.md) | Add the tree as a third style of the Folders view | accepted |
+| [ADR-0035](adr/0035-exports.md) | Write reports without a library | accepted |
 
 ## Status key
 
