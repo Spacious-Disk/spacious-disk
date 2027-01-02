@@ -15,6 +15,8 @@ struct ResultsView: View {
             SkippedFoldersNotice(count: model.skippedFolders, folders: model.skippedList,
                                  hasUnknown: model.root?.children.contains(where: \.isUnknown) ?? false,
                                  reveal: { model.reveal([$0]) })
+            ExclusionsNotice(count: model.excluded,
+                             hasUnknown: model.root?.children.contains(where: \.isUnknown) ?? false)
             if TrashNotice.isVisible(model) {
                 TrashNotice(model: model).transition(.opacity)
             }
@@ -188,6 +190,7 @@ struct FolderBrowser: View {
                     preview = picked.first?.url
                 }
                 Button("Show in Finder", systemImage: "folder") { model.reveal(picked.map(\.url)) }
+                if picked.count == 1, let node = picked.first, node.isDirectory { LeaveOutButton(node: node) }
                 Divider()
                 Button("Move to Trash", systemImage: "trash", role: .destructive) {
                     requestTrash(picked.map { (url: $0.url, size: $0.size) })

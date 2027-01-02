@@ -89,6 +89,8 @@ final class ScanModel {
     private(set) var skippedFolders = 0
     /// The paths of those folders, up to `ScanProgress.skippedLimit`.
     private(set) var skippedList: [SkippedFolder] = []
+    /// How many items the rules of the user left out of the scan (ADR-0037).
+    private(set) var excluded = 0
     /// Used and Available, if the location is a whole disk.
     private(set) var disk: VolumeInfo?
     private(set) var startedAt: Date?
@@ -132,6 +134,7 @@ final class ScanModel {
     @ObservationIgnored private let moveItem: (URL) throws -> Void
     /// Reads the size of a disk, or nil for a folder. Only tests replace it.
     @ObservationIgnored private let readDisk: (URL) -> VolumeInfo?
+    @ObservationIgnored private let options: () -> ScanOptions
 
     init(location: Location,
          trash: URL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".Trash"),
@@ -139,12 +142,14 @@ final class ScanModel {
              try FileManager.default.trashItem(at: $0, resultingItemURL: nil)
          },
          readDisk: @escaping (URL) -> VolumeInfo? = { VolumeInfo(at: $0) },
-         store: ScanStore? = nil) {
+         store: ScanStore? = nil,
+         options: @escaping () -> ScanOptions = { .current }) {
         self.location = location
         self.trash = trash
         self.moveItem = moveItem
         self.readDisk = readDisk
         self.store = store
+        self.options = options
     }
 
     var isScanning: Bool { phase == .scanning }
@@ -164,7 +169,7 @@ final class ScanModel {
     func start() {
         cancel()
         let progress = ScanProgress()
-        let scanner = DiskScanner(options: .current, progress: progress)
+        let scanner = DiskScanner(options: options(), progress: progress)
         let url = location.url
         scannedFiles = 0; scannedBytes = 0; currentPath = url.path
         expectedBytes = root?.foundSize ?? readDisk(url).map { $0.used - $0.systemVolumes }
@@ -211,6 +216,7 @@ final class ScanModel {
                 self.accountForDisk(in: result.node)
                 self.skippedFolders = progress.snapshot.skipped
                 self.skippedList = progress.skippedList.sorted { $0.path < $1.path }
+                self.excluded = progress.excluded
                 self.root = result.node
                 self.current = result.node
                 self.largestFiles = result.largest
@@ -253,6 +259,7 @@ final class ScanModel {
             accountForDisk(in: root)
             skippedFolders = scan.skippedCount
             skippedList = scan.skipped
+            excluded = scan.excluded ?? 0
             self.root = root
             current = root
             largestFiles = root.largestFiles(limit: ScanOptions.current.largestFilesLimit)
@@ -305,7 +312,7 @@ final class ScanModel {
                   let date = self.scannedAt, self.source == nil else { return }
             let scan = SavedScan(path: path, scannedAt: date, duration: self.duration, disk: self.disk,
                                  skippedCount: self.skippedFolders, skipped: self.skippedList,
-                                 items: items ?? SavedScan.items(of: root), statistics: self.statistics)
+                                 items: items ?? SavedScan.items(of: root), statistics: self.statistics, excluded: self.excluded)
             let earlier = await Task.detached(priority: .utility) { () -> [ScanStore.Entry]? in
                 try? store.save(scan)
                 guard inHistory else { return nil }
@@ -363,6 +370,8 @@ final class ScanModel {
         treeVersion += 1
         skippedList = other.skippedList.filter { $0.path.hasPrefix(path + "/") }
         skippedFolders = skippedList.count
+        // The wider scan has one count for all of its parts.
+        excluded = other.excluded
         disk = nil
         duration = other.duration
         scannedAt = date

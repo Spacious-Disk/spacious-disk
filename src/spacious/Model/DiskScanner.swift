@@ -22,6 +22,7 @@ final class ScanProgress: @unchecked Sendable {
     private var bytes: Int64 = 0
     private var current = ""
     private var skipped = 0
+    private var excludedItems = 0
     private var skippedFolders: [SkippedFolder] = []
     private var counter = ScanStatistics.Counter()
     /// The start of the scan, which sets the age of each file.
@@ -48,6 +49,17 @@ final class ScanProgress: @unchecked Sendable {
         lock.lock(); defer { lock.unlock() }
         skipped += 1
         if skippedFolders.count < Self.skippedLimit { skippedFolders.append(folder) }
+    }
+
+    /// Counts the items that the rules of the user leave out.
+    func recordExcluded(_ count: Int) {
+        lock.lock(); defer { lock.unlock() }
+        excludedItems += count
+    }
+
+    var excluded: Int {
+        lock.lock(); defer { lock.unlock() }
+        return excludedItems
     }
 
     var skippedList: [SkippedFolder] {
@@ -92,6 +104,7 @@ private final class HardLinks: @unchecked Sendable {
 /// - A second name of the top folder is skipped, so a scan of "/" leaves out /.nofollow.
 /// - Symbolic links are skipped.
 /// - The first name of a hard-linked file carries its size. Other names have size 0.
+/// - An item that the user excludes is skipped, except inside a bundle (ADR-0037).
 /// - A folder that refuses a read has size 0, and `ScanProgress` counts it.
 struct DiskScanner: Sendable {
     let options: ScanOptions
@@ -240,7 +253,7 @@ struct DiskScanner: Sendable {
     private func scanFolder(_ url: URL, modified: Date?, inBundle: Bool) -> Partial {
         var parts = Collector(options: options, now: progress.startedAt)
         var folders: [Entry] = []
-        for child in contents(of: url) {
+        for child in contents(of: url, inBundle: inBundle) {
             if Task.isCancelled { break }
             switch child.kind {
             case .file: parts.add(fileEntry(child, in: url))
@@ -291,14 +304,18 @@ struct DiskScanner: Sendable {
         return (options.packagesAsFiles && v.isPackage == true) ? .package : .folder
     }
 
-    private func contents(of url: URL) -> [Entry] {
+    private func contents(of url: URL, inBundle: Bool = false) -> [Entry] {
         var opts: FileManager.DirectoryEnumerationOptions = []
         if !options.includeHidden { opts.insert(.skipsHiddenFiles) }
         do {
             return try autoreleasepool {
-                try FileManager.default.contentsOfDirectory(
+                let urls = try FileManager.default.contentsOfDirectory(
                     at: url, includingPropertiesForKeys: Self.keys, options: opts)
-                    .compactMap(entry)
+                guard !inBundle, !options.exclusions.isEmpty else { return urls.compactMap(entry) }
+                let folder = url.path
+                let wanted = urls.filter { !options.exclusions.skips($0.lastPathComponent, in: folder) }
+                if wanted.count < urls.count { progress.recordExcluded(urls.count - wanted.count) }
+                return wanted.compactMap(entry)
             }
         } catch {
             // A folder that vanished during the scan holds nothing to count.

@@ -31,6 +31,8 @@ struct SavedScan: Codable, Sendable {
     let items: [Item]
     /// A file from before version 0.28.0 has none.
     var statistics: ScanStatistics?
+    /// How many items the rules of the user left out (ADR-0037).
+    var excluded: Int?
 
     /// Lists a tree without its small items and without the two special items of a disk.
     static func items(of root: FileNode, minimumSize: Int64 = minimumSize) -> [Item] {
