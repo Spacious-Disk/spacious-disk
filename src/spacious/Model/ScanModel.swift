@@ -55,6 +55,7 @@ enum ResultsMode: String, CaseIterable, Identifiable {
     case suggestions = "Suggestions"
     case statistics = "Statistics"
     case search = "Search"
+    case duplicates = "Duplicates"
     var id: String { rawValue }
 }
 
@@ -75,6 +76,7 @@ final class ScanModel {
     /// Narrows the largest files. The statistics set it too.
     var fileFilter = FileFilter()
     var search = ScanSearch()
+    let duplicates = DuplicateSearch()
     /// Changes each time the tree gains or loses an item.
     private(set) var treeVersion = 0
     private(set) var scannedFiles = 0
@@ -214,6 +216,7 @@ final class ScanModel {
                 self.scannedAt = .now
                 self.source = nil
                 self.isRestored = false
+                self.duplicates.reset()
                 self.phase = .finished
             }
             if isKept { self.save(items) }
@@ -360,6 +363,7 @@ final class ScanModel {
 
     private func dropFromLists(_ path: String) {
         treeVersion += 1
+        duplicates.drop(path)
         largestFiles.removeAll { $0.url.path == path || $0.url.path.hasPrefix(path + "/") }
         suggestions = Suggestions.removing(path, from: suggestions)
     }
@@ -410,7 +414,13 @@ final class ScanModel {
         var failures: [String] = []
         // A search can list a folder and an item inside it. The folder takes the item along.
         let paths = Set(items.map(\.url.path))
+        // A duplicate can change after the search, so check each one right before the move.
+        let wanted = duplicates.selection.intersection(paths)
+        let checked = duplicates.checkedSelection(of: wanted)
+        failures += checked.skipped
+        let blocked = wanted.subtracting(checked.items.map(\.url.path))
         let items = items.filter { item in
+            if blocked.contains(item.url.path) { return false }
             var folder = item.url.deletingLastPathComponent()
             while folder.path != "/" {
                 if paths.contains(folder.path) { return false }

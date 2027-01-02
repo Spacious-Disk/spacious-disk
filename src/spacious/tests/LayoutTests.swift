@@ -49,6 +49,9 @@ struct LayoutTests {
         let temp = try TempFolder()
         let model = try await finished(temp)
         model.mode = mode
+        // The duplicates have a list only after a search.
+        let copies = (0..<60).map { Duplicates.Copy(url: temp.url.appendingPathComponent("copy\($0)"), modified: .now, ownBytes: 4_096) }
+        model.duplicates.show([Duplicates.Group(id: "a", size: 4_096, copies: copies)])
         let host = host(model)
         let views = scrollViews(in: host)
 
