@@ -41,6 +41,7 @@
 | [ADR-0033](adr/0033-duplicates.md) | Find duplicates by content and protect one copy | accepted |
 | [ADR-0034](adr/0034-details-tree.md) | Add the tree as a third style of the Folders view | accepted |
 | [ADR-0035](adr/0035-exports.md) | Write reports without a library | accepted |
+| [ADR-0036](adr/0036-scan-history.md) | Keep up to 10 scans of each location | accepted |
 
 ## Status key
 
