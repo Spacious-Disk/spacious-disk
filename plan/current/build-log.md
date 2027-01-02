@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-02T08:51:02Z)
+- Track: light (small fixes in parts that exist) (2027-01-02T08:51:02Z)
+- Baseline: swift test passes 184 of 184 in CI on this tree (2027-01-02T08:51:02Z)
+- Version: 0.37.0 (minor bump from 0.36.0) (2027-01-02T08:51:03Z)
+- Backlog pickup: none for this feature (2027-01-02T08:51:03Z)
+- P0 exchange (expected behaviour): Q: which findings does this feature fix? / A: All of them. Three came up in both reviews (2027-01-02T08:51:03Z)
+- P0 exchange (edge case): Q: does any finding need a new design? / A: No (2027-01-02T08:51:04Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: a test fails for each group of faults before the fix (2027-01-02T08:51:04Z)
+- P0 exchange (version bump): Q: which version? / A: 0.37.0 (2027-01-02T08:51:04Z)
+- Design confirmed: agent (2027-01-02T08:51:05Z)
