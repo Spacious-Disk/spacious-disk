@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (plan/_archive holds the earlier features) (2027-01-02T07:34:23Z)
+- Track: light (one finder in the model and one view) (2027-01-02T07:34:23Z)
+- Baseline: swift test passes 148 of 148 in CI on this tree (2027-01-02T07:34:23Z)
+- Version: 0.30.0 (minor bump from 0.29.0) (2027-01-02T07:34:23Z)
+- Backlog pickup: none for this feature (2027-01-02T07:34:24Z)
+- P0 exchange (expected behaviour): Q: which files count as duplicates? / A: Files with the same content, whatever their names (2027-01-02T07:34:24Z)
+- P0 exchange (edge case): Q: what if a copy shares its space with the original? / A: The app says so, because a removal frees no space (2027-01-02T07:34:24Z)
+- P0 exchange (acceptance check): Q: what proves it? / A: tests build equal, similar, linked, and cloned files in temporary folders (2027-01-02T07:34:24Z)
+- P0 exchange (version bump): Q: which version? / A: 0.30.0 (2027-01-02T07:34:25Z)
+- Design confirmed: agent (2027-01-02T07:34:26Z)
