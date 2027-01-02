@@ -44,6 +44,7 @@
 | [ADR-0036](adr/0036-scan-history.md) | Keep up to 10 scans of each location | accepted |
 | [ADR-0037](adr/0037-exclusions.md) | Leave out items by path or by name | accepted |
 | [ADR-0038](adr/0038-command-line.md) | Let the app run as a command | accepted |
+| [ADR-0039](adr/0039-space-alert.md) | Warn about a low disk while the app runs | accepted |
 
 ## Status key
 
