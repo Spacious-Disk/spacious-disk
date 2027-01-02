@@ -19,7 +19,8 @@ The agent ran `swift test` and `make-app.sh` in a clean clone of the branch.
 
 ## Limits of the evidence
 
-- No test covers the redraw of the treemap after a move to a scanned Trash, the focus of the search field, or the answer to the permission question.
+- No test covers the redraw of the treemap after a move to a scanned Trash.
+- No test covers the focus of the search field, or the answer to the permission question.
 - The agent drew the Changes view and the extension filter offscreen. Nobody has used them in the app.
 
 ## Open for the human

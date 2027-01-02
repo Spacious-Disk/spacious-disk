@@ -15,7 +15,7 @@ No open critical or high finding. The security report lists each medium one with
 
 ## Execution
 
-- The 14 new tests pass. The agent saw 10 of them fail before the fix. The other 4 came with new code.
+- The 14 new tests pass. The agent saw 10 of them fail before the fix. The test for the closed row first failed for a wrong reason. The agent corrected it, and it fails without the fix in a scratch clone. The other 4 came with new code.
 - Four rules add no measurable time to a scan of `/System/Library`: 3.40 s with them and 3.39 s without, on average.
 - The Changes view keeps six rows in a window of 600 by 330 points.
 
