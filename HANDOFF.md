@@ -94,6 +94,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
   - Point at a segment to highlight its row, click to select it, or double-click to open it
   - Ranked list with icon, name, percentage, size and a proportional bar. An arrow shows a change of 10 MB or more since the scan before
   - Double-click a folder to drill in; ⌘↑ or the breadcrumbs to go back
+- **Treemap:** another style of the Folders view. Nested areas show up to four levels, and a caption names the item under the pointer. Click to select, double-click to open
 - **Largest Files view:** a table of the biggest files and bundles anywhere in the scan (name, size bar, modified date, location), with a summary of the top 10 and the current selection
   - A filter bar narrows the table by name or folder, kind, and age. It covers only the files that the scan kept
 
@@ -105,6 +106,7 @@ To scan protected folders (Mail, Safari, other users' data and so on), grant **F
 | Stop scan | Toolbar button, File menu, or ⌘. |
 | Scan a chosen folder | Sidebar button, File menu, or ⌘O |
 | Switch the view | Picker, View menu, or ⌘1 to ⌘3 |
+| Switch between list and treemap | Picker, View menu, or ⌘T |
 | Open folder | Double-click, or Open in the context menu |
 | Enclosing folder | ⌘↑ or breadcrumbs |
 | Show in Finder | Context menu, or double-click a file |
@@ -221,6 +223,7 @@ flowchart LR
 | `Model/DiskScanner.swift` | `ScanProgress` (NSLock) and `DiskScanner` |
 | `Model/FileFilter.swift` | `FileFilter`, which narrows the largest files by name, kind, and age (ADR-0027) |
 | `Model/SavedScan.swift` | `SavedScan` and `ScanStore`, which keep the last scan of each location (ADR-0028) |
+| `Model/Treemap.swift` | `Treemap`, which lays out the nested areas (ADR-0030) |
 | `Model/ScanModel.swift` | `Location` enum, `ResultsMode`, `ScanModel` (phase, progress, navigation, Trash), `SessionStore`, `VolumeInfo` |
 | `Settings/AppSettings.swift` | `SettingsKey`, `Appearance` (with `apply()`), `ScanOptions` |
 | `Settings/SettingsView.swift` | General and Scanning tabs, `AppearanceTile`, `MiniWindow` |
@@ -231,6 +234,7 @@ flowchart LR
 | `Views/AccessNotice.swift` | `FullDiskAccessNotice`, `SkippedFoldersNotice`, the list of skipped folders, and `TrashNotice` |
 | `Views/ScanningView.swift` | Progress ring and live counters |
 | `Views/ResultsView.swift` | Mode picker, Trash confirmation and error alert, `FolderBrowser`, `Breadcrumbs` |
+| `Views/TreemapView.swift` | The treemap in one `Canvas`, with its caption and menu |
 | `Views/UsageChart.swift` | Swift Charts `SectorMark` ring, centre label, legend |
 | `Theme/Motion.swift` | The Reduce Motion rule for each window |
 | `Views/MenuCommands.swift` | File and View menus, with every shortcut |
@@ -336,6 +340,7 @@ A ticked check has evidence from the agent's run on 2026-12-28. An open check ne
 - [ ] Open **Largest Files** and set each part of the filter. The count and the table follow, and a hidden file leaves the selection. While you type, `⌘⌫` clears the text.
 - [ ] Scan the startup disk, quit, and open the app again. The results come back with their date. A second scan shows arrows beside the items that changed.
 - [ ] In **Settings**, turn off **Remember the last scan**. The saved scans move to the Trash.
+- [ ] Press `⌘T` in the **Folders** view. The treemap fills the window and follows a resize. Point, click, double-click, and right-click an area, and each one acts on the right item.
 - [ ] Look at both themes on macOS 26 or later, and on macOS 15 if one is available. Both look right.
 
 ---
