@@ -15,7 +15,7 @@ struct ResultsView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            .frame(width: 380)
+            .frame(width: 440)
             .frame(maxWidth: .infinity)
             .overlay(alignment: .trailing) {
                 if model.mode == .folders { stylePicker }
@@ -39,6 +39,10 @@ struct ResultsView: View {
                     }
                 case .files:
                     LargestFilesView(model: model, requestTrash: requestTrash)
+                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                                removal: .opacity))
+                case .statistics:
+                    StatisticsView(model: model)
                         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
                                                 removal: .opacity))
                 case .suggestions:

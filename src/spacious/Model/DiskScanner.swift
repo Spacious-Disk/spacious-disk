@@ -23,14 +23,24 @@ final class ScanProgress: @unchecked Sendable {
     private var current = ""
     private var skipped = 0
     private var skippedFolders: [SkippedFolder] = []
+    private var counter = ScanStatistics.Counter()
+    /// The start of the scan, which sets the age of each file.
+    let startedAt = Date.now
     /// The list stops here. The count goes on.
     static let skippedLimit = 5_000
 
-    func record(files: Int, bytes: Int64, current: String) {
+    /// Adds the files of one folder. `entries` go into the statistics.
+    func record(files: Int, bytes: Int64, current: String, entries: [ScanStatistics.Entry] = []) {
         lock.lock(); defer { lock.unlock() }
         self.files += files
         self.bytes += bytes
         self.current = current
+        for entry in entries { counter.add(entry) }
+    }
+
+    var statistics: ScanStatistics {
+        lock.lock(); defer { lock.unlock() }
+        return counter.statistics
     }
 
     /// Counts one folder that refused a read, and keeps its path.
@@ -128,12 +138,18 @@ struct DiskScanner: Sendable {
         /// Files outside packages, for the live counts.
         private(set) var files = 0
         private(set) var fileBytes: Int64 = 0
+        /// Files and bundles for the statistics.
+        private(set) var entries: [ScanStatistics.Entry] = []
+        private let now: Date
 
         private var kept: [FileNode] = []
         private var large: [LargeFile] = []
         private var folded = (count: 0, size: Int64(0), items: 0, lastChange: Date?.none)
 
-        init(options: ScanOptions) { self.options = options }
+        init(options: ScanOptions, now: Date) {
+            self.options = options
+            self.now = now
+        }
 
         mutating func add(_ part: Partial) {
             let node = part.node
@@ -142,6 +158,10 @@ struct DiskScanner: Sendable {
             if !node.isDirectory, !node.isPackage {
                 files += 1
                 fileBytes += node.size
+            }
+            if !node.isDirectory {
+                entries.append(ScanStatistics.Entry(name: node.name, bytes: node.size,
+                                                    modified: node.lastChange ?? node.modified, now: now))
             }
             kept.append(node)
             large += part.largest
@@ -188,7 +208,7 @@ struct DiskScanner: Sendable {
 
     private func scanDirectoryAsync(_ url: URL, modified: Date?, depth: Int) async -> Partial {
         guard depth < 2 else { return scanDirectorySync(url, modified: modified) }
-        var parts = Collector(options: options)
+        var parts = Collector(options: options, now: progress.startedAt)
         var folders: [Entry] = []
 
         for child in contents(of: url) {
@@ -199,7 +219,7 @@ struct DiskScanner: Sendable {
             case .folder: folders.append(child)
             }
         }
-        progress.record(files: parts.files, bytes: parts.fileBytes, current: url.path)
+        progress.record(files: parts.files, bytes: parts.fileBytes, current: url.path, entries: parts.entries)
 
         await withTaskGroup(of: Partial.self) { group in
             for child in folders {
@@ -212,12 +232,13 @@ struct DiskScanner: Sendable {
 
     /// Each folder has its own pool. Without it, the temporary objects of a whole branch
     /// stay in memory until the branch ends.
-    private func scanDirectorySync(_ url: URL, modified: Date?) -> Partial {
-        autoreleasepool { scanFolder(url, modified: modified) }
+    private func scanDirectorySync(_ url: URL, modified: Date?, inBundle: Bool = false) -> Partial {
+        autoreleasepool { scanFolder(url, modified: modified, inBundle: inBundle) }
     }
 
-    private func scanFolder(_ url: URL, modified: Date?) -> Partial {
-        var parts = Collector(options: options)
+    /// The statistics count a bundle once, so they leave out the files inside it.
+    private func scanFolder(_ url: URL, modified: Date?, inBundle: Bool) -> Partial {
+        var parts = Collector(options: options, now: progress.startedAt)
         var folders: [Entry] = []
         for child in contents(of: url) {
             if Task.isCancelled { break }
@@ -227,10 +248,11 @@ struct DiskScanner: Sendable {
             case .folder: folders.append(child)
             }
         }
-        progress.record(files: parts.files, bytes: parts.fileBytes, current: url.path)
+        progress.record(files: parts.files, bytes: parts.fileBytes, current: url.path,
+                        entries: inBundle ? [] : parts.entries)
         for child in folders {
             if Task.isCancelled { break }
-            parts.add(scanDirectorySync(child.url(in: url), modified: child.modified))
+            parts.add(scanDirectorySync(child.url(in: url), modified: child.modified, inBundle: inBundle))
         }
         return parts.finish(url, modified: modified)
     }
@@ -299,7 +321,7 @@ struct DiskScanner: Sendable {
     /// a single item, which is how Finder presents them.
     private func packageEntry(_ package: Entry, in folder: URL) -> Partial {
         let url = package.url(in: folder)
-        let inner = scanDirectorySync(url, modified: package.modified)
+        let inner = scanDirectorySync(url, modified: package.modified, inBundle: true)
         let node = FileNode(in: folder, name: package.name, isPackage: true,
                             modified: package.modified, lastChange: inner.node.lastChange,
                             size: inner.node.size, itemCount: inner.node.itemCount)

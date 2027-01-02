@@ -29,6 +29,8 @@ struct SavedScan: Codable, Sendable {
     let skippedCount: Int
     let skipped: [SkippedFolder]
     let items: [Item]
+    /// A file from before version 0.28.0 has none.
+    var statistics: ScanStatistics?
 
     /// Lists a tree without its small items and without the two special items of a disk.
     static func items(of root: FileNode) -> [Item] {

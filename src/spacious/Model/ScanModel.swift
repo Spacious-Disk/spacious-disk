@@ -53,6 +53,7 @@ enum ResultsMode: String, CaseIterable, Identifiable {
     case folders = "Folders"
     case files = "Largest Files"
     case suggestions = "Suggestions"
+    case statistics = "Statistics"
     var id: String { rawValue }
 }
 
@@ -68,6 +69,10 @@ final class ScanModel {
     var current: FileNode?
     private(set) var largestFiles: [LargeFile] = []
     private(set) var suggestions: [Suggestions.Group] = []
+    /// The files by extension and age, as of the scan (ADR-0031).
+    private(set) var statistics: ScanStatistics?
+    /// Narrows the largest files. The statistics set it too.
+    var fileFilter = FileFilter()
     private(set) var scannedFiles = 0
     private(set) var scannedBytes: Int64 = 0
     private(set) var currentPath = ""
@@ -200,6 +205,7 @@ final class ScanModel {
                 self.current = result.node
                 self.largestFiles = result.largest
                 self.suggestions = suggestions
+                self.statistics = progress.statistics
                 self.scannedAt = .now
                 self.source = nil
                 self.isRestored = false
@@ -239,6 +245,7 @@ final class ScanModel {
             current = root
             largestFiles = root.largestFiles(limit: ScanOptions.current.largestFilesLimit)
             suggestions = Suggestions.find(in: root)
+            statistics = scan.statistics ?? ScanStatistics(of: root)
             duration = scan.duration
             scannedAt = scan.scannedAt
             source = nil
@@ -260,7 +267,7 @@ final class ScanModel {
                   let date = self.scannedAt, self.source == nil else { return }
             let scan = SavedScan(path: path, scannedAt: date, duration: self.duration, disk: self.disk,
                                  skippedCount: self.skippedFolders, skipped: self.skippedList,
-                                 items: items ?? SavedScan.items(of: root))
+                                 items: items ?? SavedScan.items(of: root), statistics: self.statistics)
             await Task.detached(priority: .utility) { try? store.save(scan) }.value
         }
     }
@@ -308,6 +315,7 @@ final class ScanModel {
         current = node
         largestFiles = node.largestFiles(limit: ScanOptions.current.largestFilesLimit)
         suggestions = Suggestions.find(in: node)
+        statistics = ScanStatistics(of: node)
         skippedList = other.skippedList.filter { $0.path.hasPrefix(path + "/") }
         skippedFolders = skippedList.count
         disk = nil
@@ -329,6 +337,7 @@ final class ScanModel {
             current = nil
             largestFiles = []
             suggestions = []
+            statistics = nil
             skippedList = []
             skippedFolders = 0
             scannedAt = nil
@@ -362,6 +371,12 @@ final class ScanModel {
         guard node.canOpen else { return }
         forward = node.parent?.id == current?.id || !(current?.lineage.contains(node) ?? false)
         withAnimation(.smooth(duration: 0.35)) { current = node }
+    }
+
+    /// Lists the large files of one kind or with one extension.
+    func showFiles(_ filter: FileFilter) {
+        fileFilter = filter
+        withAnimation(.smooth) { mode = .files }
     }
 
     func goUp() {

@@ -14,12 +14,16 @@ struct FileFilter: Equatable {
         case app = "Apps"
         case other = "Other"
         var id: String { rawValue }
+        /// A short name for the statistics.
+        var title: String { self == .archive ? "Archives" : rawValue }
 
         /// macOS links an extension to a type. Some of these types need an app that
         /// declares them, so the extensions below have a fixed kind.
         private static let fixed: [String: Kind] = [
             "mkv": .video, "webm": .video, "avi": .video, "wmv": .video,
             "7z": .archive, "rar": .archive, "xz": .archive, "zst": .archive, "iso": .archive, "xip": .archive,
+            // macOS calls every .bin file an old kind of archive.
+            "bin": .other,
             "docx": .document, "xlsx": .document, "pptx": .document,
         ]
         private static let types: [(UTType, Kind)] = [
@@ -28,8 +32,9 @@ struct FileFilter: Equatable {
             (.presentation, .document), (.spreadsheet, .document),
         ]
 
-        init(of file: LargeFile) {
-            let name = file.url.pathExtension.lowercased()
+        init(of file: LargeFile) { self.init(fileExtension: file.url.pathExtension.lowercased()) }
+
+        init(fileExtension name: String) {
             if let kind = Self.fixed[name] {
                 self = kind
             } else if let type = UTType(filenameExtension: name) {
